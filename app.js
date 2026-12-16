@@ -197,6 +197,89 @@ function downloadSajuShareCard({ name, dayMasterLabel, characterTitle, character
   sajuHit("share_card");
 }
 
+// RFC 5545 표준 2027 기회월·주의월·분기 전략 스마트폰 캘린더(.ics) 생성·다운로드
+function downloadSajuCalendarIcs(doc) {
+  const saju = doc?.saju || {};
+  const rep = doc?.report || {};
+  const name = saju.inputSummary?.name || "나";
+  const km = rep.keyMonthsHighlight || saju.year2027?.keyMonths || {};
+  const peaks = Array.isArray(km.peakMonths) ? km.peakMonths : [];
+  const cautions = Array.isArray(km.cautionMonths) ? km.cautionMonths : [];
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const esc = (s) =>
+    String(s || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r?\n/g, "\\n");
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const nextDayStr = (m) => `2027${pad2(m)}02`;
+  const events = [];
+
+  peaks.forEach((p, idx) => {
+    events.push({
+      uid: `peak-${p.month}-${doc.reportId || idx}@jeongmirok`,
+      dtstart: `2027${pad2(p.month)}01`,
+      dtend: nextDayStr(p.month),
+      summary: `[정미록] 2027 기회월 TOP ${idx + 1} (${p.month}월 · ${p.score}점)`,
+      desc: `${name}님의 2027 정미년 핵심 기회월입니다. ${km.peakSummary || ""}`,
+    });
+  });
+
+  cautions.forEach((c, idx) => {
+    events.push({
+      uid: `caution-${c.month}-${doc.reportId || idx}@jeongmirok`,
+      dtstart: `2027${pad2(c.month)}01`,
+      dtend: nextDayStr(c.month),
+      summary: `[정미록] 2027 주의월 체크 (${c.month}월 · ${c.score}점)`,
+      desc: `${name}님의 2027 정미년 변수 관리월입니다. 큰 지출·계약은 재확인하세요. ${km.cautionSummary || ""}`,
+    });
+  });
+
+  if (Array.isArray(rep.yearTheme2027?.quarters)) {
+    const qStartMonths = [1, 4, 7, 10];
+    rep.yearTheme2027.quarters.forEach((q, idx) => {
+      const m = qStartMonths[idx] || 1;
+      events.push({
+        uid: `quarter-${idx + 1}-${doc.reportId || "q"}@jeongmirok`,
+        dtstart: `2027${pad2(m)}01`,
+        dtend: nextDayStr(m),
+        summary: `[정미록] ${q.q} 전략: ${q.focus}`,
+        desc: q.note || "",
+      });
+    });
+  }
+
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Jeongmirok 2027//Saju Calendar//KO",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+  ];
+  for (const ev of events) {
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:${ev.uid}`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${ev.dtstart}`,
+      `DTEND;VALUE=DATE:${ev.dtend}`,
+      `SUMMARY:${esc(ev.summary)}`,
+      `DESCRIPTION:${esc(ev.desc)}`,
+      "END:VEVENT"
+    );
+  }
+  lines.push("END:VCALENDAR");
+
+  const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "jeongmirok_2027_calendar.ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
 // --- 메인 페이지 전용 로직 ---
 document.addEventListener("DOMContentLoaded", () => {
   if (!document.getElementById("free-saju-form")) return;
@@ -267,6 +350,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (saved.birthDate) document.getElementById("birth-date").value = saved.birthDate;
       if (saved.birthTime) document.getElementById("birth-time").value = saved.birthTime;
       if (saved.gender) document.getElementById("birth-gender").value = saved.gender;
+      if (saved.customQuestion && document.getElementById("custom-question")) {
+        document.getElementById("custom-question").value = saved.customQuestion;
+      }
       if (saved.concern) {
         selectedConcern = saved.concern;
         concernChips.forEach((c) => c.classList.toggle("active", c.dataset.concern === selectedConcern));
@@ -274,12 +360,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   } catch {}
 
+  document.querySelectorAll(".q-sample-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const inp = document.getElementById("custom-question");
+      if (inp) {
+        inp.value = chip.textContent.trim();
+        inp.focus();
+      }
+    });
+  });
+
   function getBirthForm() {
     const name = (document.getElementById("birth-name").value || "").trim() || "의뢰인";
     const birthDate = document.getElementById("birth-date").value || "";
     const birthTime = document.getElementById("birth-time").value || "unknown";
     const gender = document.getElementById("birth-gender").value || "unspecified";
-    return { name, birthDate, birthTime, gender, concern: selectedConcern };
+    const customQuestion = (document.getElementById("custom-question")?.value || "").trim().slice(0, 80);
+    return { name, birthDate, birthTime, gender, concern: selectedConcern, customQuestion };
   }
 
   function saveBirthForm(data) {
@@ -596,6 +693,7 @@ document.addEventListener("DOMContentLoaded", () => {
         JSON.stringify({
           productType: selectedPlan,
           concern: selectedConcern,
+          customQuestion: birthData.customQuestion || "",
           price: prod.price,
           birthData,
           partnerData,
@@ -626,6 +724,9 @@ document.addEventListener("DOMContentLoaded", () => {
       bt: birthData.birthTime || "unknown",
       bg: birthData.gender || "unspecified",
     });
+    if (birthData.customQuestion) {
+      sp.set("cq", birthData.customQuestion);
+    }
     if (partnerData && partnerData.birthDate) {
       sp.set("pn", partnerData.name || "상대방");
       sp.set("pbd", partnerData.birthDate);

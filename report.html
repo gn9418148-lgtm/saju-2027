@@ -56,11 +56,19 @@
         </div>
 
         <div class="share-row no-print">
-          <button type="button" id="btn-r-print" class="btn btn-primary btn-sm" style="width:auto;">PDF 인쇄 / 저장</button>
+          <button type="button" id="btn-r-ics" class="btn btn-primary btn-sm" style="width:auto;">📅 2027 폰 달력(.ics) 저장</button>
+          <button type="button" id="btn-r-print" class="btn btn-outline-gold btn-sm">PDF 인쇄 / 저장</button>
           <button type="button" id="btn-r-card" class="btn btn-outline-gold btn-sm">캐릭터 카드 PNG 저장</button>
           <button type="button" id="btn-r-keep" class="btn btn-secondary btn-sm">내 리포트 보관 링크 복사</button>
           <button type="button" id="btn-r-share" class="btn btn-secondary btn-sm">친구 공유 링크 복사</button>
         </div>
+      </section>
+
+      <section id="r-qa-card" class="card qa-answer-card" style="display:none;">
+        <h2 class="section-title">🎯 내 질문에 대한 2027 정미년 맞춤 답변</h2>
+        <div class="qa-question-pill" id="r-qa-question"></div>
+        <p id="r-qa-answer" style="font-size:15px;margin:6px 0 8px;"></p>
+        <div class="qa-action-box" id="r-qa-action"></div>
       </section>
 
       <section class="card">
@@ -85,6 +93,12 @@
             <p id="r-caution-type" style="font-size:13.5px;margin:6px 0 0;"></p>
           </div>
         </div>
+      </section>
+
+      <section id="r-traps-card" class="card" style="display:none;">
+        <h2 class="section-title">⚠️ 2027년 경계할 행동 함정 3가지 (덕담 없는 현실 체크)</h2>
+        <p class="section-sub">원국 오행 편향과 정미년 세운 교차상 반복되기 쉬운 리스크 3가지를 먼저 짚었습니다.</p>
+        <div id="r-traps-list" class="trap-list"></div>
       </section>
 
       <section class="card">
@@ -241,6 +255,20 @@
           document.getElementById("r-caution-type").textContent = rep.peopleGuide.cautionType;
         }
 
+        if (rep.customAnswer && rep.customAnswer.directAnswer) {
+          document.getElementById("r-qa-card").style.display = "block";
+          document.getElementById("r-qa-question").textContent = `Q. ${rep.customAnswer.question}`;
+          document.getElementById("r-qa-answer").textContent = rep.customAnswer.directAnswer;
+          document.getElementById("r-qa-action").textContent = `👉 이번 달 실행 1단계: ${rep.customAnswer.actionStep || ""}`;
+        }
+
+        if (Array.isArray(rep.avoidTraps) && rep.avoidTraps.length) {
+          document.getElementById("r-traps-card").style.display = "block";
+          document.getElementById("r-traps-list").innerHTML = rep.avoidTraps
+            .map((t, i) => `<div class="trap-item"><b>함정 ${i + 1}.</b> ${t}</div>`)
+            .join("");
+        }
+
         document.getElementById("r-daymaster").textContent = `${saju.dayMaster.label} — ${saju.dayMaster.trait}`;
         document.getElementById("r-pillars").innerHTML = renderPillarsHtml(saju.pillars);
         document.getElementById("r-elements").innerHTML = renderElementBarsHtml(saju.elements);
@@ -325,6 +353,7 @@
 
         document.getElementById("r-disclaimer").textContent = rep.disclaimer;
 
+        document.getElementById("btn-r-ics").addEventListener("click", () => downloadSajuCalendarIcs(doc));
         document.getElementById("btn-r-print").addEventListener("click", () => window.print());
         document.getElementById("btn-r-card").addEventListener("click", () => {
           downloadSajuShareCard({

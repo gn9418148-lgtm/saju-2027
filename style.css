@@ -964,6 +964,104 @@ details.faq-item p {
   padding: 14px;
 }
 
+/* v3 차별화 비교 4카드 & 고민 예시 칩 & 맞춤 Q&A & 함정 경고 */
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .diff-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diff-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: 13px;
+  padding: 13px 14px;
+}
+
+.diff-card-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+
+.diff-card-desc {
+  font-size: 12.8px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.q-sample-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.q-sample-chip {
+  background: rgba(217, 180, 106, 0.08);
+  color: var(--gold-bright);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.q-sample-chip:hover {
+  background: rgba(217, 180, 106, 0.18);
+}
+
+.qa-answer-card {
+  border-color: rgba(78, 205, 196, 0.45);
+  background: linear-gradient(180deg, rgba(78, 205, 196, 0.09), var(--card));
+}
+
+.qa-question-pill {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ok);
+  background: rgba(78, 205, 196, 0.14);
+  padding: 6px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.qa-action-box {
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: var(--gold-bright);
+  margin-top: 10px;
+}
+
+.trap-list {
+  display: grid;
+  gap: 10px;
+}
+
+.trap-item {
+  background: rgba(201, 86, 75, 0.09);
+  border: 1px solid rgba(251, 113, 133, 0.32);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13.8px;
+  color: var(--text);
+}
+
 @media print {
   body {
     background: #ffffff;

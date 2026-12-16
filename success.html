@@ -58,6 +58,7 @@
       const inferredPlan = amount === 2900 ? "lite" : amount === 14900 ? "premium" : "basic";
       const productType = planFromQs || draft.productType || inferredPlan;
       const concern = qs.get("cn") || draft.concern || birthDraft.concern || "overall";
+      const customQuestion = qs.get("cq") || draft.customQuestion || birthDraft.customQuestion || "";
       const qsBirth = qs.get("bd")
         ? {
             name: qs.get("bn") || "의뢰인",
@@ -97,6 +98,7 @@
               amount,
               productType,
               concern,
+              customQuestion,
               birthData,
               partnerData,
             }),
