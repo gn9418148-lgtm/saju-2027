@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2027 정미년 AI 심층 리포트 · 정미록</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header no-print">
+      <a class="brand" href="./">
+        <div class="brand-mark">丁未</div>
+        <div>
+          <div class="brand-title">정미록 2027</div>
+          <div class="brand-sub">나의 2027 정미년 심층 사주 리포트</div>
+        </div>
+      </a>
+      <button type="button" class="header-pill" onclick="window.print()" style="cursor:pointer;">PDF 인쇄 / 저장</button>
+    </header>
+
+    <div id="loading-box" class="card" style="text-align:center;padding:36px 20px;">
+      <p class="section-sub" style="margin:0;">리포트를 불러오는 중입니다...</p>
+    </div>
+
+    <div id="error-box" class="card" style="display:none;text-align:center;padding:32px 20px;">
+      <h2 class="section-title">리포트를 찾지 못했습니다</h2>
+      <p id="error-msg" class="section-sub">링크가 만료되었거나 잘못된 리포트 ID입니다.</p>
+      <a href="./" class="btn btn-primary" style="width:auto;">메인으로 돌아가기</a>
+    </div>
+
+    <div id="report-root" style="display:none;">
+      <section class="card card-gold">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div class="hero-badge" id="r-product-badge"></div>
+            <h1 class="section-title" id="r-headline" style="font-size:24px;"></h1>
+            <p class="section-sub" id="r-meta" style="margin-bottom:8px;"></p>
+          </div>
+        </div>
+        <p id="r-summary" style="font-size:15px;margin:10px 0 16px;"></p>
+        <div class="share-row no-print">
+          <button type="button" id="btn-r-print" class="btn btn-primary btn-sm" style="width:auto;">PDF 인쇄 / 저장</button>
+          <button type="button" id="btn-r-card" class="btn btn-outline-gold btn-sm">요약 카드 PNG 저장</button>
+          <button type="button" id="btn-r-keep" class="btn btn-secondary btn-sm">내 리포트 보관 링크 복사</button>
+          <button type="button" id="btn-r-share" class="btn btn-secondary btn-sm">친구 공유 링크 복사</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">1. 사주 원국 4기둥 & 오행 분포</h2>
+        <p class="section-sub" id="r-daymaster"></p>
+        <div id="r-pillars"></div>
+        <div id="r-elements"></div>
+        <p id="r-core-daymaster" style="font-size:14.5px;margin:12px 0 8px;"></p>
+        <p id="r-core-elements" style="font-size:14.5px;margin:8px 0;"></p>
+        <p id="r-core-2027" style="font-size:14.5px;margin:8px 0;color:var(--gold-bright);"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">2. 2027 정미년 총운 & 분기별 흐름</h2>
+        <p id="r-overall" style="font-size:14.5px;margin:8px 0 14px;"></p>
+        <div id="r-quarters" class="quarters-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">3. 1-12월 월별 흐름표</h2>
+        <div id="r-monthly" class="monthly-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">4. 재물 · 직장 · 관계 · 컨디션 4대 영역</h2>
+        <div class="quarters-grid">
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">재물 · 현금흐름</strong>
+            <p id="r-dom-wealth" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">직장 · 커리어</strong>
+            <p id="r-dom-career" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">대인 · 가족 · 연애</strong>
+            <p id="r-dom-rel" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">건강 · 컨디션 루틴</strong>
+            <p id="r-dom-well" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="r-compat-card" class="card card-gold" style="display:none;">
+        <h2 class="section-title">5. 1:1 사주 궁합 심층 분석</h2>
+        <div class="keyword-chip" id="r-compat-score"></div>
+        <h3 class="result-headline" id="r-compat-headline"></h3>
+        <div id="r-partner-pillars"></div>
+        <p id="r-compat-synergy" style="font-size:14.5px;"></p>
+        <p id="r-compat-caution" style="font-size:14.5px;"></p>
+        <p id="r-compat-season" style="font-size:14px;color:var(--gold-bright);"></p>
+      </section>
+
+      <section id="r-career-card" class="card" style="display:none;">
+        <h2 class="section-title">6. 2027 커리어·수익 포지셔닝 심층 플랜</h2>
+        <p id="r-cd-pos" style="font-size:14.5px;"></p>
+        <div class="quarters-grid">
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">상반기 실행 전략</strong>
+            <p id="r-cd-h1" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">하반기 실행 전략</strong>
+            <p id="r-cd-h2" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+        </div>
+        <p id="r-cd-collab" style="font-size:14px;margin-top:12px;color:var(--ok);"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">맞춤 행운 키워드 & 실천 루틴 5가지</h2>
+        <p id="r-lucky-meta" style="font-size:14px;color:var(--gold-bright);"></p>
+        <ul id="r-lucky-habits" style="padding-left:20px;font-size:14px;"></ul>
+      </section>
+
+      <div class="notice-box" id="r-disclaimer"></div>
+    </div>
+
+    <footer class="site-footer no-print">
+      <div class="footer-links">
+        <a href="./">메인으로</a>
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="refund.html">환불·취소 및 청소년 보호정책</a>
+      </div>
+      <div class="biz-info">
+        <b>상호:</b> 솜사탕 | <b>대표자:</b> 송애희 | <b>사업자등록번호:</b> 402-37-23073 | <b>고객센터:</b> 010-2448-9726 | <b>이메일:</b> bluesky-1224@naver.com
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (async function () {
+      const qs = new URLSearchParams(location.search);
+      const reportId = qs.get("id") || localStorage.getItem("saju27_last_report_id") || "";
+      const loadingEl = document.getElementById("loading-box");
+      const errorEl = document.getElementById("error-box");
+      const rootEl = document.getElementById("report-root");
+
+      if (!reportId) {
+        loadingEl.style.display = "none";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${window.SAJU_CONFIG.API_BASE}/report?id=${encodeURIComponent(reportId)}`);
+        const json = await res.json();
+        if (!res.ok || !json.ok || !json.data) {
+          throw new Error(json.message || "리포트를 불러올 수 없습니다.");
+        }
+
+        const doc = json.data;
+        const saju = doc.saju;
+        const rep = doc.report;
+
+        document.getElementById("r-product-badge").textContent = `${doc.productName} · 주문 ${doc.orderId}`;
+        document.getElementById("r-headline").textContent = rep.headline;
+        document.getElementById("r-meta").textContent =
+          `${saju.inputSummary.name} · ${saju.inputSummary.birthDate} (${saju.inputSummary.birthTime}) · ${saju.inputSummary.zodiac}띠`;
+        document.getElementById("r-summary").textContent = rep.summary;
+
+        document.getElementById("r-daymaster").textContent = `${saju.dayMaster.label} — ${saju.dayMaster.trait}`;
+        document.getElementById("r-pillars").innerHTML = renderPillarsHtml(saju.pillars);
+        document.getElementById("r-elements").innerHTML = renderElementBarsHtml(saju.elements);
+        document.getElementById("r-core-daymaster").textContent = rep.coreAnalysis.dayMasterReading;
+        document.getElementById("r-core-elements").textContent = rep.coreAnalysis.elementBalance;
+        document.getElementById("r-core-2027").textContent = rep.coreAnalysis.year2027Interaction;
+
+        document.getElementById("r-overall").textContent = rep.yearTheme2027.overall;
+        document.getElementById("r-quarters").innerHTML = rep.yearTheme2027.quarters
+          .map(
+            (q) => `<div class="quarter-card">
+              <strong style="color:var(--gold-bright);">${q.q} · ${q.focus}</strong>
+              <p style="font-size:13.5px;margin:6px 0 0;">${q.note}</p>
+            </div>`
+          )
+          .join("");
+
+        document.getElementById("r-monthly").innerHTML = rep.monthlyGuide
+          .map(
+            (m) => `<div class="month-item">
+              <div class="month-head">
+                <span>${m.month}월 · ${m.keyword}</span>
+                <span class="score-pill">${m.score}점</span>
+              </div>
+              <p style="font-size:13px;color:var(--muted);margin:0;">${m.tip}</p>
+            </div>`
+          )
+          .join("");
+
+        document.getElementById("r-dom-wealth").textContent = rep.domains.wealth;
+        document.getElementById("r-dom-career").textContent = rep.domains.career;
+        document.getElementById("r-dom-rel").textContent = rep.domains.relationship;
+        document.getElementById("r-dom-well").textContent = rep.domains.wellness;
+
+        if (doc.productType === "premium" && rep.compatibility) {
+          document.getElementById("r-compat-card").style.display = "block";
+          document.getElementById("r-compat-score").textContent = `궁합 호흡 지수 ${rep.compatibility.score}점`;
+          document.getElementById("r-compat-headline").textContent = rep.compatibility.headline;
+          if (rep.compatibility.partnerPillarsSummary) {
+            document.getElementById("r-partner-pillars").innerHTML = renderPillarsHtml(rep.compatibility.partnerPillarsSummary);
+          }
+          document.getElementById("r-compat-synergy").textContent = rep.compatibility.synergy;
+          document.getElementById("r-compat-caution").textContent = `대화·갈등 예방 팁: ${rep.compatibility.caution}`;
+          document.getElementById("r-compat-season").textContent = `추천 공동 시기: ${rep.compatibility.bestSeason}`;
+        }
+
+        if (doc.productType === "premium" && rep.careerDeepDive) {
+          document.getElementById("r-career-card").style.display = "block";
+          document.getElementById("r-cd-pos").textContent = rep.careerDeepDive.positioning;
+          document.getElementById("r-cd-h1").textContent = rep.careerDeepDive.firstHalfAction;
+          document.getElementById("r-cd-h2").textContent = rep.careerDeepDive.secondHalfAction;
+          document.getElementById("r-cd-collab").textContent = `협업 궁합: ${rep.careerDeepDive.collaborationType}`;
+        }
+
+        document.getElementById("r-lucky-meta").textContent =
+          `추천 색상: ${rep.luckyGuide.color} | 숫자: ${rep.luckyGuide.number} | 공간·방향: ${rep.luckyGuide.direction}`;
+        document.getElementById("r-lucky-habits").innerHTML = rep.luckyGuide.habits
+          .map((h) => `<li style="margin-bottom:6px;">${h}</li>`)
+          .join("");
+
+        document.getElementById("r-disclaimer").textContent = rep.disclaimer;
+
+        document.getElementById("btn-r-print").addEventListener("click", () => window.print());
+        document.getElementById("btn-r-card").addEventListener("click", () => {
+          downloadSajuShareCard({
+            name: saju.inputSummary.name,
+            dayMasterLabel: saju.dayMaster.label,
+            keyword: saju.year2027.relation.keyword,
+            oneLiner: rep.headline,
+            pillars: saju.pillars,
+            ratios: saju.elements.ratios,
+          });
+        });
+        document.getElementById("btn-r-keep").addEventListener("click", async () => {
+          const keepUrl = `${location.origin}${location.pathname}?id=${encodeURIComponent(reportId)}`;
+          try {
+            await navigator.clipboard.writeText(keepUrl);
+            alert("내 리포트 보관 링크가 복사되었습니다.");
+          } catch {
+            prompt("아래 링크를 보관해 주세요:", keepUrl);
+          }
+        });
+        document.getElementById("btn-r-share").addEventListener("click", async () => {
+          const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+          const shareUrl = `${base}?share=${encodeURIComponent(reportId)}&src=share_paid`;
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            alert("친구 공유용 요약 링크가 복사되었습니다(결제 본문은 공개되지 않습니다).");
+            sajuHit("share_copy");
+          } catch {
+            prompt("친구 공유 링크:", shareUrl);
+          }
+        });
+
+        loadingEl.style.display = "none";
+        rootEl.style.display = "block";
+      } catch (err) {
+        loadingEl.style.display = "none";
+        document.getElementById("error-msg").textContent = err.message || "리포트를 찾지 못했습니다.";
+        errorEl.style.display = "block";
+      }
+    })();
+  </script>
+</body>
+</html>

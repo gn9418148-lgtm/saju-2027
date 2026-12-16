@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>정미록 · 2027 정미년 AI 신년운세·사주 리포트</title>
+  <meta name="description" content="정밀 만세력과 AI 명리 해석으로 살펴보는 2027 정미년(丁未年) 신년운세·오행·월별 흐름·1:1 궁합 리포트. 무료 한 줄 운세 체험 후 9,900원 / 14,900원 단건 즉시 열람.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="정미록 · 2027 정미년 AI 신년운세·사주 리포트">
+  <meta property="og:description" content="생년월일시 기반 2027 정미년 무료 한 줄 운세와 12개월 심층 리포트를 바로 확인하세요.">
+  <meta property="og:url" content="https://gn9418148-lgtm.github.io/saju-2027/">
+  <link rel="canonical" href="https://gn9418148-lgtm.github.io/saju-2027/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://js.tosspayments.com/v1/payment-widget"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="brand-mark">丁未</div>
+        <div>
+          <div class="brand-title">정미록 2027</div>
+          <div class="brand-sub">AI 만세력 · 신년운세 리포트</div>
+        </div>
+      </a>
+      <a class="header-pill" href="#checkout-section">9,900원부터 바로 열람</a>
+    </header>
+
+    <div id="share-banner" class="share-banner" style="display:none;">
+      <div class="share-banner-title" id="share-banner-title"></div>
+      <div class="share-banner-desc" id="share-banner-desc"></div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-badge">2027 丁未年(정미년) · 정밀 만세력 + AI 분석</div>
+      <h1>내 사주로 먼저 읽어보는<br>2027 정미년 나만의 한 해 지도</h1>
+      <p>
+        무료 한 줄 운세와 사주 4기둥·오행 분포를 3초 만에 확인하고, 필요할 때만 12개월 흐름표와
+        재물·직장·관계 심층 리포트를 1회성 단건 결제로 즉시 열람하세요.
+      </p>
+      <div class="hero-actions">
+        <a href="#free-section" class="btn btn-primary" style="width:auto;padding:12px 22px;">무료 사주·운세 먼저 보기</a>
+        <button type="button" id="btn-open-sample" class="btn btn-outline-gold">실제 리포트 샘플 보기</button>
+      </div>
+    </section>
+
+    <section id="free-section" class="card card-gold">
+      <h2 class="section-title">1. 무료 2027 정미년 사주 · 한 줄 운세</h2>
+      <p class="section-sub">회원가입이나 정기구독 없이 생년월일만으로 원국 4기둥·오행 비율·정미년 핵심 키워드를 바로 확인합니다.</p>
+
+      <form id="free-saju-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="birth-name">이름 또는 닉네임 (선택)</label>
+            <input type="text" id="birth-name" maxlength="20" placeholder="예: 지민">
+          </div>
+          <div class="field">
+            <label for="birth-date">생년월일 (양력 기준 · 필수)</label>
+            <input type="date" id="birth-date" value="1990-05-15" min="1920-01-01" max="2027-12-31" required>
+          </div>
+          <div class="field">
+            <label for="birth-time">출생 시간</label>
+            <select id="birth-time">
+              <option value="unknown">태어난 시간 모름 (삼주 기준)</option>
+              <option value="00:00">자시 (23:00-01:00)</option>
+              <option value="02:00">축시 (01:00-03:00)</option>
+              <option value="04:00">인시 (03:00-05:00)</option>
+              <option value="06:00">묘시 (05:00-07:00)</option>
+              <option value="08:00">진시 (07:00-09:00)</option>
+              <option value="10:00">사시 (09:00-11:00)</option>
+              <option value="12:00">오시 (11:00-13:00)</option>
+              <option value="14:00" selected>미시 (13:00-15:00)</option>
+              <option value="16:00">신시 (15:00-17:00)</option>
+              <option value="18:00">유시 (17:00-19:00)</option>
+              <option value="20:00">술시 (19:00-21:00)</option>
+              <option value="22:00">해시 (21:00-23:00)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="birth-gender">성별</label>
+            <select id="birth-gender">
+              <option value="female">여성</option>
+              <option value="male">남성</option>
+              <option value="unspecified">선택 안 함</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button type="submit" id="btn-free-submit" class="btn btn-primary">무료로 2027 정미년 한 줄 운세 보기</button>
+        </div>
+      </form>
+
+      <div id="free-result" class="free-result" style="display:none;">
+        <div class="keyword-chip" id="free-keyword"></div>
+        <h3 class="result-headline" id="free-oneliner"></h3>
+        <div id="free-pillars"></div>
+        <div id="free-elements"></div>
+        <p id="free-summary" style="font-size:14.5px;margin:10px 0;"></p>
+        <p id="free-lucky" style="font-size:13px;color:var(--gold-bright);margin:6px 0;"></p>
+        <div class="teaser-box" id="free-teaser"></div>
+        <div class="share-row">
+          <button type="button" id="btn-download-card" class="btn btn-outline-gold btn-sm">내 2027 사주 카드 이미지 저장</button>
+          <button type="button" id="btn-copy-share" class="btn btn-secondary btn-sm">친구에게 링크 공유하기</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkout-section" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <h2 class="section-title" style="margin:0;">2. 2027 정미년 AI 심층 리포트 선택 및 결제</h2>
+        <button type="button" id="btn-open-sample-2" class="btn btn-secondary btn-sm">샘플 미리보기</button>
+      </div>
+      <p class="section-sub">자동 연장이나 추가 과금이 없는 1회성 건별 결제 후 즉시 열람하는 단건 디지털 상품입니다.</p>
+
+      <div class="plans-grid">
+        <button type="button" class="plan-card active" data-plan="basic">
+          <span class="plan-tag">가장 많이 선택</span>
+          <div class="plan-title">2027 AI 신년운세 심층 리포트</div>
+          <div class="plan-price">9,900원 <span>/ 1회 건별 결제</span></div>
+          <ul class="plan-list">
+            <li>정밀 만세력 4기둥 + 오행 밸런스 해설</li>
+            <li>2027 정미년 총운 및 분기별(1-4분기) 전략</li>
+            <li>1-12월 월별 점수·키워드·실천 팁 전체</li>
+            <li>재물 · 직장 · 관계 · 컨디션 4대 영역</li>
+            <li>맞춤 행운 루틴 5가지 · PDF 인쇄 저장</li>
+          </ul>
+        </button>
+
+        <button type="button" class="plan-card" data-plan="premium">
+          <span class="plan-tag">1:1 궁합 + 커리어 합본</span>
+          <div class="plan-title">2027 신년운세 + 궁합·커리어 합본</div>
+          <div class="plan-price">14,900원 <span>/ 1회 건별 결제</span></div>
+          <ul class="plan-list">
+            <li>기본 9,900원 리포트 전체 항목 포함</li>
+            <li>상대방 원국 대조 1:1 궁합 점수 및 호흡 분석</li>
+            <li>갈등 예방 대화 팁 & 2027 추천 공동 시기</li>
+            <li>상·하반기 커리어 포지셔닝·협업 전략</li>
+          </ul>
+        </button>
+      </div>
+
+      <div id="partner-form-box" class="partner-box" style="display:none;">
+        <div style="font-weight:700;font-size:14px;color:var(--gold-bright);margin-bottom:6px;">
+          상대방 정보 입력 (연인·배우자·동업자 — 선택 입력)
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
+          상대방 생년월일을 입력하면 두 사람의 오행과 일간을 직접 대조해 드립니다. 모를 경우 비워두셔도 내 원국 기준 최적 파트너 성향을 분석해 드립니다.
+        </p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="partner-name">상대방 이름/호칭</label>
+            <input type="text" id="partner-name" maxlength="20" placeholder="예: 상대방">
+          </div>
+          <div class="field">
+            <label for="partner-birth-date">상대방 생년월일 (양력)</label>
+            <input type="date" id="partner-birth-date" min="1920-01-01" max="2027-12-31">
+          </div>
+          <div class="field">
+            <label for="partner-birth-time">상대방 출생 시간</label>
+            <select id="partner-birth-time">
+              <option value="unknown">태어난 시간 모름</option>
+              <option value="00:00">자시 (23:00-01:00)</option>
+              <option value="02:00">축시 (01:00-03:00)</option>
+              <option value="04:00">인시 (03:00-05:00)</option>
+              <option value="06:00">묘시 (05:00-07:00)</option>
+              <option value="08:00">진시 (07:00-09:00)</option>
+              <option value="10:00">사시 (09:00-11:00)</option>
+              <option value="12:00">오시 (11:00-13:00)</option>
+              <option value="14:00">미시 (13:00-15:00)</option>
+              <option value="16:00">신시 (15:00-17:00)</option>
+              <option value="18:00">유시 (17:00-19:00)</option>
+              <option value="20:00">술시 (19:00-21:00)</option>
+              <option value="22:00">해시 (21:00-23:00)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="partner-gender">상대방 성별</label>
+            <select id="partner-gender">
+              <option value="unspecified">선택 안 함</option>
+              <option value="male">남성</option>
+              <option value="female">여성</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <b>안내 및 이용 고지:</b><br>
+        • 본 서비스는 전통 명리학(만세력)과 AI 텍스트 분석을 활용한 <b>오락·자기이해 참고용 디지털 콘텐츠</b>입니다. 미래 사건을 확정적으로 예측하지 않으며 의료·법률·재무·투자·심리 상담을 대체하지 않습니다.<br>
+        • 결제 즉시 리포트가 생성·열람되는 디지털 상품 특성상, 리포트 열람 개시 후에는 전자상거래법 제17조 제2항에 따라 청약철회가 제한됩니다(미열람 상태 7일 이내 또는 시스템 오류 시 전액 환불).<br>
+        • 만 19세 미만 미성년자는 법정대리인의 동의 없이 유료 결제를 이용할 수 없습니다.
+      </div>
+
+      <div class="widget-shell">
+        <div id="payment-method"></div>
+        <div id="agreement"></div>
+      </div>
+
+      <button type="button" id="btn-toss-pay" class="btn btn-primary">
+        9,900원 결제하고 리포트 즉시 열람하기
+      </button>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">자주 묻는 질문</h2>
+      <details class="faq-item">
+        <summary>결제 후 리포트는 어디에서, 얼마나 오래 볼 수 있나요?</summary>
+        <p>결제 승인 직후 전용 리포트 화면으로 자동 이동되며, 생성된 리포트 고유 링크를 통해 180일간 언제든 다시 열람하고 PDF 인쇄 또는 이미지 카드로 저장하실 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>태어난 시간을 모르면 이용할 수 없나요?</summary>
+        <p>태어난 시간을 모르는 경우에도 년주·월주·일주(삼주)와 2027년 정미년 세운의 상호작용을 바탕으로 충분히 의미 있는 신년 흐름과 월별 가이드를 확인하실 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>자동 연장이나 추가 과금이 있나요?</summary>
+        <p>아니요. 정미록은 자동 연장이나 월 이용료가 없는 1회성 건별 결제 상품입니다. 선택한 1건 외에 추가 비용은 발생하지 않습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>환불이나 문의는 어떻게 신청하나요?</summary>
+        <p>리포트 미열람 시 결제일로부터 7일 이내 또는 시스템 오류로 리포트 생성이 실패한 경우 고객센터 이메일(bluesky-1224@naver.com) 또는 전화(010-2448-9726)로 접수해 주시면 영업일 기준 3일 이내에 처리해 드립니다.</p>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="refund.html">환불·취소 및 청소년 보호정책</a>
+      </div>
+      <div class="biz-info">
+        <b>상호:</b> 솜사탕 | <b>대표자:</b> 송애희 | <b>사업자등록번호:</b> 402-37-23073 (간이과세자 · 통신판매업 신고면제 대상)<br>
+        <b>사업장 주소:</b> 전남광주통합특별시 광산구 용아로 390, 2층 | <b>고객센터:</b> 010-2448-9726 | <b>이메일:</b> bluesky-1224@naver.com<br>
+        <b>상품 안내:</b> 2027 정미년 AI 신년운세 심층 리포트(9,900원) · 2027 신년운세+궁합·커리어 합본 리포트(14,900원) · 1회성 건별 결제 · 물리적 배송 없음(결제 즉시 웹 리포트 제공)<br>
+        <b>청소년 보호 안내:</b> 본 유료 콘텐츠는 만 19세 미만 미성년자의 단독 결제를 제한합니다.
+      </div>
+    </footer>
+  </div>
+
+  <!-- 샘플 미리보기 모달 -->
+  <div id="sample-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="샘플 리포트 미리보기">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong class="serif" style="font-size:18px;">2027 정미년 리포트 샘플</strong>
+        <button type="button" id="btn-close-sample" class="btn btn-secondary btn-sm">닫기</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="basic">9,900원 기본형</button>
+        <button type="button" class="tab-btn" data-tab="premium">14,900원 합본형</button>
+      </div>
+      <div id="sample-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

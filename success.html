@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>결제 승인 확인 중 · 정미록 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="brand-mark">丁未</div>
+        <div>
+          <div class="brand-title">정미록 2027</div>
+          <div class="brand-sub">결제 승인 및 리포트 생성</div>
+        </div>
+      </a>
+    </header>
+
+    <div class="card card-gold" style="text-align:center;padding:32px 20px;">
+      <div id="status-icon" style="font-size:42px;margin-bottom:10px;">⏳</div>
+      <h1 id="status-title" class="section-title">결제 승인과 AI 사주 리포트를 생성하고 있습니다</h1>
+      <p id="status-desc" class="section-sub" style="margin-top:8px;">
+        잠시만 기다려 주세요(보통 3-10초 소요). 생성이 완료되면 전용 리포트 페이지로 자동 이동합니다.
+      </p>
+      <div id="status-actions" style="display:none;margin-top:18px;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" id="btn-retry" class="btn btn-primary" style="width:auto;">승인 다시 시도하기</button>
+        <a href="./" class="btn btn-secondary">처음으로 돌아가기</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (async function () {
+      const qs = new URLSearchParams(location.search);
+      const paymentKey = qs.get("paymentKey") || "";
+      const orderId = qs.get("orderId") || "";
+      const amount = Number(qs.get("amount") || 0);
+      const planFromQs = qs.get("plan") || "";
+
+      const titleEl = document.getElementById("status-title");
+      const descEl = document.getElementById("status-desc");
+      const iconEl = document.getElementById("status-icon");
+      const actionsEl = document.getElementById("status-actions");
+
+      let draft = {};
+      try {
+        draft = JSON.parse(localStorage.getItem("saju27_pending_order") || "{}");
+      } catch {}
+
+      let birthDraft = {};
+      try {
+        birthDraft = JSON.parse(localStorage.getItem("saju27_birth_draft") || "{}");
+      } catch {}
+
+      const productType = planFromQs || draft.productType || (amount === 14900 ? "premium" : "basic");
+      const birthData = draft.birthData && draft.birthData.birthDate ? draft.birthData : birthDraft;
+      const partnerData = draft.partnerData || null;
+
+      async function confirmNow() {
+        if (!paymentKey || !orderId || !amount || !birthData.birthDate) {
+          iconEl.textContent = "⚠️";
+          titleEl.textContent = "결제 또는 생년월일 정보가 확인되지 않았습니다";
+          descEl.textContent = "고객센터(bluesky-1224@naver.com / 010-2448-9726)로 주문번호를 알려주시면 즉시 확인해 드리겠습니다.";
+          actionsEl.style.display = "flex";
+          return;
+        }
+        try {
+          const res = await fetch(`${window.SAJU_CONFIG.API_BASE}/confirm`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              paymentKey,
+              orderId,
+              amount,
+              productType,
+              birthData,
+              partnerData,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok || !data.reportId) {
+            throw new Error(data.message || "승인 처리에 실패했습니다.");
+          }
+          try {
+            localStorage.setItem("saju27_last_report_id", data.reportId);
+          } catch {}
+          iconEl.textContent = "✨";
+          titleEl.textContent = "리포트 생성이 완료되었습니다!";
+          descEl.textContent = "전용 리포트 페이지로 이동합니다...";
+          location.replace(`report.html?id=${encodeURIComponent(data.reportId)}`);
+        } catch (err) {
+          iconEl.textContent = "⚠️";
+          titleEl.textContent = "결제 승인 확인 중 문제가 발생했습니다";
+          descEl.textContent = `${err.message || "일시적 오류"} (주문번호: ${orderId}) — 아래 버튼으로 다시 시도하시거나 고객센터로 연락해 주세요.`;
+          actionsEl.style.display = "flex";
+        }
+      }
+
+      document.getElementById("btn-retry").addEventListener("click", () => {
+        actionsEl.style.display = "none";
+        iconEl.textContent = "⏳";
+        titleEl.textContent = "다시 확인 중입니다...";
+        confirmNow();
+      });
+
+      confirmNow();
+    })();
+  </script>
+</body>
+</html>
