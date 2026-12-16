@@ -57,9 +57,27 @@
 
       const inferredPlan = amount === 2900 ? "lite" : amount === 14900 ? "premium" : "basic";
       const productType = planFromQs || draft.productType || inferredPlan;
-      const concern = draft.concern || birthDraft.concern || "overall";
-      const birthData = draft.birthData && draft.birthData.birthDate ? draft.birthData : birthDraft;
-      const partnerData = draft.partnerData || null;
+      const concern = qs.get("cn") || draft.concern || birthDraft.concern || "overall";
+      const qsBirth = qs.get("bd")
+        ? {
+            name: qs.get("bn") || "의뢰인",
+            birthDate: qs.get("bd"),
+            birthTime: qs.get("bt") || "unknown",
+            gender: qs.get("bg") || "unspecified",
+          }
+        : null;
+      const birthData = (draft.birthData && draft.birthData.birthDate)
+        ? draft.birthData
+        : (birthDraft && birthDraft.birthDate ? birthDraft : (qsBirth || {}));
+      const qsPartner = qs.get("pbd")
+        ? {
+            name: qs.get("pn") || "상대방",
+            birthDate: qs.get("pbd"),
+            birthTime: qs.get("pbt") || "unknown",
+            gender: qs.get("pbg") || "unspecified",
+          }
+        : null;
+      const partnerData = draft.partnerData || qsPartner || null;
 
       async function confirmNow() {
         if (!paymentKey || !orderId || !amount || !birthData.birthDate) {

@@ -618,12 +618,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
     sajuHit("payreq");
     const baseUrl = location.origin + location.pathname.replace(/[^/]*$/, "");
+    const sp = new URLSearchParams({
+      plan: selectedPlan,
+      cn: selectedConcern,
+      bn: birthData.name || "의뢰인",
+      bd: birthData.birthDate,
+      bt: birthData.birthTime || "unknown",
+      bg: birthData.gender || "unspecified",
+    });
+    if (partnerData && partnerData.birthDate) {
+      sp.set("pn", partnerData.name || "상대방");
+      sp.set("pbd", partnerData.birthDate);
+      sp.set("pbt", partnerData.birthTime || "unknown");
+      sp.set("pbg", partnerData.gender || "unspecified");
+    }
     paymentWidget
       .requestPayment({
         orderId,
         orderName: prod.name,
         customerName: birthData.name || "정미록 고객",
-        successUrl: `${baseUrl}success.html?plan=${encodeURIComponent(selectedPlan)}`,
+        successUrl: `${baseUrl}success.html?${sp.toString()}`,
         failUrl: `${baseUrl}fail.html`,
       })
       .catch((err) => {
