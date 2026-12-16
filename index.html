@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>정미록 · 2027 정미년 AI 신년운세·사주 리포트</title>
-  <meta name="description" content="정밀 만세력과 AI 명리 해석으로 살펴보는 2027 정미년(丁未年) 신년운세·오행·월별 흐름·1:1 궁합 리포트. 무료 한 줄 운세 체험 후 9,900원 / 14,900원 단건 즉시 열람.">
+  <meta name="description" content="생년월일시 3초 만에 확인하는 2027 정미년(丁未年) 무료 사주 캐릭터·뼈때림 진단과 기회월·주의월·12개월 흐름·1:1 궁합 리포트. 2,900원 / 9,900원 / 14,900원 단건 즉시 열람.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="정미록 · 2027 정미년 AI 신년운세·사주 리포트">
-  <meta property="og:description" content="생년월일시 기반 2027 정미년 무료 한 줄 운세와 12개월 심층 리포트를 바로 확인하세요.">
+  <meta property="og:title" content="정미록 · 2027 정미년 나의 사주 캐릭터는?">
+  <meta property="og:description" content="내 2027년 기회월과 주의월, 사주 캐릭터 뼈때림 진단을 무료로 먼저 확인하세요.">
   <meta property="og:url" content="https://gn9418148-lgtm.github.io/saju-2027/">
   <link rel="canonical" href="https://gn9418148-lgtm.github.io/saju-2027/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
           <div class="brand-sub">AI 만세력 · 신년운세 리포트</div>
         </div>
       </a>
-      <a class="header-pill" href="#checkout-section">9,900원부터 바로 열람</a>
+      <a class="header-pill" href="#checkout-section">2,900원부터 바로 열람</a>
     </header>
 
     <div id="share-banner" class="share-banner" style="display:none;">
@@ -35,21 +35,28 @@
     </div>
 
     <section class="hero">
-      <div class="hero-badge">2027 丁未年(정미년) · 정밀 만세력 + AI 분석</div>
-      <h1>내 사주로 먼저 읽어보는<br>2027 정미년 나만의 한 해 지도</h1>
+      <div class="hero-badge">2027 丁未年(정미년) · 정밀 만세력 + AI 캐릭터 진단</div>
+      <h1>내 2027년, 돈과 기회가 열리는 달은<br>딱 언제일까요?</h1>
       <p>
-        무료 한 줄 운세와 사주 4기둥·오행 분포를 3초 만에 확인하고, 필요할 때만 12개월 흐름표와
-        재물·직장·관계 심층 리포트를 1회성 단건 결제로 즉시 열람하세요.
+        회원가입 없이 생년월일만으로 내 사주 캐릭터 뼈때림 진단과 오행 분포를 3초 만에 무료 확인하고,
+        궁금한 부분만 골라 단건 결제로 즉시 열어보세요.
       </p>
       <div class="hero-actions">
-        <a href="#free-section" class="btn btn-primary" style="width:auto;padding:12px 22px;">무료 사주·운세 먼저 보기</a>
+        <a href="#free-section" class="btn btn-primary" style="width:auto;padding:12px 22px;">무료 사주 캐릭터 먼저 보기</a>
         <button type="button" id="btn-open-sample" class="btn btn-outline-gold">실제 리포트 샘플 보기</button>
       </div>
     </section>
 
     <section id="free-section" class="card card-gold">
-      <h2 class="section-title">1. 무료 2027 정미년 사주 · 한 줄 운세</h2>
-      <p class="section-sub">회원가입이나 정기구독 없이 생년월일만으로 원국 4기둥·오행 비율·정미년 핵심 키워드를 바로 확인합니다.</p>
+      <h2 class="section-title">1. 가장 궁금한 2027 고민부터 골라주세요</h2>
+      <p class="section-sub">고민 테마에 맞춰 2027 정미년 무료 뼈때림 진단과 핵심 변곡점을 짚어드립니다.</p>
+
+      <div class="concern-chips" role="group" aria-label="2027 고민 테마 선택">
+        <button type="button" class="concern-chip active" data-concern="overall">🔥 2027 총운·터닝포인트</button>
+        <button type="button" class="concern-chip" data-concern="wealth">💰 2027 돈·재물 흐름</button>
+        <button type="button" class="concern-chip" data-concern="love">💘 연애·썸·1:1 궁합</button>
+        <button type="button" class="concern-chip" data-concern="career">💼 이직·사업·커리어</button>
+      </div>
 
       <form id="free-saju-form">
         <div class="form-grid">
@@ -90,65 +97,110 @@
         </div>
 
         <div style="margin-top:14px;">
-          <button type="submit" id="btn-free-submit" class="btn btn-primary">무료로 2027 정미년 한 줄 운세 보기</button>
+          <button type="submit" id="btn-free-submit" class="btn btn-primary">무료로 내 2027 사주 캐릭터 보기</button>
         </div>
       </form>
 
+      <!-- 3단계 분석 로딩 연출 -->
+      <div id="loading-steps" class="loading-steps" style="display:none;">
+        <div class="loading-step" id="lstep-1">① 생년월일시 기준 정밀 만세력 4기둥 추출 중...</div>
+        <div class="loading-step" id="lstep-2">② 2027 정미년(丁未) 화·토 세운과 원국 교차 대조 중...</div>
+        <div class="loading-step" id="lstep-3">③ 나만의 2027 기회월·변수월 및 캐릭터 진단 정리 완료!</div>
+      </div>
+
       <div id="free-result" class="free-result" style="display:none;">
-        <div class="keyword-chip" id="free-keyword"></div>
-        <h3 class="result-headline" id="free-oneliner"></h3>
+        <div class="character-bubble">
+          <div class="char-seal" id="char-seal-box">
+            <div class="char-seal-hanja" id="char-seal-hanja">庚</div>
+            <div class="char-seal-code" id="char-seal-code">경금</div>
+          </div>
+          <div>
+            <div class="keyword-chip" id="free-keyword"></div>
+            <h3 class="result-headline" id="free-oneliner" style="margin-bottom:4px;"></h3>
+            <div id="free-concern-hook" style="font-size:13.5px;color:var(--ok);font-weight:700;"></div>
+          </div>
+        </div>
+
+        <div class="roast-box">
+          <div class="roast-title">💬 정미록 캐릭터 한마디 — "솔직히 이런 편이죠?"</div>
+          <ul class="roast-list" id="free-roast-list"></ul>
+        </div>
+
         <div id="free-pillars"></div>
         <div id="free-elements"></div>
         <p id="free-summary" style="font-size:14.5px;margin:10px 0;"></p>
         <p id="free-lucky" style="font-size:13px;color:var(--gold-bright);margin:6px 0;"></p>
-        <div class="teaser-box" id="free-teaser"></div>
+
         <div class="share-row">
-          <button type="button" id="btn-download-card" class="btn btn-outline-gold btn-sm">내 2027 사주 카드 이미지 저장</button>
-          <button type="button" id="btn-copy-share" class="btn btn-secondary btn-sm">친구에게 링크 공유하기</button>
+          <button type="button" id="btn-download-card" class="btn btn-outline-gold btn-sm">내 2027 사주 캐릭터 카드 저장</button>
+          <button type="button" id="btn-copy-share" class="btn btn-secondary btn-sm">친구에게 내 캐릭터 공유하기</button>
+        </div>
+
+        <!-- 결정적 핵심 구간 블러(Blur) 페이월 -->
+        <div class="blur-section">
+          <h3 class="section-title" style="font-size:18px;">🔒 방금 추출된 핵심 리포트 (잠금 구간 미리보기)</h3>
+          <p class="section-sub" style="margin-bottom:8px;">전체 분량 중 가장 결정적인 기회월·주의월·인물·12개월 흐름은 아래 카드를 누르면 바로 열람할 수 있습니다.</p>
+          <div id="blur-cards-grid" class="blur-grid"></div>
         </div>
       </div>
     </section>
 
     <section id="checkout-section" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-        <h2 class="section-title" style="margin:0;">2. 2027 정미년 AI 심층 리포트 선택 및 결제</h2>
+        <h2 class="section-title" style="margin:0;">2. 필요한 깊이만 골라 즉시 잠금 해제</h2>
         <button type="button" id="btn-open-sample-2" class="btn btn-secondary btn-sm">샘플 미리보기</button>
       </div>
-      <p class="section-sub">자동 연장이나 추가 과금이 없는 1회성 건별 결제 후 즉시 열람하는 단건 디지털 상품입니다.</p>
+      <p class="section-sub">자동 연장이나 추가 과금이 없는 1회성 건별 결제 후 전용 페이지에서 즉시 열람하는 단건 상품입니다.</p>
 
-      <div class="plans-grid">
-        <button type="button" class="plan-card active" data-plan="basic">
-          <span class="plan-tag">가장 많이 선택</span>
-          <div class="plan-title">2027 AI 신년운세 심층 리포트</div>
-          <div class="plan-price">9,900원 <span>/ 1회 건별 결제</span></div>
+      <div class="plans-grid-3">
+        <button type="button" class="plan-card" data-plan="lite">
+          <span class="plan-tag">가볍게 핵심만</span>
+          <div class="plan-title">2027 핵심 요약 리포트</div>
+          <div class="plan-anchor">9,900원</div>
+          <div class="plan-price">2,900원 <span>/ 1회</span></div>
           <ul class="plan-list">
-            <li>정밀 만세력 4기둥 + 오행 밸런스 해설</li>
-            <li>2027 정미년 총운 및 분기별(1-4분기) 전략</li>
-            <li>1-12월 월별 점수·키워드·실천 팁 전체</li>
+            <li>내 사주 캐릭터 심층 뼈때림 분석</li>
+            <li><b>2027 기회월 2개 · 주의월 2개</b> 정확한 월 공개</li>
+            <li>선택한 고민 맞춤 1:1 처방</li>
+            <li>2027 귀인 유형 vs 주의할 인물</li>
+            <li>핵심 행운 루틴 3가지</li>
+          </ul>
+        </button>
+
+        <button type="button" class="plan-card active" data-plan="basic">
+          <span class="plan-tag hot">가장 많이 선택</span>
+          <div class="plan-title">2027 심층 신년운세 풀 리포트</div>
+          <div class="plan-anchor">29,000원</div>
+          <div class="plan-price">9,900원 <span>/ 1회</span></div>
+          <ul class="plan-list">
+            <li>핵심 요약 리포트 전체 포함</li>
+            <li><b>1-12월 전체 월별 점수 그래프·팁</b></li>
+            <li>1-4분기별 전환 전략 & 리스크 방어</li>
             <li>재물 · 직장 · 관계 · 컨디션 4대 영역</li>
-            <li>맞춤 행운 루틴 5가지 · PDF 인쇄 저장</li>
+            <li>행운 루틴 5가지 · PDF 인쇄 저장</li>
           </ul>
         </button>
 
         <button type="button" class="plan-card" data-plan="premium">
           <span class="plan-tag">1:1 궁합 + 커리어 합본</span>
-          <div class="plan-title">2027 신년운세 + 궁합·커리어 합본</div>
-          <div class="plan-price">14,900원 <span>/ 1회 건별 결제</span></div>
+          <div class="plan-title">신년운세 + 궁합·커리어 합본</div>
+          <div class="plan-anchor">49,000원</div>
+          <div class="plan-price">14,900원 <span>/ 1회</span></div>
           <ul class="plan-list">
-            <li>기본 9,900원 리포트 전체 항목 포함</li>
-            <li>상대방 원국 대조 1:1 궁합 점수 및 호흡 분석</li>
-            <li>갈등 예방 대화 팁 & 2027 추천 공동 시기</li>
-            <li>상·하반기 커리어 포지셔닝·협업 전략</li>
+            <li>심층 풀 리포트 전체 항목 포함</li>
+            <li><b>상대방 원국 교차 1:1 궁합 점수</b></li>
+            <li>갈등 예방 대화 팁 & 추천 공동 시기</li>
+            <li>상·하반기 커리어 몸값 포지셔닝 플랜</li>
           </ul>
         </button>
       </div>
 
       <div id="partner-form-box" class="partner-box" style="display:none;">
         <div style="font-weight:700;font-size:14px;color:var(--gold-bright);margin-bottom:6px;">
-          상대방 정보 입력 (연인·배우자·동업자 — 선택 입력)
+          상대방 정보 입력 (연인·썸·배우자·동업자 — 선택 입력)
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
-          상대방 생년월일을 입력하면 두 사람의 오행과 일간을 직접 대조해 드립니다. 모를 경우 비워두셔도 내 원국 기준 최적 파트너 성향을 분석해 드립니다.
+          상대방 생년월일을 입력하면 두 사람의 일간과 오행을 직접 대조해 드립니다. 모르면 비워두셔도 내 원국 기준 최적 파트너 성향을 분석해 드립니다.
         </p>
         <div class="form-grid">
           <div class="field">
@@ -208,8 +260,12 @@
     <section class="card">
       <h2 class="section-title">자주 묻는 질문</h2>
       <details class="faq-item">
+        <summary>2,900원 핵심 요약과 9,900원 풀 리포트는 무엇이 다른가요?</summary>
+        <p>2,900원 요약본은 가장 궁금한 2027 기회월 2개·주의월 2개, 고민 맞춤 처방, 귀인/주의 인물 요약에 집중한 체험 상품이며, 9,900원 풀 리포트는 1-12월 전체 월별 점수 그래프·분기 전략·재물/직장/관계/컨디션 4대 영역과 PDF 저장까지 제공합니다.</p>
+      </details>
+      <details class="faq-item">
         <summary>결제 후 리포트는 어디에서, 얼마나 오래 볼 수 있나요?</summary>
-        <p>결제 승인 직후 전용 리포트 화면으로 자동 이동되며, 생성된 리포트 고유 링크를 통해 180일간 언제든 다시 열람하고 PDF 인쇄 또는 이미지 카드로 저장하실 수 있습니다.</p>
+        <p>결제 승인 직후 전용 리포트 화면으로 자동 이동되며, 생성된 고유 링크를 통해 180일간 언제든 다시 열람하고 PDF 인쇄 또는 이미지 카드로 저장하실 수 있습니다.</p>
       </details>
       <details class="faq-item">
         <summary>태어난 시간을 모르면 이용할 수 없나요?</summary>
@@ -234,10 +290,21 @@
       <div class="biz-info">
         <b>상호:</b> 솜사탕 | <b>대표자:</b> 송애희 | <b>사업자등록번호:</b> 402-37-23073 (간이과세자 · 통신판매업 신고면제 대상)<br>
         <b>사업장 주소:</b> 전남광주통합특별시 광산구 용아로 390, 2층 | <b>고객센터:</b> 010-2448-9726 | <b>이메일:</b> bluesky-1224@naver.com<br>
-        <b>상품 안내:</b> 2027 정미년 AI 신년운세 심층 리포트(9,900원) · 2027 신년운세+궁합·커리어 합본 리포트(14,900원) · 1회성 건별 결제 · 물리적 배송 없음(결제 즉시 웹 리포트 제공)<br>
+        <b>상품 안내:</b> 2027 핵심 요약 리포트(2,900원) · 2027 AI 신년운세 심층 리포트(9,900원) · 신년운세+궁합·커리어 합본 리포트(14,900원) · 1회성 건별 결제 · 물리적 배송 없음(결제 즉시 웹 리포트 제공)<br>
         <b>청소년 보호 안내:</b> 본 유료 콘텐츠는 만 19세 미만 미성년자의 단독 결제를 제한합니다.
       </div>
     </footer>
+  </div>
+
+  <!-- 하단 고정 Sticky CTA -->
+  <div id="sticky-cta" class="sticky-cta">
+    <div class="sticky-cta-inner">
+      <div>
+        <div class="sticky-cta-text" id="sticky-cta-title">🔓 내 2027 기회월·주의월 잠금 해제</div>
+        <div class="sticky-cta-sub">2,900원 핵심 요약 · 9,900원 12개월 풀 리포트</div>
+      </div>
+      <button type="button" id="btn-sticky-go" class="btn btn-primary btn-sm" style="width:auto;white-space:nowrap;">전체 열람하기</button>
+    </div>
   </div>
 
   <!-- 샘플 미리보기 모달 -->
@@ -248,8 +315,9 @@
         <button type="button" id="btn-close-sample" class="btn btn-secondary btn-sm">닫기</button>
       </div>
       <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="basic">9,900원 기본형</button>
-        <button type="button" class="tab-btn" data-tab="premium">14,900원 합본형</button>
+        <button type="button" class="tab-btn" data-tab="lite">2,900원 요약</button>
+        <button type="button" class="tab-btn active" data-tab="basic">9,900원 풀 리포트</button>
+        <button type="button" class="tab-btn" data-tab="premium">14,900원 합본</button>
       </div>
       <div id="sample-modal-body"></div>
     </div>

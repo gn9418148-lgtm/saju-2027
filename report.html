@@ -16,7 +16,7 @@
         <div class="brand-mark">丁未</div>
         <div>
           <div class="brand-title">정미록 2027</div>
-          <div class="brand-sub">나의 2027 정미년 심층 사주 리포트</div>
+          <div class="brand-sub">나의 2027 정미년 사주 리포트</div>
         </div>
       </a>
       <button type="button" class="header-pill" onclick="window.print()" style="cursor:pointer;">PDF 인쇄 / 저장</button>
@@ -34,24 +34,61 @@
 
     <div id="report-root" style="display:none;">
       <section class="card card-gold">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+        <div class="hero-badge" id="r-product-badge"></div>
+        <div class="character-bubble" style="margin-top:8px;">
+          <div class="char-seal">
+            <div class="char-seal-hanja" id="r-char-hanja">丁</div>
+            <div class="char-seal-code" id="r-char-code">일간</div>
+          </div>
           <div>
-            <div class="hero-badge" id="r-product-badge"></div>
-            <h1 class="section-title" id="r-headline" style="font-size:24px;"></h1>
-            <p class="section-sub" id="r-meta" style="margin-bottom:8px;"></p>
+            <div id="r-char-title" style="font-size:13px;color:var(--ok);font-weight:800;"></div>
+            <h1 class="section-title" id="r-headline" style="font-size:22px;margin:2px 0 4px;"></h1>
+            <p class="section-sub" id="r-meta" style="margin:0;"></p>
           </div>
         </div>
-        <p id="r-summary" style="font-size:15px;margin:10px 0 16px;"></p>
+
+        <p id="r-summary" style="font-size:15px;margin:10px 0;"></p>
+        <p id="r-concern-advice" style="font-size:14px;color:var(--gold-bright);margin:8px 0 14px;"></p>
+
+        <div class="roast-box" id="r-roast-box" style="display:none;">
+          <div class="roast-title">💬 내 사주 캐릭터 뼈때림 요약</div>
+          <ul class="roast-list" id="r-roast-list"></ul>
+        </div>
+
         <div class="share-row no-print">
           <button type="button" id="btn-r-print" class="btn btn-primary btn-sm" style="width:auto;">PDF 인쇄 / 저장</button>
-          <button type="button" id="btn-r-card" class="btn btn-outline-gold btn-sm">요약 카드 PNG 저장</button>
+          <button type="button" id="btn-r-card" class="btn btn-outline-gold btn-sm">캐릭터 카드 PNG 저장</button>
           <button type="button" id="btn-r-keep" class="btn btn-secondary btn-sm">내 리포트 보관 링크 복사</button>
           <button type="button" id="btn-r-share" class="btn btn-secondary btn-sm">친구 공유 링크 복사</button>
         </div>
       </section>
 
       <section class="card">
-        <h2 class="section-title">1. 사주 원국 4기둥 & 오행 분포</h2>
+        <h2 class="section-title">1. 2027 핵심 기회월 & 주의월 · 귀인/주의 인물</h2>
+        <div class="quarters-grid" style="margin-bottom:12px;">
+          <div class="quarter-card" style="border-color:rgba(78,205,196,0.35);">
+            <strong style="color:var(--ok);">📈 2027 기회월 TOP 2</strong>
+            <p id="r-peak-summary" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+          <div class="quarter-card" style="border-color:rgba(251,113,133,0.35);">
+            <strong style="color:var(--fire);">🛡️ 2027 주의월 2개</strong>
+            <p id="r-caution-summary" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+        </div>
+        <div class="quarters-grid">
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">🤝 챙겨야 할 귀인 유형</strong>
+            <p id="r-noble-type" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">🚧 선을 그어야 할 주의 인물</strong>
+            <p id="r-caution-type" style="font-size:13.5px;margin:6px 0 0;"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">2. 사주 원국 4기둥 & 오행 분포</h2>
         <p class="section-sub" id="r-daymaster"></p>
         <div id="r-pillars"></div>
         <div id="r-elements"></div>
@@ -60,19 +97,20 @@
         <p id="r-core-2027" style="font-size:14.5px;margin:8px 0;color:var(--gold-bright);"></p>
       </section>
 
-      <section class="card">
-        <h2 class="section-title">2. 2027 정미년 총운 & 분기별 흐름</h2>
+      <section id="r-year-card" class="card" style="display:none;">
+        <h2 class="section-title">3. 2027 정미년 총운 & 분기별 흐름</h2>
         <p id="r-overall" style="font-size:14.5px;margin:8px 0 14px;"></p>
         <div id="r-quarters" class="quarters-grid"></div>
       </section>
 
-      <section class="card">
-        <h2 class="section-title">3. 1-12월 월별 흐름표</h2>
+      <section id="r-monthly-card" class="card" style="display:none;">
+        <h2 class="section-title">4. 1-12월 전체 흐름 그래프 & 월별 가이드</h2>
+        <div id="r-month-chart" class="month-bar-chart"></div>
         <div id="r-monthly" class="monthly-grid"></div>
       </section>
 
-      <section class="card">
-        <h2 class="section-title">4. 재물 · 직장 · 관계 · 컨디션 4대 영역</h2>
+      <section id="r-domains-card" class="card" style="display:none;">
+        <h2 class="section-title">5. 재물 · 직장 · 관계 · 컨디션 4대 영역</h2>
         <div class="quarters-grid">
           <div class="quarter-card">
             <strong style="color:var(--gold-bright);">재물 · 현금흐름</strong>
@@ -94,7 +132,7 @@
       </section>
 
       <section id="r-compat-card" class="card card-gold" style="display:none;">
-        <h2 class="section-title">5. 1:1 사주 궁합 심층 분석</h2>
+        <h2 class="section-title">6. 1:1 사주 궁합 심층 분석</h2>
         <div class="keyword-chip" id="r-compat-score"></div>
         <h3 class="result-headline" id="r-compat-headline"></h3>
         <div id="r-partner-pillars"></div>
@@ -104,7 +142,7 @@
       </section>
 
       <section id="r-career-card" class="card" style="display:none;">
-        <h2 class="section-title">6. 2027 커리어·수익 포지셔닝 심층 플랜</h2>
+        <h2 class="section-title">7. 2027 커리어·수익 포지셔닝 심층 플랜</h2>
         <p id="r-cd-pos" style="font-size:14.5px;"></p>
         <div class="quarters-grid">
           <div class="quarter-card">
@@ -120,9 +158,19 @@
       </section>
 
       <section class="card">
-        <h2 class="section-title">맞춤 행운 키워드 & 실천 루틴 5가지</h2>
+        <h2 class="section-title">맞춤 행운 키워드 & 실천 루틴</h2>
         <p id="r-lucky-meta" style="font-size:14px;color:var(--gold-bright);"></p>
         <ul id="r-lucky-habits" style="padding-left:20px;font-size:14px;"></ul>
+      </section>
+
+      <!-- lite(2,900원) 구매자 전용 하단 1클릭 업셀 -->
+      <section id="r-upsell-card" class="card card-gold no-print" style="display:none;text-align:center;">
+        <div class="hero-badge">2,900원 요약본 구매자 안내</div>
+        <h2 class="section-title">1-12월 전체 흐름 그래프와 1:1 궁합까지 확인해 보시겠어요?</h2>
+        <p class="section-sub" style="margin-bottom:14px;">
+          방금 확인한 2027 기회월·주의월에 더해 12개월 전체 점수표, 분기별 전략, 재물·직장·관계·컨디션 풀 리포트를 바로 이어서 열어볼 수 있습니다.
+        </p>
+        <a href="./#checkout-section" class="btn btn-primary" style="width:auto;padding:12px 24px;">9,900원 풀 리포트 / 14,900원 궁합 합본 보기</a>
       </section>
 
       <div class="notice-box" id="r-disclaimer"></div>
@@ -166,12 +214,32 @@
         const doc = json.data;
         const saju = doc.saju;
         const rep = doc.report;
+        const ch = saju.character || {};
 
         document.getElementById("r-product-badge").textContent = `${doc.productName} · 주문 ${doc.orderId}`;
+        document.getElementById("r-char-hanja").textContent = saju.dayMaster.hanja;
+        document.getElementById("r-char-code").textContent = ch.code || saju.dayMaster.ko;
+        document.getElementById("r-char-title").textContent = ch.title || saju.dayMaster.label;
         document.getElementById("r-headline").textContent = rep.headline;
         document.getElementById("r-meta").textContent =
           `${saju.inputSummary.name} · ${saju.inputSummary.birthDate} (${saju.inputSummary.birthTime}) · ${saju.inputSummary.zodiac}띠`;
         document.getElementById("r-summary").textContent = rep.summary;
+        if (rep.concernAdvice) {
+          document.getElementById("r-concern-advice").textContent = rep.concernAdvice;
+        }
+        if (Array.isArray(rep.roastPoints) && rep.roastPoints.length) {
+          document.getElementById("r-roast-box").style.display = "block";
+          document.getElementById("r-roast-list").innerHTML = rep.roastPoints.map((x) => `<li>${x}</li>`).join("");
+        }
+
+        if (rep.keyMonthsHighlight) {
+          document.getElementById("r-peak-summary").textContent = rep.keyMonthsHighlight.peakSummary;
+          document.getElementById("r-caution-summary").textContent = rep.keyMonthsHighlight.cautionSummary;
+        }
+        if (rep.peopleGuide) {
+          document.getElementById("r-noble-type").textContent = rep.peopleGuide.nobleType;
+          document.getElementById("r-caution-type").textContent = rep.peopleGuide.cautionType;
+        }
 
         document.getElementById("r-daymaster").textContent = `${saju.dayMaster.label} — ${saju.dayMaster.trait}`;
         document.getElementById("r-pillars").innerHTML = renderPillarsHtml(saju.pillars);
@@ -180,32 +248,50 @@
         document.getElementById("r-core-elements").textContent = rep.coreAnalysis.elementBalance;
         document.getElementById("r-core-2027").textContent = rep.coreAnalysis.year2027Interaction;
 
-        document.getElementById("r-overall").textContent = rep.yearTheme2027.overall;
-        document.getElementById("r-quarters").innerHTML = rep.yearTheme2027.quarters
-          .map(
-            (q) => `<div class="quarter-card">
-              <strong style="color:var(--gold-bright);">${q.q} · ${q.focus}</strong>
-              <p style="font-size:13.5px;margin:6px 0 0;">${q.note}</p>
-            </div>`
-          )
-          .join("");
+        if (rep.yearTheme2027) {
+          document.getElementById("r-year-card").style.display = "block";
+          document.getElementById("r-overall").textContent = rep.yearTheme2027.overall;
+          document.getElementById("r-quarters").innerHTML = rep.yearTheme2027.quarters
+            .map(
+              (q) => `<div class="quarter-card">
+                <strong style="color:var(--gold-bright);">${q.q} · ${q.focus}</strong>
+                <p style="font-size:13.5px;margin:6px 0 0;">${q.note}</p>
+              </div>`
+            )
+            .join("");
+        }
 
-        document.getElementById("r-monthly").innerHTML = rep.monthlyGuide
-          .map(
-            (m) => `<div class="month-item">
-              <div class="month-head">
-                <span>${m.month}월 · ${m.keyword}</span>
-                <span class="score-pill">${m.score}점</span>
-              </div>
-              <p style="font-size:13px;color:var(--muted);margin:0;">${m.tip}</p>
-            </div>`
-          )
-          .join("");
+        if (Array.isArray(rep.monthlyGuide) && rep.monthlyGuide.length) {
+          document.getElementById("r-monthly-card").style.display = "block";
+          document.getElementById("r-month-chart").innerHTML = rep.monthlyGuide
+            .map((m) => {
+              const h = Math.max(20, Math.min(100, Math.round(((m.score - 60) / 35) * 80 + 18)));
+              return `<div class="month-bar-col">
+                <div class="month-bar-fill" style="height:${h}%;" title="${m.month}월 ${m.score}점"></div>
+                <div class="month-bar-lbl">${m.month}월</div>
+              </div>`;
+            })
+            .join("");
+          document.getElementById("r-monthly").innerHTML = rep.monthlyGuide
+            .map(
+              (m) => `<div class="month-item">
+                <div class="month-head">
+                  <span>${m.month}월 · ${m.keyword}</span>
+                  <span class="score-pill">${m.score}점</span>
+                </div>
+                <p style="font-size:13px;color:var(--muted);margin:0;">${m.tip}</p>
+              </div>`
+            )
+            .join("");
+        }
 
-        document.getElementById("r-dom-wealth").textContent = rep.domains.wealth;
-        document.getElementById("r-dom-career").textContent = rep.domains.career;
-        document.getElementById("r-dom-rel").textContent = rep.domains.relationship;
-        document.getElementById("r-dom-well").textContent = rep.domains.wellness;
+        if (rep.domains) {
+          document.getElementById("r-domains-card").style.display = "block";
+          document.getElementById("r-dom-wealth").textContent = rep.domains.wealth;
+          document.getElementById("r-dom-career").textContent = rep.domains.career;
+          document.getElementById("r-dom-rel").textContent = rep.domains.relationship;
+          document.getElementById("r-dom-well").textContent = rep.domains.wellness;
+        }
 
         if (doc.productType === "premium" && rep.compatibility) {
           document.getElementById("r-compat-card").style.display = "block";
@@ -227,6 +313,10 @@
           document.getElementById("r-cd-collab").textContent = `협업 궁합: ${rep.careerDeepDive.collaborationType}`;
         }
 
+        if (doc.productType === "lite") {
+          document.getElementById("r-upsell-card").style.display = "block";
+        }
+
         document.getElementById("r-lucky-meta").textContent =
           `추천 색상: ${rep.luckyGuide.color} | 숫자: ${rep.luckyGuide.number} | 공간·방향: ${rep.luckyGuide.direction}`;
         document.getElementById("r-lucky-habits").innerHTML = rep.luckyGuide.habits
@@ -240,6 +330,8 @@
           downloadSajuShareCard({
             name: saju.inputSummary.name,
             dayMasterLabel: saju.dayMaster.label,
+            characterTitle: ch.title || "",
+            characterCode: ch.code || "",
             keyword: saju.year2027.relation.keyword,
             oneLiner: rep.headline,
             pillars: saju.pillars,

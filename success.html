@@ -55,7 +55,9 @@
         birthDraft = JSON.parse(localStorage.getItem("saju27_birth_draft") || "{}");
       } catch {}
 
-      const productType = planFromQs || draft.productType || (amount === 14900 ? "premium" : "basic");
+      const inferredPlan = amount === 2900 ? "lite" : amount === 14900 ? "premium" : "basic";
+      const productType = planFromQs || draft.productType || inferredPlan;
+      const concern = draft.concern || birthDraft.concern || "overall";
       const birthData = draft.birthData && draft.birthData.birthDate ? draft.birthData : birthDraft;
       const partnerData = draft.partnerData || null;
 
@@ -76,6 +78,7 @@
               orderId,
               amount,
               productType,
+              concern,
               birthData,
               partnerData,
             }),

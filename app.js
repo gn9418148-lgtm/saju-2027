@@ -1,8 +1,13 @@
-// 정미록 (2027 정미년 AI 신년운세·사주 리포트) 프론트엔드 공통 스크립트
+// 정미록 (2027 정미년 AI 신년운세·사주 리포트) v2 고전환 프론트엔드 스크립트
 window.SAJU_CONFIG = {
   API_BASE: "https://koreapass-payment-confirm.volcano-nukki-txvxjeuy.workers.dev/saju",
   TOSS_CLIENT_KEY: "live_gck_c19ztgMZdrb6SNrfrMcmP3xQ7OdUOc2szP",
   PRODUCTS: {
+    lite: {
+      code: "lite",
+      price: 2900,
+      name: "2027 정미년 핵심 요약 리포트",
+    },
     basic: {
       code: "basic",
       price: 9900,
@@ -86,39 +91,36 @@ function renderElementBarsHtml(elements) {
   </div>`;
 }
 
-// Canvas 1080x1350 SNS 공유 카드 PNG 다운로드
-function downloadSajuShareCard({ name, dayMasterLabel, keyword, oneLiner, pillars, ratios }) {
+// Canvas 1080x1350 SNS 캐릭터 사주 카드 PNG 다운로드
+function downloadSajuShareCard({ name, dayMasterLabel, characterTitle, characterCode, keyword, oneLiner, pillars, ratios }) {
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
   canvas.height = 1350;
   const ctx = canvas.getContext("2d");
 
-  // 배경 그라데이션
   const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
-  grad.addColorStop(0, "#141320");
+  grad.addColorStop(0, "#171426");
   grad.addColorStop(0.55, "#0d1018");
-  grad.addColorStop(1, "#1e1620");
+  grad.addColorStop(1, "#221622");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // 외곽 골드 프레임
-  ctx.strokeStyle = "rgba(217, 180, 106, 0.55)";
+  ctx.strokeStyle = "rgba(217, 180, 106, 0.58)";
   ctx.lineWidth = 4;
-  ctx.strokeRect(44, 44, 992, 1262);
+  ctx.strokeRect(42, 42, 996, 1266);
 
   ctx.fillStyle = "#d9b46a";
   ctx.font = "bold 28px sans-serif";
-  ctx.fillText("2027 정미년(丁未年) · 정미록 사주 카드", 96, 120);
+  ctx.fillText("2027 정미년(丁未年) · 정미록 사주 캐릭터 카드", 92, 114);
 
   ctx.fillStyle = "#f3efe6";
-  ctx.font = "bold 46px serif";
-  ctx.fillText(`${name || "나"}님의 사주 원국`, 96, 195);
+  ctx.font = "bold 44px serif";
+  ctx.fillText(`${name || "나"}님의 캐릭터: ${characterTitle || dayMasterLabel || ""}`, 92, 184);
 
   ctx.fillStyle = "#4ecdc4";
-  ctx.font = "bold 30px sans-serif";
-  ctx.fillText(`${dayMasterLabel || ""}  ·  ${keyword || ""}`, 96, 252);
+  ctx.font = "bold 28px sans-serif";
+  ctx.fillText(`${characterCode || ""} · ${dayMasterLabel || ""} · ${keyword || ""}`, 92, 240);
 
-  // 4기둥 박스
   const cols = [
     pillars?.hour || { role: "시주", hanja: "時미상", ko: "삼주" },
     pillars?.day || { role: "일주", hanja: "--", ko: "" },
@@ -126,72 +128,70 @@ function downloadSajuShareCard({ name, dayMasterLabel, keyword, oneLiner, pillar
     pillars?.year || { role: "년주", hanja: "--", ko: "" },
   ];
   cols.forEach((p, idx) => {
-    const x = 96 + idx * 228;
-    const y = 305;
+    const x = 92 + idx * 228;
+    const y = 294;
     ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
-    ctx.fillRect(x, y, 204, 210);
-    ctx.strokeStyle = "rgba(217, 180, 106, 0.32)";
+    ctx.fillRect(x, y, 206, 206);
+    ctx.strokeStyle = "rgba(217, 180, 106, 0.35)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(x, y, 204, 210);
+    ctx.strokeRect(x, y, 206, 206);
 
     ctx.fillStyle = "#b5afa2";
-    ctx.font = "24px sans-serif";
-    ctx.fillText(p.role, x + 78, y + 46);
+    ctx.font = "23px sans-serif";
+    ctx.fillText(p.role, x + 78, y + 44);
 
     ctx.fillStyle = "#f2d594";
     ctx.font = "bold 54px serif";
-    ctx.fillText(p.hanja, x + 42, y + 124);
+    ctx.fillText(p.hanja, x + 42, y + 122);
 
     ctx.fillStyle = "#f3efe6";
     ctx.font = "bold 26px sans-serif";
-    ctx.fillText(p.ko, x + 72, y + 174);
+    ctx.fillText(p.ko, x + 72, y + 172);
   });
 
-  // 오행 바
   ctx.fillStyle = "#d9b46a";
   ctx.font = "bold 28px sans-serif";
-  ctx.fillText("원국 오행 분포", 96, 585);
+  ctx.fillText("원국 오행 분포", 92, 574);
   ["목", "화", "토", "금", "수"].forEach((el, idx) => {
-    const y = 622 + idx * 54;
+    const y = 612 + idx * 54;
     const pct = ratios?.[el] ?? 0;
     ctx.fillStyle = "#f3efe6";
     ctx.font = "26px sans-serif";
-    ctx.fillText(`${el}`, 96, y + 24);
+    ctx.fillText(`${el}`, 92, y + 24);
     ctx.fillStyle = "rgba(255,255,255,0.08)";
-    ctx.fillRect(160, y + 4, 700, 24);
+    ctx.fillRect(156, y + 4, 704, 24);
     ctx.fillStyle = EL_COLOR_MAP[el] || "#d9b46a";
-    ctx.fillRect(160, y + 4, Math.max(8, (700 * pct) / 100), 24);
+    ctx.fillRect(156, y + 4, Math.max(8, (704 * pct) / 100), 24);
     ctx.fillStyle = "#b5afa2";
     ctx.fillText(`${pct}%`, 884, y + 24);
   });
 
-  // 한 줄 운세 줄바꿈 렌더링
   ctx.fillStyle = "rgba(217, 180, 106, 0.12)";
-  ctx.fillRect(96, 920, 888, 220);
+  ctx.fillRect(92, 912, 896, 224);
   ctx.fillStyle = "#f2d594";
-  ctx.font = "bold 32px serif";
+  ctx.font = "bold 31px serif";
   const text = String(oneLiner || "");
   const lines = [];
   let cur = "";
   for (const ch of text) {
     cur += ch;
-    if (cur.length >= 24) {
+    if (cur.length >= 25) {
       lines.push(cur);
       cur = "";
     }
   }
   if (cur) lines.push(cur);
   lines.slice(0, 4).forEach((ln, i) => {
-    ctx.fillText(ln, 128, 985 + i * 48);
+    ctx.fillText(ln, 124, 978 + i * 48);
   });
 
   ctx.fillStyle = "#b5afa2";
   ctx.font = "22px sans-serif";
-  ctx.fillText("정미록 · 2027 정미년 AI 신년운세 (참고용 콘텐츠)", 96, 1225);
-  ctx.fillText("https://gn9418148-lgtm.github.io/saju-2027/", 96, 1262);
+  ctx.fillText("정미록 2027 · 내 사주 캐릭터 3초 무료 확인 (참고용 콘텐츠)", 92, 1222);
+  ctx.fillText("https://gn9418148-lgtm.github.io/saju-2027/", 92, 1258);
 
   const link = document.createElement("a");
-  link.download = `saju2027_${Date.now()}.png`;
+  link.download = `saju2027_character_${Date.now()}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
   sajuHit("share_card");
@@ -210,8 +210,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   sajuHit("visit");
 
-  // 공유 유입 배너 처리 (?share=REPORT_ID 또는 ?k=키워드)
+  // 공유 초대 배너 (?share=ID 또는 ?from=이름&ch=캐릭터)
   const shareId = params.get("share");
+  const fromName = params.get("from");
+  const fromChar = params.get("ch");
   if (shareId) {
     fetch(`${window.SAJU_CONFIG.API_BASE}/share?id=${encodeURIComponent(shareId)}`)
       .then((r) => r.json())
@@ -221,17 +223,41 @@ document.addEventListener("DOMContentLoaded", () => {
           const title = document.getElementById("share-banner-title");
           const desc = document.getElementById("share-banner-desc");
           if (box && title && desc) {
-            title.textContent = `${d.share.name}님이 2027 정미년 사주 카드를 공유했어요`;
-            desc.textContent = `${d.share.dayMasterLabel} · ${d.share.keyword} — 아래에서 내 2027년 무료 한 줄 운세도 바로 확인해 보세요.`;
+            title.textContent = `${d.share.name}님의 2027 사주 캐릭터: [${d.share.characterTitle || d.share.dayMasterLabel}]`;
+            desc.textContent = `키워드 «${d.share.keyword}» — 아래에서 내 2027 사주 캐릭터와 기회월도 3초 만에 확인해 보세요.`;
             box.style.display = "block";
           }
         }
       })
       .catch(() => {});
+  } else if (fromName || fromChar) {
+    const box = document.getElementById("share-banner");
+    const title = document.getElementById("share-banner-title");
+    const desc = document.getElementById("share-banner-desc");
+    if (box && title && desc) {
+      title.textContent = `${fromName || "친구"}님이 2027 사주 캐릭터 [${fromChar || "정미년"}] 결과를 보냈어요`;
+      desc.textContent = "내 생년월일을 넣고 2027 사주 캐릭터와 궁합 힌트를 3초 만에 확인해 보세요!";
+      box.style.display = "block";
+    }
   }
 
+  let selectedConcern = "overall";
   let selectedPlan = "basic";
   let lastFreeData = null;
+  let isCheckoutInView = false;
+
+  // 고민 테마 칩
+  const concernChips = document.querySelectorAll(".concern-chip");
+  concernChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      selectedConcern = chip.dataset.concern || "overall";
+      concernChips.forEach((c) => c.classList.toggle("active", c === chip));
+      sajuHit("concern_pick");
+      if (selectedConcern === "love") {
+        selectPlan("premium", false);
+      }
+    });
+  });
 
   // 무료 폼 기본값 복원
   try {
@@ -241,6 +267,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (saved.birthDate) document.getElementById("birth-date").value = saved.birthDate;
       if (saved.birthTime) document.getElementById("birth-time").value = saved.birthTime;
       if (saved.gender) document.getElementById("birth-gender").value = saved.gender;
+      if (saved.concern) {
+        selectedConcern = saved.concern;
+        concernChips.forEach((c) => c.classList.toggle("active", c.dataset.concern === selectedConcern));
+      }
     }
   } catch {}
 
@@ -249,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const birthDate = document.getElementById("birth-date").value || "";
     const birthTime = document.getElementById("birth-time").value || "unknown";
     const gender = document.getElementById("birth-gender").value || "unspecified";
-    return { name, birthDate, birthTime, gender };
+    return { name, birthDate, birthTime, gender, concern: selectedConcern };
   }
 
   function saveBirthForm(data) {
@@ -258,10 +288,43 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch {}
   }
 
-  // 무료 사주 조회 실행
+  // 3단계 도파민 로딩 애니메이션
+  const loadingBox = document.getElementById("loading-steps");
+  const freeResultEl = document.getElementById("free-result");
   const freeForm = document.getElementById("free-saju-form");
   const freeBtn = document.getElementById("btn-free-submit");
-  const freeResultEl = document.getElementById("free-result");
+
+  async function runDopamineLoading(fetchPromise) {
+    const s1 = document.getElementById("lstep-1");
+    const s2 = document.getElementById("lstep-2");
+    const s3 = document.getElementById("lstep-3");
+    [s1, s2, s3].forEach((el) => {
+      el.classList.remove("active", "done");
+    });
+    loadingBox.style.display = "block";
+    freeResultEl.style.display = "none";
+
+    s1.classList.add("active");
+    const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    const timerSeq = (async () => {
+      await delay(550);
+      s1.classList.remove("active");
+      s1.classList.add("done");
+      s2.classList.add("active");
+      await delay(650);
+      s2.classList.remove("active");
+      s2.classList.add("done");
+      s3.classList.add("active");
+      await delay(450);
+      s3.classList.remove("active");
+      s3.classList.add("done");
+    })();
+
+    const [resData] = await Promise.all([fetchPromise, timerSeq]);
+    loadingBox.style.display = "none";
+    return resData;
+  }
 
   freeForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -272,49 +335,123 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     saveBirthForm(form);
     freeBtn.disabled = true;
-    freeBtn.textContent = "만세력 & AI 분석 생성 중...";
+    freeBtn.textContent = "정밀 만세력 분석 중...";
     sajuHit("free_run");
 
     try {
-      const res = await fetch(`${window.SAJU_CONFIG.API_BASE}/free`, {
+      const fetchPromise = fetch(`${window.SAJU_CONFIG.API_BASE}/free`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
+      }).then(async (res) => {
+        const data = await res.json();
+        return { ok: res.ok && data.ok, data };
       });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        alert(data.message || "운세를 불러오는 중 오류가 발생했습니다.");
+
+      const result = await runDopamineLoading(fetchPromise);
+      if (!result.ok) {
+        alert(result.data?.message || "운세를 불러오는 중 오류가 발생했습니다.");
         return;
       }
-      lastFreeData = data;
-      renderFreeResult(data);
+      lastFreeData = result.data;
+      renderFreeResult(result.data);
     } catch {
+      loadingBox.style.display = "none";
       alert("네트워크 상태를 확인한 뒤 다시 시도해 주세요.");
     } finally {
       freeBtn.disabled = false;
-      freeBtn.textContent = "무료로 2027 정미년 한 줄 운세 보기";
+      freeBtn.textContent = "무료로 내 2027 사주 캐릭터 보기";
     }
   });
 
   function renderFreeResult(data) {
     const { saju, reading } = data;
+    const ch = saju.character || {};
+    const sealBox = document.getElementById("char-seal-box");
+    if (sealBox && ch.badgeColor) sealBox.style.borderColor = ch.badgeColor;
+    document.getElementById("char-seal-hanja").textContent = saju.dayMaster.hanja;
+    document.getElementById("char-seal-code").textContent = ch.code || saju.dayMaster.ko;
+
+    document.getElementById("free-keyword").textContent = `${reading.concernLabel || ""} · ${reading.keyword}`;
+    document.getElementById("free-oneliner").textContent = reading.oneLiner;
+    document.getElementById("free-concern-hook").textContent = reading.concernHook || "";
+
+    const roastEl = document.getElementById("free-roast-list");
+    roastEl.innerHTML = (reading.roastPoints || ch.roastPoints || [])
+      .map((line) => `<li>${line}</li>`)
+      .join("");
+
     document.getElementById("free-pillars").innerHTML = renderPillarsHtml(saju.pillars);
     document.getElementById("free-elements").innerHTML = renderElementBarsHtml(saju.elements);
-    document.getElementById("free-keyword").textContent = reading.keyword;
-    document.getElementById("free-oneliner").textContent = reading.oneLiner;
     document.getElementById("free-summary").textContent = reading.summary;
     document.getElementById("free-lucky").textContent = `균형 팁: ${reading.luckyHint}`;
-    document.getElementById("free-teaser").textContent = reading.previewTeaser;
+
+    // 블러 페이월 4카드 렌더링
+    const blurGrid = document.getElementById("blur-cards-grid");
+    const locked = reading.lockedPreview || [];
+    blurGrid.innerHTML = locked
+      .map(
+        (item) => `
+      <button type="button" class="blur-card" data-plan-rec="${item.recommendedPlan || "basic"}">
+        <div class="blur-badge">${item.badge}</div>
+        <div class="blur-title">🔒 ${item.title}</div>
+        <p class="blur-lead">${item.visibleLead}</p>
+        <div class="blur-wrap">
+          <div class="blur-secret">${item.blurredText}</div>
+          <div class="blur-lock-pill"><span>눌러서 잠금 해제하기</span></div>
+        </div>
+      </button>`
+      )
+      .join("");
+
+    blurGrid.querySelectorAll(".blur-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        sajuHit("blur_tap");
+        const rec = card.dataset.planRec || "basic";
+        selectPlan(rec, true);
+        document.getElementById("checkout-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
     freeResultEl.style.display = "block";
+    updateStickyCta();
     freeResultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  // 카드 PNG 다운로드 / 공유 링크 복사
+  // Sticky CTA 제어
+  const stickyEl = document.getElementById("sticky-cta");
+  const checkoutEl = document.getElementById("checkout-section");
+  function updateStickyCta() {
+    if (!stickyEl) return;
+    const show = Boolean(lastFreeData) && !isCheckoutInView;
+    stickyEl.classList.toggle("visible", show);
+    if (lastFreeData) {
+      const name = lastFreeData.saju?.inputSummary?.name || "나";
+      document.getElementById("sticky-cta-title").textContent = `🔓 ${name}님의 2027 기회월·주의월 잠금 해제`;
+    }
+  }
+  if ("IntersectionObserver" in window && checkoutEl) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        isCheckoutInView = entries.some((e) => e.isIntersecting);
+        updateStickyCta();
+      },
+      { threshold: 0.1 }
+    );
+    obs.observe(checkoutEl);
+  }
+  document.getElementById("btn-sticky-go")?.addEventListener("click", () => {
+    checkoutEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // 카드 PNG 다운로드 / 바이럴 문구 복사
   document.getElementById("btn-download-card").addEventListener("click", () => {
     if (!lastFreeData) return;
     downloadSajuShareCard({
       name: lastFreeData.saju.inputSummary.name,
       dayMasterLabel: lastFreeData.saju.dayMaster.label,
+      characterTitle: lastFreeData.saju.character?.title || "",
+      characterCode: lastFreeData.saju.character?.code || "",
       keyword: lastFreeData.reading.keyword,
       oneLiner: lastFreeData.reading.oneLiner,
       pillars: lastFreeData.saju.pillars,
@@ -323,32 +460,41 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("btn-copy-share").addEventListener("click", async () => {
-    const url = `${location.origin}${location.pathname}?src=share_free`;
+    const name = lastFreeData?.saju?.inputSummary?.name || "나";
+    const title = lastFreeData?.saju?.character?.title || "2027 정미년";
+    const code = lastFreeData?.saju?.character?.code || "정미";
+    const shareUrl = `${location.origin}${location.pathname}?from=${encodeURIComponent(name)}&ch=${encodeURIComponent(code)}&src=share_free`;
+    const copyMsg = `내 2027 정미년 사주 캐릭터는 [${title} · ${code}]이래 👀 너는 뭐 나오는지 3초 만에 봐봐 👉 ${shareUrl}`;
     try {
-      await navigator.clipboard.writeText(url);
-      alert("공유 링크가 복사되었습니다. 친구나 스레드·인스타에 붙여넣어 보세요!");
+      await navigator.clipboard.writeText(copyMsg);
+      alert("캐릭터 공유 문구와 링크가 복사되었습니다. 카톡·스레드·인스타에 바로 붙여넣어 보세요!");
       sajuHit("share_copy");
     } catch {
-      prompt("아래 링크를 복사해 주세요:", url);
+      prompt("아래 문구를 복사해 공유해 주세요:", copyMsg);
     }
   });
 
-  // 샘플 모달
+  // 샘플 모달 (3탭)
   const modal = document.getElementById("sample-modal");
   const sampleBody = document.getElementById("sample-modal-body");
   const SAMPLE_CONTENT = {
+    lite: `
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 경금 원석 · 2027 핵심 요약 리포트 (2,900원)</h4>
+      <p style="font-size:13.5px;color:var(--muted);">• <b>내 캐릭터 심층 진단:</b> 애매한 걸 못 참는 칼 같은 결단 원석 (금 38% · 화 25% · 목 0%)</p>
+      <p style="font-size:13.5px;"><b>1. 2027 기회월 2개 & 주의월 2개:</b> 기회월 <b>8월(89점)·12월(88점)</b>에 승부수를 띄우고, 주의월 <b>1월(75점)·4월(77점)</b>에는 큰 지출과 감정적 결정을 늦추는 전략.</p>
+      <p style="font-size:13.5px;"><b>2. 귀인 유형 vs 주의 인물:</b> 목(木) 기운의 차분한 기록형 파트너가 핵심 조력자, 속도만 앞세우는 사람은 서면 확인 필수.</p>
+    `,
     basic: `
-      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 경庚 일간 · 2027 정미년 심층 리포트 (9,900원)</h4>
-      <p style="font-size:13.5px;color:var(--muted);">• <b>원국 요약:</b> 경오·신사·경진·계미 (금 38% · 화 25% · 토 25% · 수 13% · 목 0%)</p>
-      <p style="font-size:13.5px;"><b>1. 총운 & 분기별 전략:</b> 1분기에는 고정비·일정 구조를 3가지 핵심 과제로 압축하고, 2분기 오미합(午未合) 시기에 외부 제안과 협업을 넓히는 흐름이 좋습니다.</p>
-      <p style="font-size:13.5px;"><b>2. 12개월 흐름표(일부):</b> 3월(관계 확장 81점) · 7월(내실 보강 87점) · 10월(실리 확보 82점)</p>
-      <p style="font-size:13.5px;"><b>3. 재물·직장·관계·컨디션 4대 영역 + 행운 습관 5가지:</b> 결제 즉시 전용 페이지에서 전체 12개월 표와 PDF 저장 기능을 열람합니다.</p>
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 경금 원석 · 2027 심층 신년운세 풀 리포트 (9,900원)</h4>
+      <p style="font-size:13.5px;color:var(--muted);">• <b>2,900원 핵심 요약 전체 포함 + 12개월 전체 흐름·4대 영역·PDF 저장</b></p>
+      <p style="font-size:13.5px;"><b>1. 12개월 점수 그래프 & 월별 실천 팁:</b> 1월(75점 기초점검)부터 8월(89점 전환신호)·12월(88점 매듭)까지 전 구간 제공.</p>
+      <p style="font-size:13.5px;"><b>2. 분기별(1-4분기) + 재물·직장·관계·컨디션 4대 영역:</b> 결제 즉시 전용 페이지에서 확인하고 PDF로 저장합니다.</p>
     `,
     premium: `
       <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 1:1 궁합 + 커리어 합본 리포트 (14,900원)</h4>
-      <p style="font-size:13.5px;color:var(--muted);">• <b>기본 9,900원 리포트 전체 포함 + 추가 2대 심층 섹션</b></p>
-      <p style="font-size:13.5px;"><b>4. 상대방과의 1:1 사주 궁합 분석:</b> 본인 원국과 상대방 원국의 오행 보완도·호흡 점수(예: 91점), 갈등을 줄이는 대화 타이밍, 2027년 함께 추진하기 좋은 시기를 제공합니다.</p>
-      <p style="font-size:13.5px;"><b>5. 2027 커리어·수익 포지셔닝 플랜:</b> 상반기 포트폴리오 정리 전략, 하반기 조건 협상 포인트, 잘 맞는 협업 파트너 유형까지 구체적으로 정리합니다.</p>
+      <p style="font-size:13.5px;color:var(--muted);">• <b>9,900원 풀 리포트 전체 포함 + 추가 2대 심층 섹션</b></p>
+      <p style="font-size:13.5px;"><b>3. 상대방과의 1:1 사주 궁합 분석:</b> 본인 원국과 상대방 원국의 오행 보완도·호흡 점수(예: 91점), 갈등을 줄이는 대화 타이밍, 2027 추천 공동 시기를 제공합니다.</p>
+      <p style="font-size:13.5px;"><b>4. 2027 커리어·수익 포지셔닝 플랜:</b> 상반기 포트폴리오 정리 전략, 하반기 조건 협상 포인트, 잘 맞는 협업 파트너 유형까지 구체적으로 정리합니다.</p>
     `,
   };
 
@@ -395,13 +541,13 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("PaymentWidget init error", e);
   }
 
-  // 상품 전환 (9,900원 <-> 14,900원)
+  // 3단 상품 전환 (2,900원 <-> 9,900원 <-> 14,900원)
   const planCards = document.querySelectorAll(".plan-card");
   const partnerBox = document.getElementById("partner-form-box");
   const payBtn = document.getElementById("btn-toss-pay");
 
-  function selectPlan(planKey) {
-    selectedPlan = planKey === "premium" ? "premium" : "basic";
+  function selectPlan(planKey, trackHit = true) {
+    selectedPlan = window.SAJU_CONFIG.PRODUCTS[planKey] ? planKey : "basic";
     const prod = window.SAJU_CONFIG.PRODUCTS[selectedPlan];
     planCards.forEach((c) => c.classList.toggle("active", c.dataset.plan === selectedPlan));
     partnerBox.style.display = selectedPlan === "premium" ? "block" : "none";
@@ -411,11 +557,13 @@ document.addEventListener("DOMContentLoaded", () => {
         paymentMethodWidget.updateAmount(prod.price);
       } catch {}
     }
-    sajuHit(selectedPlan === "premium" ? "plan_14900" : "plan_9900");
+    if (trackHit) {
+      sajuHit(`plan_${prod.price}`);
+    }
   }
 
   planCards.forEach((card) => {
-    card.addEventListener("click", () => selectPlan(card.dataset.plan));
+    card.addEventListener("click", () => selectPlan(card.dataset.plan, true));
   });
 
   // 결제 요청
@@ -447,6 +595,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "saju27_pending_order",
         JSON.stringify({
           productType: selectedPlan,
+          concern: selectedConcern,
           price: prod.price,
           birthData,
           partnerData,
