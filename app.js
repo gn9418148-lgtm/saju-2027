@@ -163,31 +163,63 @@ function sajuHit(ev, extra = {}) {
 
 function renderPillarsHtml(pillars) {
   if (!pillars) return "";
-  const list = [
-    pillars.hour || {
-      role: "시주",
-      hanja: "時미상",
-      ko: "시간 미상",
-      stemEl: "-",
-      branchEl: "삼주 분석",
-    },
-    pillars.day,
-    pillars.month,
-    pillars.year,
+  const elClsMap = {
+    목: "el-wood",
+    화: "el-fire",
+    토: "el-earth",
+    금: "el-metal",
+    수: "el-water",
+  };
+  const cols = [
+    { key: "hour", label: "생시(시주)", isDay: false, p: pillars.hour || null },
+    { key: "day", label: "생일 · 나", isDay: true, p: pillars.day || null },
+    { key: "month", label: "생월(월주)", isDay: false, p: pillars.month || null },
+    { key: "year", label: "생년(년주)", isDay: false, p: pillars.year || null },
   ];
-  return `<div class="pillars-grid">
-    ${list
-      .map(
-        (p) => `
-      <div class="pillar-box">
-        <div class="pillar-role">${p.role}</div>
-        <div class="pillar-hanja">${p.hanja}</div>
-        <div class="pillar-ko">${p.ko}</div>
-        <div class="pillar-el">${p.stemEl === "-" ? p.branchEl : `${p.stemEl} · ${p.branchEl}`}</div>
-      </div>`
-      )
-      .join("")}
-  </div>`;
+
+  const renderTile = (hanja, ko, el) => {
+    if (!hanja || hanja === "-") {
+      return `<div class="hanja-tile el-empty">
+        <div class="hanja-ch">미상</div>
+        <div class="hanja-ko">${ko || "삼주"}</div>
+      </div>`;
+    }
+    const cls = elClsMap[el] || "el-empty";
+    return `<div class="hanja-tile ${cls}">
+      <div class="hanja-ch">${hanja}</div>
+      <div class="hanja-ko">${ko || ""}${el && el !== "-" ? ` · ${el}` : ""}</div>
+    </div>`;
+  };
+
+  const colsHtml = cols
+    .map(({ label, isDay, p }) => {
+      if (!p) {
+        return `<div class="pillar-col">
+          <div class="pillar-col-role">${label}</div>
+          ${renderTile("", "삼주", "-")}
+          ${renderTile("", "기준", "-")}
+        </div>`;
+      }
+      const sHanja = p.stemHanja || (p.hanja ? p.hanja.charAt(0) : "");
+      const bHanja = p.branchHanja || (p.hanja ? p.hanja.charAt(1) : "");
+      const sKo = p.stemKo || (p.ko ? p.ko.charAt(0) : "");
+      const bKo = p.branchKo || (p.ko ? p.ko.charAt(1) : "");
+      return `<div class="pillar-col${isDay ? " is-day" : ""}">
+        <div class="pillar-col-role">${label}</div>
+        ${renderTile(sHanja, sKo, p.stemEl)}
+        ${renderTile(bHanja, bKo, p.branchEl)}
+      </div>`;
+    })
+    .join("");
+
+  return `<div class="pillars-8-grid">${colsHtml}</div>
+    <div class="pillars-8-legend">
+      <span class="leg-dot el-wood">목(나무)</span>
+      <span class="leg-dot el-fire">화(불)</span>
+      <span class="leg-dot el-earth">토(흙)</span>
+      <span class="leg-dot el-metal">금(쇠)</span>
+      <span class="leg-dot el-water">수(물)</span>
+    </div>`;
 }
 
 function renderElementBarsHtml(elements) {

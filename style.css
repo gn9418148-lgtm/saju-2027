@@ -1754,6 +1754,167 @@ details.faq-item p {
   color: var(--muted);
 }
 
+.pillars-8-wrap {
+  margin: 12px 0 14px;
+  padding: 12px 12px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-soft);
+}
+
+.pillars-8-head {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin-bottom: 10px;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.pillars-8-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pillar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 5px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.pillar-col.is-day {
+  border-color: rgba(242, 213, 148, 0.58);
+  background: rgba(217, 180, 106, 0.09);
+}
+
+.pillar-col-role {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pillar-col.is-day .pillar-col-role {
+  color: var(--gold-bright);
+}
+
+.hanja-tile {
+  border-radius: 10px;
+  padding: 9px 4px 7px;
+  text-align: center;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-soft);
+}
+
+.hanja-ch {
+  font-family: "Noto Serif KR", serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hanja-ko {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 3px;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+.hanja-tile.el-wood {
+  background: rgba(52, 211, 153, 0.13);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+
+.hanja-tile.el-fire {
+  background: rgba(251, 113, 133, 0.13);
+  border-color: rgba(251, 113, 133, 0.45);
+  color: #fda4af;
+}
+
+.hanja-tile.el-earth {
+  background: rgba(251, 191, 36, 0.13);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fcd34d;
+}
+
+.hanja-tile.el-metal {
+  background: rgba(226, 232, 240, 0.12);
+  border-color: rgba(203, 213, 225, 0.48);
+  color: #e2e8f0;
+}
+
+.hanja-tile.el-water {
+  background: rgba(96, 165, 250, 0.13);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+}
+
+.hanja-tile.el-empty {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+}
+
+.hanja-tile.el-empty .hanja-ch {
+  font-size: 14px;
+  font-family: inherit;
+  padding: 5px 0 4px;
+}
+
+.pillars-8-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-top: 9px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.leg-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.leg-dot::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.leg-dot.el-wood::before { background: #34d399; }
+.leg-dot.el-fire::before { background: #fb7185; }
+.leg-dot.el-earth::before { background: #fbbf24; }
+.leg-dot.el-metal::before { background: #cbd5e1; }
+.leg-dot.el-water::before { background: #60a5fa; }
+
+@media (max-width: 400px) {
+  .pillars-8-grid {
+    gap: 5px;
+  }
+  .pillar-col {
+    padding: 5px 3px;
+  }
+  .hanja-ch {
+    font-size: 21px;
+  }
+  .hanja-ko {
+    font-size: 10px;
+  }
+}
+
 @media print {
   body {
     background: #ffffff;
@@ -1769,13 +1930,22 @@ details.faq-item p {
   }
   .pillar-box,
   .quarter-card,
-  .month-item {
+  .month-item,
+  .pillars-8-wrap,
+  .pillar-col {
     background: #f7f7f7;
     color: #111111;
   }
+  .hanja-tile {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-width: 2px !important;
+  }
   .pillar-hanja,
   .result-headline,
-  .section-title {
+  .section-title,
+  .pillars-8-head,
+  .pillar-col.is-day .pillar-col-role {
     color: #111111;
   }
 }
