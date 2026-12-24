@@ -48,106 +48,96 @@
           </div>
         </div>
 
-        <p id="r-summary" style="font-size:15px;margin:10px 0;"></p>
-        <p id="r-concern-advice" style="font-size:14px;color:var(--gold-bright);margin:8px 0 14px;"></p>
-
-        <div class="roast-box" id="r-roast-box" style="display:none;">
-          <div class="roast-title">💬 내 사주 캐릭터 뼈때림 요약</div>
-          <ul class="roast-list" id="r-roast-list"></ul>
-        </div>
+        <p id="r-summary" style="font-size:15px;margin:14px 0 10px;"></p>
+        <p id="r-concern-advice" style="font-size:14px;color:var(--gold-bright);margin:0 0 16px;"></p>
 
         <div class="share-row no-print">
-          <button type="button" id="btn-r-ics" class="btn btn-primary btn-sm" style="width:auto;">📅 2027 폰 달력(.ics) 저장</button>
-          <button type="button" id="btn-r-print" class="btn btn-outline-gold btn-sm">PDF 인쇄 / 저장</button>
-          <button type="button" id="btn-r-card" class="btn btn-outline-gold btn-sm">캐릭터 카드 PNG 저장</button>
-          <button type="button" id="btn-r-keep" class="btn btn-secondary btn-sm">내 리포트 보관 링크 복사</button>
-          <button type="button" id="btn-r-share" class="btn btn-secondary btn-sm">친구 공유 링크 복사</button>
+          <button type="button" id="btn-r-ics" class="btn btn-primary btn-sm" style="width:auto;">📅 폰 달력 저장</button>
+          <button type="button" id="btn-r-print" class="btn btn-outline-gold btn-sm">📄 PDF 저장</button>
         </div>
       </section>
 
       <section id="r-qa-card" class="card qa-answer-card" style="display:none;">
-        <h2 class="section-title">🎯 내 질문에 대한 2027 정미년 맞춤 답변</h2>
+        <h2 class="section-title">🎯 내 고민 맞춤 답변</h2>
         <div class="qa-question-pill" id="r-qa-question"></div>
-        <p id="r-qa-answer" style="font-size:15px;margin:6px 0 8px;"></p>
+        <p id="r-qa-answer" style="font-size:15px;margin:10px 0 12px;"></p>
         <div class="qa-action-box" id="r-qa-action"></div>
       </section>
 
       <section class="card">
-        <h2 class="section-title">1. 2027 핵심 기회월 & 주의월 · 귀인/주의 인물</h2>
-        <div class="quarters-grid" style="margin-bottom:12px;">
+        <h2 class="section-title">📅 잘 풀리는 달 vs 조심할 달</h2>
+        <div class="quarters-grid" style="margin-top:12px;">
           <div class="quarter-card" style="border-color:rgba(78,205,196,0.35);">
-            <strong style="color:var(--ok);">📈 2027 기회월 TOP 2</strong>
-            <p id="r-peak-summary" style="font-size:13.5px;margin:6px 0 0;"></p>
+            <strong style="color:var(--ok);">📈 잘 풀리는 달 TOP 2</strong>
+            <p id="r-peak-summary" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
           <div class="quarter-card" style="border-color:rgba(251,113,133,0.35);">
-            <strong style="color:var(--fire);">🛡️ 2027 주의월 2개</strong>
-            <p id="r-caution-summary" style="font-size:13.5px;margin:6px 0 0;"></p>
-          </div>
-        </div>
-        <div class="quarters-grid">
-          <div class="quarter-card">
-            <strong style="color:var(--gold-bright);">🤝 챙겨야 할 귀인 유형</strong>
-            <p id="r-noble-type" style="font-size:13.5px;margin:6px 0 0;"></p>
-          </div>
-          <div class="quarter-card">
-            <strong style="color:var(--gold-bright);">🚧 선을 그어야 할 주의 인물</strong>
-            <p id="r-caution-type" style="font-size:13.5px;margin:6px 0 0;"></p>
+            <strong style="color:var(--fire);">🛡️ 조심할 달 2개</strong>
+            <p id="r-caution-summary" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
         </div>
       </section>
 
       <section id="r-traps-card" class="card" style="display:none;">
-        <h2 class="section-title">⚠️ 2027년 경계할 행동 함정 3가지 (덕담 없는 현실 체크)</h2>
-        <p class="section-sub">원국 오행 편향과 정미년 세운 교차상 반복되기 쉬운 리스크 3가지를 먼저 짚었습니다.</p>
-        <div id="r-traps-list" class="trap-list"></div>
+        <h2 class="section-title">⚠️ 2027년 꼭 피해야 할 실수 3가지</h2>
+        <div id="r-traps-list" class="trap-list" style="margin-top:12px;"></div>
       </section>
 
       <section class="card">
-        <h2 class="section-title">2. 사주 원국 4기둥 & 오행 분포</h2>
-        <p class="section-sub" id="r-daymaster"></p>
-        <div id="r-pillars"></div>
-        <div id="r-elements"></div>
-        <p id="r-core-daymaster" style="font-size:14.5px;margin:12px 0 8px;"></p>
-        <p id="r-core-elements" style="font-size:14.5px;margin:8px 0;"></p>
-        <p id="r-core-2027" style="font-size:14.5px;margin:8px 0;color:var(--gold-bright);"></p>
+        <h2 class="section-title">🤝 잘 맞는 사람 vs 조심할 사람</h2>
+        <div class="quarters-grid" style="margin-top:12px;">
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">가까이하면 좋은 사람</strong>
+            <p id="r-noble-type" style="font-size:14px;margin:8px 0 0;"></p>
+          </div>
+          <div class="quarter-card">
+            <strong style="color:var(--gold-bright);">거리를 둘 사람</strong>
+            <p id="r-caution-type" style="font-size:14px;margin:8px 0 0;"></p>
+          </div>
+        </div>
       </section>
 
+      <div class="roast-box card" id="r-roast-box" style="display:none;margin-bottom:22px;">
+        <div class="roast-title">💬 솔직히 이런 편이죠?</div>
+        <ul class="roast-list" id="r-roast-list"></ul>
+      </div>
+
       <section id="r-year-card" class="card" style="display:none;">
-        <h2 class="section-title">3. 2027 정미년 총운 & 분기별 흐름</h2>
+        <h2 class="section-title">2027년 분기별 흐름</h2>
         <p id="r-overall" style="font-size:14.5px;margin:8px 0 14px;"></p>
         <div id="r-quarters" class="quarters-grid"></div>
       </section>
 
       <section id="r-monthly-card" class="card" style="display:none;">
-        <h2 class="section-title">4. 1-12월 전체 흐름 그래프 & 월별 가이드</h2>
+        <h2 class="section-title">1-12월 월별 그래프 & 행동 팁</h2>
         <div id="r-month-chart" class="month-bar-chart"></div>
         <div id="r-monthly" class="monthly-grid"></div>
       </section>
 
       <section id="r-domains-card" class="card" style="display:none;">
-        <h2 class="section-title">5. 재물 · 직장 · 관계 · 컨디션 4대 영역</h2>
-        <div class="quarters-grid">
+        <h2 class="section-title">재물 · 직장 · 관계 · 건강</h2>
+        <div class="quarters-grid" style="margin-top:12px;">
           <div class="quarter-card">
-            <strong style="color:var(--gold-bright);">재물 · 현금흐름</strong>
-            <p id="r-dom-wealth" style="font-size:13.5px;margin:6px 0 0;"></p>
+            <strong style="color:var(--gold-bright);">돈 · 지출</strong>
+            <p id="r-dom-wealth" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
           <div class="quarter-card">
-            <strong style="color:var(--gold-bright);">직장 · 커리어</strong>
-            <p id="r-dom-career" style="font-size:13.5px;margin:6px 0 0;"></p>
+            <strong style="color:var(--gold-bright);">직장 · 일</strong>
+            <p id="r-dom-career" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
           <div class="quarter-card">
-            <strong style="color:var(--gold-bright);">대인 · 가족 · 연애</strong>
-            <p id="r-dom-rel" style="font-size:13.5px;margin:6px 0 0;"></p>
+            <strong style="color:var(--gold-bright);">사람 · 연애</strong>
+            <p id="r-dom-rel" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
           <div class="quarter-card">
-            <strong style="color:var(--gold-bright);">건강 · 컨디션 루틴</strong>
-            <p id="r-dom-well" style="font-size:13.5px;margin:6px 0 0;"></p>
+            <strong style="color:var(--gold-bright);">건강 · 컨디션</strong>
+            <p id="r-dom-well" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
         </div>
       </section>
 
       <section id="r-compat-card" class="card card-gold" style="display:none;">
-        <h2 class="section-title">6. 1:1 사주 궁합 심층 분석</h2>
+        <h2 class="section-title">1:1 궁합 분석</h2>
         <div class="keyword-chip" id="r-compat-score"></div>
         <h3 class="result-headline" id="r-compat-headline"></h3>
         <div id="r-partner-pillars"></div>
@@ -157,53 +147,68 @@
       </section>
 
       <section id="r-career-card" class="card" style="display:none;">
-        <h2 class="section-title">7. 2027 커리어·수익 포지셔닝 심층 플랜</h2>
+        <h2 class="section-title">2027 일·수입 늘리는 전략</h2>
         <p id="r-cd-pos" style="font-size:14.5px;"></p>
-        <div class="quarters-grid">
+        <div class="quarters-grid" style="margin-top:12px;">
           <div class="quarter-card">
-            <strong style="color:var(--gold-bright);">상반기 실행 전략</strong>
-            <p id="r-cd-h1" style="font-size:13.5px;margin:6px 0 0;"></p>
+            <strong style="color:var(--gold-bright);">상반기 (1-6월)</strong>
+            <p id="r-cd-h1" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
           <div class="quarter-card">
-            <strong style="color:var(--gold-bright);">하반기 실행 전략</strong>
-            <p id="r-cd-h2" style="font-size:13.5px;margin:6px 0 0;"></p>
+            <strong style="color:var(--gold-bright);">하반기 (7-12월)</strong>
+            <p id="r-cd-h2" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
         </div>
         <p id="r-cd-collab" style="font-size:14px;margin-top:12px;color:var(--ok);"></p>
       </section>
 
       <section class="card">
-        <h2 class="section-title">맞춤 행운 키워드 & 실천 루틴</h2>
-        <p id="r-lucky-meta" style="font-size:14px;color:var(--gold-bright);"></p>
-        <ul id="r-lucky-habits" style="padding-left:20px;font-size:14px;"></ul>
+        <h2 class="section-title">오늘 바로 해볼 작은 습관</h2>
+        <p id="r-lucky-meta" style="font-size:14px;color:var(--gold-bright);margin:8px 0;"></p>
+        <ul id="r-lucky-habits" style="padding-left:20px;font-size:14.5px;margin:8px 0 0;"></ul>
       </section>
+
+      <details class="card clean-details">
+        <summary>내 사주 기본 정보 펼쳐보기 (명리표 · 성향 설명)</summary>
+        <div style="margin-top:14px;">
+          <p class="section-sub" id="r-daymaster"></p>
+          <div id="r-pillars"></div>
+          <div id="r-elements"></div>
+          <p id="r-core-daymaster" style="font-size:14px;margin:12px 0 8px;"></p>
+          <p id="r-core-elements" style="font-size:14px;margin:8px 0;"></p>
+          <p id="r-core-2027" style="font-size:14px;margin:8px 0;color:var(--gold-bright);"></p>
+        </div>
+      </details>
+
+      <div class="sub-share-row no-print">
+        <button type="button" id="btn-r-card" class="btn btn-outline-gold btn-sm">캐릭터 카드 저장</button>
+        <button type="button" id="btn-r-keep" class="btn btn-secondary btn-sm">보관 링크 복사</button>
+        <button type="button" id="btn-r-share" class="btn btn-secondary btn-sm">친구 공유</button>
+      </div>
 
       <!-- lite(2,900원) 구매자 전용 하단 1클릭 차액(7,000원) 업셀 -->
       <section id="r-upsell-card" class="card card-gold no-print" style="display:none;text-align:center;">
         <div id="r-upsell-already" style="display:none;">
-          <div class="hero-badge">업그레이드 완료 안내</div>
-          <h2 class="section-title">이미 9,900원 심층 풀 리포트로 업그레이드되었습니다</h2>
-          <p class="section-sub" style="margin-bottom:14px;">
-            1-12월 전체 점수 그래프, 분기 전략, 4대 영역이 담긴 업그레이드 풀 리포트를 바로 열람하실 수 있습니다.
-          </p>
-          <a id="btn-view-upgraded" href="./" class="btn btn-primary" style="width:auto;padding:12px 24px;">업그레이드된 12개월 풀 리포트 바로 보기</a>
+          <div class="hero-badge">업그레이드 완료</div>
+          <h2 class="section-title">1-12월 풀 리포트가 열려 있어요</h2>
+          <a id="btn-view-upgraded" href="./" class="btn btn-primary" style="width:auto;padding:12px 24px;margin-top:10px;">12개월 풀 리포트 보기</a>
         </div>
 
         <div id="r-upsell-offer" style="display:none;">
-          <div class="hero-badge">2,900원 요약본 구매자 전용 · 차액 업그레이드</div>
-          <h2 class="section-title">이미 낸 2,900원 전액 차감 · 차액 7,000원으로 1-12월 풀 리포트 열기</h2>
+          <div class="hero-badge">2,900원 차감 혜택</div>
+          <h2 class="section-title">7,000원으로 1-12월 전체 보기</h2>
           <p class="section-sub" style="margin-bottom:12px;">
-            생년월일·고민을 다시 입력할 필요 없이 7,000원 1회 단건 결제로 1-12월 점수 그래프, 1-4분기 전략, 재물·직장·관계·컨디션 4대 영역과 PDF 풀본이 즉시 열립니다.
+            다시 입력할 필요 없이 월별 그래프·분기 전략·4대 영역이 바로 열립니다.
           </p>
           <div class="upsell-price-row">
             <span class="upsell-strike">정가 29,000원</span>
             <span class="upsell-arrow">→</span>
-            <span class="upsell-strike">일반가 9,900원</span>
+            <span class="upsell-strike">9,900원</span>
             <span class="upsell-arrow">→</span>
-            <span class="upsell-final">요약본 구매자 차액 7,000원 <span>/ 1회</span></span>
+            <span class="upsell-final">차액 7,000원</span>
           </div>
           <button type="button" id="btn-open-upsell" class="btn btn-primary" style="width:auto;padding:13px 26px;">
-            차액 7,000원으로 풀 리포트 열기
+            7,000원으로 전체 열기
           </button>
 
           <div id="upsell-checkout-box" class="upsell-checkout-box" style="display:none;">
@@ -212,10 +217,10 @@
               <div id="upsell-agreement"></div>
             </div>
             <button type="button" id="btn-upsell-pay" class="btn btn-primary">
-              7,000원 차액 결제하고 풀 리포트 즉시 열람하기
+              7,000원 결제하고 바로 보기
             </button>
             <p class="upsell-notice">
-              본 상품은 자동 연장이 없는 1회성 단건 결제이며, 오락·자기이해 참고용 디지털 콘텐츠입니다.
+              1회성 단건 결제 · 오락 및 자기이해 참고용
             </p>
           </div>
         </div>

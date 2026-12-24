@@ -532,7 +532,7 @@ document.addEventListener("DOMContentLoaded", () => {
     monthId: "birth-month",
     dayId: "birth-day",
     hintId: "birth-date-hint",
-    defaultHint: "예: 19880515처럼 숫자만 8자리 입력하면 자동으로 완성됩니다.",
+    defaultHint: "예: 19900515 숫자 8자리 또는 아래 선택",
     required: true,
   });
 
@@ -663,7 +663,7 @@ document.addEventListener("DOMContentLoaded", () => {
       alert("네트워크 상태를 확인한 뒤 다시 시도해 주세요.");
     } finally {
       freeBtn.disabled = false;
-      freeBtn.textContent = "무료로 내 2027 사주 캐릭터 보기";
+      freeBtn.textContent = "무료로 내 2027 운세 보기";
     }
   });
 
