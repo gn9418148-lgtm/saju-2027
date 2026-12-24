@@ -34,7 +34,9 @@
     </div>
 
     <div id="report-root" style="display:none;">
-      <section class="card card-gold">
+      <nav id="r-quick-nav" class="quick-nav no-print" aria-label="리포트 빠른 이동"></nav>
+
+      <section id="r-top-card" class="card card-gold quick-target">
         <div class="hero-badge" id="r-product-badge"></div>
         <div class="character-bubble" style="margin-top:8px;">
           <div class="char-seal">
@@ -48,7 +50,8 @@
           </div>
         </div>
 
-        <div id="r-credibility-bar" class="credibility-bar" style="display:none;"></div>
+        <div id="r-at-a-glance" class="at-a-glance-grid"></div>
+        <div id="r-credibility-bar" class="credibility-bar credibility-bar-slim" style="display:none;"></div>
 
         <div class="pillars-8-wrap">
           <div class="pillars-8-head">📜 내 만세력 사주 8글자 (년·월·일·시)</div>
@@ -83,7 +86,7 @@
         </div>
       </section>
 
-      <section id="r-qa-card" class="card qa-answer-card" style="display:none;">
+      <section id="r-qa-card" class="card qa-answer-card quick-target" style="display:none;">
         <div class="sec-head-row">
           <h2 class="section-title" style="margin:0;">🎯 내 고민 맞춤 답변</h2>
           <button type="button" id="btn-easy-qa" class="btn-easy-toggle">💡 더 쉽게 설명하기</button>
@@ -95,7 +98,7 @@
         <div class="qa-action-box" id="r-qa-action"></div>
       </section>
 
-      <section id="r-three-focus-card" class="card" style="display:none;">
+      <section id="r-three-focus-card" class="card quick-target" style="display:none;">
         <h2 class="section-title">💰💼💞 2027 돈 · 일 · 인간관계 핵심 처방</h2>
         <div class="three-focus-grid" style="margin-top:12px;">
           <div class="focus-card">
@@ -113,7 +116,7 @@
         </div>
       </section>
 
-      <section class="card">
+      <section id="r-months-card" class="card quick-target">
         <div class="sec-head-row">
           <h2 class="section-title" style="margin:0;">📅 잘 풀리는 달 vs 조심할 달</h2>
           <button type="button" id="btn-easy-months" class="btn-easy-toggle">💡 더 쉽게 설명하기</button>
@@ -160,7 +163,7 @@
         </button>
       </section>
 
-      <section id="r-traps-card" class="card" style="display:none;">
+      <section id="r-traps-card" class="card quick-target" style="display:none;">
         <h2 class="section-title">⚠️ 2027년 꼭 피해야 할 실수 3가지</h2>
         <div id="r-traps-list" class="trap-list" style="margin-top:12px;"></div>
       </section>
@@ -179,10 +182,12 @@
         </div>
       </section>
 
-      <div class="roast-box card" id="r-roast-box" style="display:none;margin-bottom:22px;">
-        <div class="roast-title">💬 솔직히 이런 편이죠?</div>
-        <ul class="roast-list" id="r-roast-list"></ul>
-      </div>
+      <details class="card clean-details" id="r-roast-box" style="display:none;margin-bottom:22px;">
+        <summary>💬 내 성향 뼈때림 3줄 다시 보기</summary>
+        <div style="margin-top:10px;">
+          <ul class="roast-list" id="r-roast-list"></ul>
+        </div>
+      </details>
 
       <section id="r-year-card" class="card" style="display:none;">
         <h2 class="section-title">2027년 분기별 흐름</h2>
@@ -190,7 +195,7 @@
         <div id="r-quarters" class="quarters-grid"></div>
       </section>
 
-      <section id="r-monthly-card" class="card" style="display:none;">
+      <section id="r-monthly-card" class="card quick-target" style="display:none;">
         <h2 class="section-title">1-12월 월별 그래프 & 행동 팁</h2>
         <div id="r-month-chart" class="month-bar-chart"></div>
         <div id="r-monthly" class="monthly-grid"></div>
@@ -218,13 +223,13 @@
         </div>
       </section>
 
-      <section id="r-decision-card" class="card" style="display:none;">
+      <section id="r-decision-card" class="card quick-target" style="display:none;">
         <h2 class="section-title">🚦 상황별 GO / STOP 결정 기준표</h2>
         <p class="section-sub" style="margin-bottom:12px;">헷갈리는 순간에 그대로 꺼내 보세요.</p>
         <div id="r-decision-grid" class="decision-grid"></div>
       </section>
 
-      <section id="r-compat-card" class="card card-gold" style="display:none;">
+      <section id="r-compat-card" class="card card-gold quick-target" style="display:none;">
         <h2 class="section-title">1:1 궁합 분석</h2>
         <div class="keyword-chip" id="r-compat-score"></div>
         <h3 class="result-headline" id="r-compat-headline"></h3>
@@ -419,7 +424,26 @@
         const credEl = document.getElementById("r-credibility-bar");
         if (credEl) {
           credEl.style.display = "block";
-          credEl.textContent = `만세력 계산 근거: ${saju.inputSummary.birthDate} (${saju.inputSummary.birthTime}) · ${pYear}년 ${pMonth}월 ${pDay}일 ${pHour} · 강한 성향 ${saju.elements.dominant} / 보완 ${saju.elements.lacking} · 180일 무료 다시보기(이 기기 자동 저장됨)`;
+          credEl.textContent = `${pYear}년 ${pMonth}월 ${pDay}일 ${pHour} · 강한 성향 ${saju.elements.dominant} / 보완 ${saju.elements.lacking} · 180일 무료 다시보기`;
+        }
+
+        const glanceEl = document.getElementById("r-at-a-glance");
+        if (glanceEl) {
+          const pkList = (saju.year2027?.keyMonths?.peakMonths || []).slice(0, 2).map((x) => `${x.month}월(${x.score}점)`).join(" · ") || "-";
+          const ctList = (saju.year2027?.keyMonths?.cautionMonths || []).slice(0, 2).map((x) => `${x.month}월(${x.score}점)`).join(" · ") || "-";
+          const dmShort = `${ch.code || saju.dayMaster.ko} · ${(ch.subtitle || "").split("·")[1]?.trim() || saju.elements.dominant}`;
+          glanceEl.innerHTML = `<div class="glance-item is-peak">
+              <div class="glance-lbl">📈 최고 기회월</div>
+              <div class="glance-val">${esc(pkList)}</div>
+            </div>
+            <div class="glance-item is-caution">
+              <div class="glance-lbl">🛡️ 조심할 달</div>
+              <div class="glance-val">${esc(ctList)}</div>
+            </div>
+            <div class="glance-item">
+              <div class="glance-lbl">🎯 내 핵심 일간</div>
+              <div class="glance-val">${esc(dmShort)}</div>
+            </div>`;
         }
 
         document.getElementById("r-product-badge").textContent = `${doc.productName} · 주문 ${doc.orderId}`;
@@ -852,6 +876,38 @@
 
         loadingEl.style.display = "none";
         rootEl.style.display = "block";
+
+        // Build sticky quick-jump navigation chips for visible sections
+        const qnav = document.getElementById("r-quick-nav");
+        if (qnav) {
+          const defs = [
+            ["r-top-card", "✨ 요약"],
+            ["r-qa-card", "🎯 고민답변"],
+            ["r-months-card", "📅 기회·주의달"],
+            ["r-three-focus-card", "💰 돈·일·관계"],
+            ["r-traps-card", "⚠️ 실수 3가지"],
+            ["r-monthly-card", "📊 1-12월"],
+            ["r-decision-card", "🚦 GO/STOP"],
+            ["r-compat-card", "💞 궁합"],
+          ];
+          const buttons = [];
+          for (const [id, lbl] of defs) {
+            const sec = document.getElementById(id);
+            if (sec && getComputedStyle(sec).display !== "none") {
+              buttons.push(`<button type="button" class="quick-nav-chip" data-jump="${id}">${lbl}</button>`);
+            }
+          }
+          if (doc.productType === "lite" && !doc.upgradedTo) {
+            buttons.push(`<button type="button" class="quick-nav-chip is-gold" data-jump="r-upsell-card">🔓 4,900원 열기</button>`);
+          }
+          qnav.innerHTML = buttons.join("");
+          qnav.querySelectorAll("[data-jump]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const target = document.getElementById(btn.dataset.jump);
+              if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          });
+        }
       } catch (err) {
         loadingEl.style.display = "none";
         document.getElementById("error-msg").textContent = err.message || "리포트를 찾지 못했습니다.";
