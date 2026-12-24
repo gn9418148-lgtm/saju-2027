@@ -18,6 +18,11 @@ window.SAJU_CONFIG = {
       price: 14900,
       name: "2027 신년운세 + 1:1 궁합·커리어 합본 리포트",
     },
+    upgrade_basic: {
+      code: "upgrade_basic",
+      price: 7000,
+      name: "2027 정미년 심층 풀 리포트 업그레이드 (차액 결제)",
+    },
   },
 };
 

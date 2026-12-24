@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://js.tosspayments.com/v1/payment-widget"></script>
 </head>
 <body>
   <div class="container">
@@ -177,14 +178,47 @@
         <ul id="r-lucky-habits" style="padding-left:20px;font-size:14px;"></ul>
       </section>
 
-      <!-- lite(2,900원) 구매자 전용 하단 1클릭 업셀 -->
+      <!-- lite(2,900원) 구매자 전용 하단 1클릭 차액(7,000원) 업셀 -->
       <section id="r-upsell-card" class="card card-gold no-print" style="display:none;text-align:center;">
-        <div class="hero-badge">2,900원 요약본 구매자 안내</div>
-        <h2 class="section-title">1-12월 전체 흐름 그래프와 1:1 궁합까지 확인해 보시겠어요?</h2>
-        <p class="section-sub" style="margin-bottom:14px;">
-          방금 확인한 2027 기회월·주의월에 더해 12개월 전체 점수표, 분기별 전략, 재물·직장·관계·컨디션 풀 리포트를 바로 이어서 열어볼 수 있습니다.
-        </p>
-        <a href="./#checkout-section" class="btn btn-primary" style="width:auto;padding:12px 24px;">9,900원 풀 리포트 / 14,900원 궁합 합본 보기</a>
+        <div id="r-upsell-already" style="display:none;">
+          <div class="hero-badge">업그레이드 완료 안내</div>
+          <h2 class="section-title">이미 9,900원 심층 풀 리포트로 업그레이드되었습니다</h2>
+          <p class="section-sub" style="margin-bottom:14px;">
+            1-12월 전체 점수 그래프, 분기 전략, 4대 영역이 담긴 업그레이드 풀 리포트를 바로 열람하실 수 있습니다.
+          </p>
+          <a id="btn-view-upgraded" href="./" class="btn btn-primary" style="width:auto;padding:12px 24px;">업그레이드된 12개월 풀 리포트 바로 보기</a>
+        </div>
+
+        <div id="r-upsell-offer" style="display:none;">
+          <div class="hero-badge">2,900원 요약본 구매자 전용 · 차액 업그레이드</div>
+          <h2 class="section-title">이미 낸 2,900원 전액 차감 · 차액 7,000원으로 1-12월 풀 리포트 열기</h2>
+          <p class="section-sub" style="margin-bottom:12px;">
+            생년월일·고민을 다시 입력할 필요 없이 7,000원 1회 단건 결제로 1-12월 점수 그래프, 1-4분기 전략, 재물·직장·관계·컨디션 4대 영역과 PDF 풀본이 즉시 열립니다.
+          </p>
+          <div class="upsell-price-row">
+            <span class="upsell-strike">정가 29,000원</span>
+            <span class="upsell-arrow">→</span>
+            <span class="upsell-strike">일반가 9,900원</span>
+            <span class="upsell-arrow">→</span>
+            <span class="upsell-final">요약본 구매자 차액 7,000원 <span>/ 1회</span></span>
+          </div>
+          <button type="button" id="btn-open-upsell" class="btn btn-primary" style="width:auto;padding:13px 26px;">
+            차액 7,000원으로 풀 리포트 열기
+          </button>
+
+          <div id="upsell-checkout-box" class="upsell-checkout-box" style="display:none;">
+            <div class="widget-shell">
+              <div id="upsell-payment-method"></div>
+              <div id="upsell-agreement"></div>
+            </div>
+            <button type="button" id="btn-upsell-pay" class="btn btn-primary">
+              7,000원 차액 결제하고 풀 리포트 즉시 열람하기
+            </button>
+            <p class="upsell-notice">
+              본 상품은 자동 연장이 없는 1회성 단건 결제이며, 오락·자기이해 참고용 디지털 콘텐츠입니다.
+            </p>
+          </div>
+        </div>
       </section>
 
       <div class="notice-box" id="r-disclaimer"></div>
@@ -341,8 +375,88 @@
           document.getElementById("r-cd-collab").textContent = `협업 궁합: ${rep.careerDeepDive.collaborationType}`;
         }
 
-        if (doc.productType === "lite") {
+        if (doc.upgradedTo) {
           document.getElementById("r-upsell-card").style.display = "block";
+          document.getElementById("r-upsell-already").style.display = "block";
+          document.getElementById("btn-view-upgraded").href = `report.html?id=${encodeURIComponent(doc.upgradedTo)}`;
+        } else if (doc.productType === "lite") {
+          const upsellCard = document.getElementById("r-upsell-card");
+          const upsellOffer = document.getElementById("r-upsell-offer");
+          const openUpsellBtn = document.getElementById("btn-open-upsell");
+          const upsellCheckoutBox = document.getElementById("upsell-checkout-box");
+          const upsellPayBtn = document.getElementById("btn-upsell-pay");
+
+          upsellCard.style.display = "block";
+          upsellOffer.style.display = "block";
+          sajuHit("upsell_view");
+
+          let upsellPaymentWidget = null;
+          let upsellWidgetInitialized = false;
+
+          openUpsellBtn.addEventListener("click", () => {
+            sajuHit("upsell_click");
+            upsellCheckoutBox.style.display = "block";
+            openUpsellBtn.style.display = "none";
+            if (!upsellWidgetInitialized && typeof PaymentWidget !== "undefined") {
+              upsellWidgetInitialized = true;
+              const customerKey =
+                localStorage.getItem("saju27_cust_key") ||
+                `SJ_CUST_${Math.random().toString(36).substring(2, 11).toUpperCase()}`;
+              try {
+                localStorage.setItem("saju27_cust_key", customerKey);
+              } catch {}
+              try {
+                upsellPaymentWidget = PaymentWidget(window.SAJU_CONFIG.TOSS_CLIENT_KEY, customerKey);
+                upsellPaymentWidget.renderPaymentMethods(
+                  "#upsell-payment-method",
+                  { value: 7000 },
+                  { variantKey: "DEFAULT" }
+                );
+                upsellPaymentWidget.renderAgreement("#upsell-agreement");
+              } catch (e) {
+                console.log("Upsell PaymentWidget init error", e);
+              }
+            }
+            upsellCheckoutBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+
+          upsellPayBtn.addEventListener("click", () => {
+            if (!upsellPaymentWidget) {
+              alert("결제 위젯을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.");
+              return;
+            }
+            sajuHit("upsell_payreq");
+            try {
+              localStorage.setItem(
+                "saju27_pending_order",
+                JSON.stringify({
+                  productType: "upgrade_basic",
+                  sourceReportId: reportId,
+                  price: 7000,
+                })
+              );
+            } catch {}
+            const orderId =
+              "SJ27U_" +
+              Date.now() +
+              "_" +
+              Math.random().toString(36).substring(2, 6).toUpperCase() +
+              "_upsell";
+            const baseUrl = location.origin + location.pathname.replace(/[^/]*$/, "");
+            upsellPaymentWidget
+              .requestPayment({
+                orderId,
+                orderName: window.SAJU_CONFIG.PRODUCTS.upgrade_basic.name,
+                customerName: saju.inputSummary?.name || "정미록 고객",
+                successUrl: `${baseUrl}success.html?plan=upgrade_basic&srcReport=${encodeURIComponent(reportId)}`,
+                failUrl: `${baseUrl}fail.html`,
+              })
+              .catch((err) => {
+                if (err && err.code !== "USER_CANCEL") {
+                  alert(err.message || "결제 요청 중 오류가 발생했습니다.");
+                }
+              });
+          });
         }
 
         document.getElementById("r-lucky-meta").textContent =

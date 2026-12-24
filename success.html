@@ -55,8 +55,17 @@
         birthDraft = JSON.parse(localStorage.getItem("saju27_birth_draft") || "{}");
       } catch {}
 
-      const inferredPlan = amount === 2900 ? "lite" : amount === 14900 ? "premium" : "basic";
+      const inferredPlan =
+        amount === 2900
+          ? "lite"
+          : amount === 7000
+          ? "upgrade_basic"
+          : amount === 14900
+          ? "premium"
+          : "basic";
       const productType = planFromQs || draft.productType || inferredPlan;
+      const sourceReportId = qs.get("srcReport") || draft.sourceReportId || "";
+      const isUpgrade = productType === "upgrade_basic";
       const concern = qs.get("cn") || draft.concern || birthDraft.concern || "overall";
       const customQuestion = qs.get("cq") || draft.customQuestion || birthDraft.customQuestion || "";
       const qsBirth = qs.get("bd")
@@ -81,9 +90,15 @@
       const partnerData = draft.partnerData || qsPartner || null;
 
       async function confirmNow() {
-        if (!paymentKey || !orderId || !amount || !birthData.birthDate) {
+        if (
+          !paymentKey ||
+          !orderId ||
+          !amount ||
+          (!isUpgrade && !birthData.birthDate) ||
+          (isUpgrade && !sourceReportId)
+        ) {
           iconEl.textContent = "⚠️";
-          titleEl.textContent = "결제 또는 생년월일 정보가 확인되지 않았습니다";
+          titleEl.textContent = "결제 또는 리포트 정보가 확인되지 않았습니다";
           descEl.textContent = "고객센터(bluesky-1224@naver.com / 010-2448-9726)로 주문번호를 알려주시면 즉시 확인해 드리겠습니다.";
           actionsEl.style.display = "flex";
           return;
@@ -101,6 +116,7 @@
               customQuestion,
               birthData,
               partnerData,
+              sourceReportId: isUpgrade ? sourceReportId : undefined,
             }),
           });
           const data = await res.json();
