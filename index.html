@@ -87,8 +87,15 @@
             <input type="text" id="birth-name" maxlength="20" placeholder="예: 지민">
           </div>
           <div class="field">
-            <label for="birth-date">생년월일 (양력 기준 · 필수)</label>
-            <input type="date" id="birth-date" value="1990-05-15" min="1920-01-01" max="2027-12-31" required>
+            <label for="birth-date-text">생년월일 (양력 · 숫자 8자리 입력 또는 선택)</label>
+            <input type="tel" inputmode="numeric" id="birth-date-text" maxlength="10" autocomplete="bday" placeholder="숫자 8자리 입력 (예: 19900515)">
+            <div class="bday-selects" aria-label="생년월일 빠른 선택">
+              <select id="birth-year" aria-label="출생 연도"></select>
+              <select id="birth-month" aria-label="출생 월"></select>
+              <select id="birth-day" aria-label="출생 일"></select>
+            </div>
+            <div class="birth-date-hint" id="birth-date-hint">예: 19880515처럼 숫자만 8자리 입력하면 자동으로 완성됩니다.</div>
+            <input type="hidden" id="birth-date" value="">
           </div>
           <div class="field">
             <label for="birth-time">출생 시간</label>
@@ -239,8 +246,15 @@
             <input type="text" id="partner-name" maxlength="20" placeholder="예: 상대방">
           </div>
           <div class="field">
-            <label for="partner-birth-date">상대방 생년월일 (양력)</label>
-            <input type="date" id="partner-birth-date" min="1920-01-01" max="2027-12-31">
+            <label for="partner-birth-date-text">상대방 생년월일 (양력 · 선택)</label>
+            <input type="tel" inputmode="numeric" id="partner-birth-date-text" maxlength="10" placeholder="숫자 8자리 입력 (예: 19910820)">
+            <div class="bday-selects" aria-label="상대방 생년월일 빠른 선택">
+              <select id="partner-birth-year" aria-label="상대방 출생 연도"></select>
+              <select id="partner-birth-month" aria-label="상대방 출생 월"></select>
+              <select id="partner-birth-day" aria-label="상대방 출생 일"></select>
+            </div>
+            <div class="birth-date-hint" id="partner-birth-date-hint">비워두면 내 원국 기준 최적 파트너 성향을 분석합니다.</div>
+            <input type="hidden" id="partner-birth-date" value="">
           </div>
           <div class="field">
             <label for="partner-birth-time">상대방 출생 시간</label>

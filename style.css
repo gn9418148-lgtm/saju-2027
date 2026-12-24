@@ -263,6 +263,35 @@ a {
   border-color: var(--gold);
 }
 
+.bday-selects {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.bday-selects select {
+  padding: 9px 8px;
+  font-size: 14px;
+}
+
+.birth-date-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  min-height: 16px;
+}
+
+.birth-date-hint.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.birth-date-hint.err {
+  color: #ff7b7b;
+  font-weight: 600;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;

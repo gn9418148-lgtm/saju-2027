@@ -347,12 +347,212 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // 생년월일 1.5초 초고속 듀얼 입력 (8자리 숫자 직접 입력 + 연/월/일 빠른 선택 양방향 동기화)
+  function daysInMonth(year, month) {
+    if (!year || !month) return 31;
+    return new Date(year, month, 0).getDate();
+  }
+
+  function formatBirthDigits(digits) {
+    if (digits.length > 6) return `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`;
+    if (digits.length > 4) return `${digits.slice(0, 4)}-${digits.slice(4, 6)}`;
+    return digits;
+  }
+
+  function setupFastBirthInput({ hiddenId, textId, yearId, monthId, dayId, hintId, defaultHint, required }) {
+    const hiddenEl = document.getElementById(hiddenId);
+    const textEl = document.getElementById(textId);
+    const yearEl = document.getElementById(yearId);
+    const monthEl = document.getElementById(monthId);
+    const dayEl = document.getElementById(dayId);
+    const hintEl = document.getElementById(hintId);
+    if (!hiddenEl || !textEl || !yearEl || !monthEl || !dayEl || !hintEl) {
+      return {
+        setDate: () => {},
+        isPartial: () => false,
+        focus: () => {},
+      };
+    }
+
+    function setHint(msg, mode) {
+      hintEl.textContent = msg;
+      hintEl.classList.remove("ok", "err");
+      if (mode) hintEl.classList.add(mode);
+    }
+
+    function fillDayOptions(selectedDay) {
+      const y = Number(yearEl.value) || 2000;
+      const m = Number(monthEl.value) || 1;
+      const maxD = daysInMonth(y, m);
+      dayEl.innerHTML = "";
+      const ph = document.createElement("option");
+      ph.value = "";
+      ph.textContent = "일";
+      dayEl.appendChild(ph);
+      for (let d = 1; d <= maxD; d++) {
+        const opt = document.createElement("option");
+        opt.value = String(d).padStart(2, "0");
+        opt.textContent = `${d}일`;
+        dayEl.appendChild(opt);
+      }
+      if (selectedDay) {
+        const clamped = Math.min(Number(selectedDay), maxD);
+        dayEl.value = String(clamped).padStart(2, "0");
+      }
+    }
+
+    // 연도 역순 옵션 (2026-1920)
+    yearEl.innerHTML = "";
+    const yPh = document.createElement("option");
+    yPh.value = "";
+    yPh.textContent = "연도";
+    yearEl.appendChild(yPh);
+    for (let y = 2026; y >= 1920; y--) {
+      const opt = document.createElement("option");
+      opt.value = String(y);
+      opt.textContent = `${y}년`;
+      yearEl.appendChild(opt);
+    }
+
+    // 월 옵션 (1-12월)
+    monthEl.innerHTML = "";
+    const mPh = document.createElement("option");
+    mPh.value = "";
+    mPh.textContent = "월";
+    monthEl.appendChild(mPh);
+    for (let m = 1; m <= 12; m++) {
+      const opt = document.createElement("option");
+      opt.value = String(m).padStart(2, "0");
+      opt.textContent = `${m}월`;
+      monthEl.appendChild(opt);
+    }
+
+    fillDayOptions("");
+    setHint(defaultHint, "");
+
+    function isValidDateParts(y, m, d) {
+      if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return false;
+      if (y < 1920 || y > 2027) return false;
+      if (m < 1 || m > 12) return false;
+      const maxD = daysInMonth(y, m);
+      return d >= 1 && d <= maxD;
+    }
+
+    function applyValidIso(y, m, d) {
+      const mm = String(m).padStart(2, "0");
+      const dd = String(d).padStart(2, "0");
+      const iso = `${y}-${mm}-${dd}`;
+      hiddenEl.value = iso;
+      textEl.value = iso;
+      yearEl.value = y >= 1920 && y <= 2026 ? String(y) : "";
+      monthEl.value = mm;
+      fillDayOptions(dd);
+      setHint(`✅ ${y}년 ${m}월 ${d}일 (양력)`, "ok");
+    }
+
+    function syncFromText() {
+      const digits = (textEl.value || "").replace(/\D/g, "").slice(0, 8);
+      textEl.value = formatBirthDigits(digits);
+      if (digits.length === 8) {
+        const y = Number(digits.slice(0, 4));
+        const m = Number(digits.slice(4, 6));
+        const d = Number(digits.slice(6, 8));
+        if (isValidDateParts(y, m, d)) {
+          applyValidIso(y, m, d);
+        } else {
+          hiddenEl.value = "";
+          setHint("올바른 양력 날짜를 입력해 주세요 (예: 19900515)", "err");
+        }
+      } else {
+        hiddenEl.value = "";
+        setHint(defaultHint, "");
+      }
+    }
+
+    function syncFromSelects() {
+      const prevDay = dayEl.value;
+      fillDayOptions(prevDay);
+      const yStr = yearEl.value;
+      const mStr = monthEl.value;
+      const dStr = dayEl.value;
+      if (yStr && mStr && dStr) {
+        const y = Number(yStr);
+        const m = Number(mStr);
+        const d = Number(dStr);
+        if (isValidDateParts(y, m, d)) {
+          applyValidIso(y, m, d);
+          return;
+        }
+      }
+      hiddenEl.value = "";
+      if (!textEl.value || textEl.value.replace(/\D/g, "").length === 8) {
+        textEl.value = "";
+      }
+      setHint(defaultHint, "");
+    }
+
+    textEl.addEventListener("input", syncFromText);
+    yearEl.addEventListener("change", syncFromSelects);
+    monthEl.addEventListener("change", syncFromSelects);
+    dayEl.addEventListener("change", syncFromSelects);
+
+    return {
+      setDate(isoStr) {
+        const m = String(isoStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) {
+          hiddenEl.value = "";
+          textEl.value = "";
+          yearEl.value = "";
+          monthEl.value = "";
+          fillDayOptions("");
+          setHint(defaultHint, "");
+          return;
+        }
+        const y = Number(m[1]);
+        const mo = Number(m[2]);
+        const d = Number(m[3]);
+        if (isValidDateParts(y, mo, d)) {
+          applyValidIso(y, mo, d);
+        }
+      },
+      isPartial() {
+        const rawDigits = (textEl.value || "").replace(/\D/g, "");
+        return rawDigits.length > 0 && !hiddenEl.value;
+      },
+      focus() {
+        textEl.focus();
+      },
+    };
+  }
+
+  const mainBirthCtrl = setupFastBirthInput({
+    hiddenId: "birth-date",
+    textId: "birth-date-text",
+    yearId: "birth-year",
+    monthId: "birth-month",
+    dayId: "birth-day",
+    hintId: "birth-date-hint",
+    defaultHint: "예: 19880515처럼 숫자만 8자리 입력하면 자동으로 완성됩니다.",
+    required: true,
+  });
+
+  const partnerBirthCtrl = setupFastBirthInput({
+    hiddenId: "partner-birth-date",
+    textId: "partner-birth-date-text",
+    yearId: "partner-birth-year",
+    monthId: "partner-birth-month",
+    dayId: "partner-birth-day",
+    hintId: "partner-birth-date-hint",
+    defaultHint: "비워두면 내 원국 기준 최적 파트너 성향을 분석합니다.",
+    required: false,
+  });
+
   // 무료 폼 기본값 복원
   try {
     const saved = JSON.parse(localStorage.getItem("saju27_birth_draft") || "null");
     if (saved) {
       if (saved.name) document.getElementById("birth-name").value = saved.name;
-      if (saved.birthDate) document.getElementById("birth-date").value = saved.birthDate;
+      if (saved.birthDate) mainBirthCtrl.setDate(saved.birthDate);
       if (saved.birthTime) document.getElementById("birth-time").value = saved.birthTime;
       if (saved.gender) document.getElementById("birth-gender").value = saved.gender;
       if (saved.customQuestion && document.getElementById("custom-question")) {
@@ -432,7 +632,8 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const form = getBirthForm();
     if (!form.birthDate) {
-      alert("생년월일을 입력해 주세요.");
+      alert("생년월일을 8자리 숫자로 입력하거나 연·월·일을 선택해 주세요. (예: 19900515)");
+      mainBirthCtrl.focus();
       return;
     }
     saveBirthForm(form);
@@ -672,14 +873,19 @@ document.addEventListener("DOMContentLoaded", () => {
   payBtn.addEventListener("click", () => {
     const birthData = getBirthForm();
     if (!birthData.birthDate) {
-      alert("위 무료 사주 입력칸에서 본인의 생년월일을 먼저 입력해 주세요.");
-      document.getElementById("birth-date").focus();
+      alert("생년월일을 8자리 숫자로 입력하거나 연·월·일을 선택해 주세요. (예: 19900515)");
+      mainBirthCtrl.focus();
       return;
     }
 
     const prod = window.SAJU_CONFIG.PRODUCTS[selectedPlan];
     let partnerData = null;
     if (selectedPlan === "premium") {
+      if (partnerBirthCtrl.isPartial()) {
+        alert("상대방 생년월일을 8자리 숫자로 끝까지 입력하거나 비워두세요. (예: 19910820)");
+        partnerBirthCtrl.focus();
+        return;
+      }
       const pDate = document.getElementById("partner-birth-date").value || "";
       if (pDate) {
         partnerData = {
