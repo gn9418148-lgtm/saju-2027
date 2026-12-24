@@ -26,8 +26,16 @@
           <div class="brand-sub">AI 만세력 · 신년운세 리포트</div>
         </div>
       </a>
-      <a class="header-pill" href="#checkout-section">2,900원부터 바로 열람</a>
+      <div class="header-actions">
+        <button type="button" id="btn-open-history" class="header-pill header-pill-ghost">📂 내 리포트 다시보기</button>
+        <a class="header-pill" href="#checkout-section">2,900원부터 바로 열람</a>
+      </div>
     </header>
+
+    <section id="my-reports-banner" class="card history-banner" style="display:none;">
+      <div id="my-reports-title" class="history-banner-title">📂 내가 구매한 리포트 — 다시 결제 없이 바로 보기</div>
+      <div id="my-reports-list" class="history-list"></div>
+    </section>
 
     <div id="share-banner" class="share-banner" style="display:none;">
       <div class="share-banner-title" id="share-banner-title"></div>
@@ -101,7 +109,7 @@
           <div class="field">
             <label for="birth-time">출생 시간</label>
             <select id="birth-time">
-              <option value="unknown">태어난 시간 모름 (삼주 기준)</option>
+              <option value="unknown" selected>태어난 시간 모름 (삼주 기준)</option>
               <option value="00:00">자시 (23:00-01:00)</option>
               <option value="02:00">축시 (01:00-03:00)</option>
               <option value="04:00">인시 (03:00-05:00)</option>
@@ -109,7 +117,7 @@
               <option value="08:00">진시 (07:00-09:00)</option>
               <option value="10:00">사시 (09:00-11:00)</option>
               <option value="12:00">오시 (11:00-13:00)</option>
-              <option value="14:00" selected>미시 (13:00-15:00)</option>
+              <option value="14:00">미시 (13:00-15:00)</option>
               <option value="16:00">신시 (15:00-17:00)</option>
               <option value="18:00">유시 (17:00-19:00)</option>
               <option value="20:00">술시 (19:00-21:00)</option>
@@ -204,14 +212,14 @@
 
       <div class="plans-grid-3">
         <button type="button" class="plan-card" data-plan="lite">
-          <span class="plan-tag">가볍게 핵심만</span>
+          <span class="plan-tag">핵심 실전 처방</span>
           <div class="plan-title">2027 핵심 요약</div>
           <div class="plan-anchor">9,900원</div>
           <div class="plan-price">2,900원 <span>/ 1회</span></div>
           <ul class="plan-list">
-            <li><b>내 고민 1줄 맞춤 답변</b></li>
-            <li><b>잘 풀리는 달 2개 · 조심할 달 2개</b></li>
-            <li>실수 3가지 · <b>폰 달력 저장</b></li>
+            <li><b>내 고민 1줄 답변 + 막히는 이유</b></li>
+            <li><b>돈·일·관계 3대 처방 · 상/하반기</b></li>
+            <li><b>4개 달별 피할 것/할 행동 · 달력 저장</b></li>
           </ul>
           <div class="plan-cta-hint">선택하면 바로 결제창으로 ↓</div>
         </button>
@@ -223,25 +231,51 @@
           <div class="plan-price">9,900원 <span>/ 1회</span></div>
           <ul class="plan-list">
             <li>핵심 요약 전체 포함</li>
-            <li><b>1-12월 전체 그래프 · 행동 팁</b></li>
-            <li>재물·직장·관계·건강 · <b>PDF 저장</b></li>
+            <li><b>1-12월 전체 그래프 · 주의 1줄</b></li>
+            <li><b>4대 영역 심층 · GO/STOP 기준표</b></li>
           </ul>
           <div class="plan-cta-hint">선택하면 바로 결제창으로 ↓</div>
         </button>
 
         <button type="button" class="plan-card" data-plan="premium">
-          <span class="plan-tag">궁합 + 커리어</span>
+          <span class="plan-tag">궁합 + 수입 설계</span>
           <div class="plan-title">궁합 · 커리어 합본</div>
           <div class="plan-anchor">49,000원</div>
           <div class="plan-price">14,900원 <span>/ 1회</span></div>
           <ul class="plan-list">
             <li>풀 리포트 전체 포함</li>
-            <li><b>상대방과 1:1 궁합 점수</b></li>
-            <li>상·하반기 일·수입 전략</li>
+            <li><b>1:1 궁합 + 갈등 끄는 대화 멘트</b></li>
+            <li><b>수입 올리는 3단계 실행 순서</b></li>
           </ul>
           <div class="plan-cta-hint">상대방 입력 후 결제 ↓</div>
         </button>
       </div>
+
+      <details class="clean-details" style="margin-bottom:16px;">
+        <summary>한눈에 비교하기 (2,900원 vs 9,900원 vs 14,900원)</summary>
+        <div class="tier-compare-wrap">
+          <table class="tier-compare-table">
+            <thead>
+              <tr>
+                <th>포함 항목</th>
+                <th>2,900원</th>
+                <th>9,900원</th>
+                <th>14,900원</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>내 고민 답변 + 막히는 이유</td><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><td>상반기·하반기 흐름 + 돈·일·관계 처방</td><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><td>기회2·주의2 달별 행동카드 + 실수3</td><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><td>좋은 사람/조심할 말버릇 + 폰 달력</td><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><td>1-12월 전체 점수표·주의 1줄·분기</td><td>-</td><td>✓</td><td>✓</td></tr>
+              <tr><td>4대 영역 심층 + GO/STOP 기준표</td><td>-</td><td>✓</td><td>✓</td></tr>
+              <tr><td>1:1 궁합 + 갈등 끄는 대화 멘트</td><td>-</td><td>-</td><td>✓</td></tr>
+              <tr><td>돈 붙는 일 방식 + 수입 3단계</td><td>-</td><td>-</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 
       <div id="partner-form-box" class="partner-box" style="display:none;">
         <div style="font-weight:700;font-size:14px;color:var(--gold-bright);margin-bottom:6px;">
@@ -317,8 +351,8 @@
     <section class="card">
       <h2 class="section-title" style="font-size:18px;">자주 묻는 질문</h2>
       <details class="faq-item">
-        <summary>자동 연장이나 추가 과금이 있나요?</summary>
-        <p>아니요. 선택한 1건만 결제되는 1회성 단건 상품이며, 생성된 링크로 180일간 다시 볼 수 있습니다.</p>
+        <summary>구매한 리포트 다시 보려면 또 결제해야 하나요?</summary>
+        <p>아니요. 한 번 결제하면 다시 결제할 필요 없이 상단 <b>«📂 내 리포트 다시보기»</b>에서 180일간 무료로 다시 볼 수 있습니다. 다른 기기에서도 주문번호(SJ27_...)나 리포트ID(R27_...)로 바로 불러옵니다. 자동 연장이나 추가 과금도 전혀 없습니다.</p>
       </details>
       <details class="faq-item">
         <summary>태어난 시간을 몰라도 되나요?</summary>
@@ -369,6 +403,30 @@
         <button type="button" class="tab-btn" data-tab="premium">14,900원 합본</button>
       </div>
       <div id="sample-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 내 리포트 무료 다시보기 모달 -->
+  <div id="history-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="내 리포트 다시보기">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong class="serif" style="font-size:18px;">📂 내 리포트 무료 다시보기</strong>
+        <button type="button" id="btn-close-history" class="btn btn-secondary btn-sm">닫기</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">
+        한 번 결제한 리포트는 <b>다시 결제할 필요 없이 180일간 무료</b>로 열어볼 수 있습니다.
+      </p>
+      <div style="font-size:13px;font-weight:700;color:var(--gold-bright);margin-bottom:6px;">이 기기에 저장된 내 리포트</div>
+      <div id="history-list" class="history-list" style="margin-bottom:16px;"></div>
+
+      <div style="border-top:1px dashed var(--border);padding-top:14px;">
+        <div style="font-size:13px;font-weight:700;color:var(--gold-bright);margin-bottom:6px;">다른 기기에서 결제한 리포트 불러오기</div>
+        <form id="lookup-form" class="lookup-form">
+          <input type="text" id="lookup-input" placeholder="주문번호(SJ27_...) 또는 리포트ID(R27_...)" autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-sm" style="width:auto;white-space:nowrap;">불러오기</button>
+        </form>
+        <div id="lookup-msg" class="lookup-msg"></div>
+      </div>
     </div>
   </div>
 

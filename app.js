@@ -20,11 +20,56 @@ window.SAJU_CONFIG = {
     },
     upgrade_basic: {
       code: "upgrade_basic",
-      price: 7000,
-      name: "2027 정미년 심층 풀 리포트 업그레이드 (차액 결제)",
+      price: 4900,
+      name: "2027 정미년 심층 풀 리포트 특별 업그레이드 (2,900원 구매자 한정)",
     },
   },
 };
+
+// 공용 무료 다시보기 이력 관리 (localStorage 기반 자동 저장 + 주문번호 조회)
+window.SAJU_HISTORY = (function () {
+  const KEY = "saju27_my_reports";
+  const LAST_KEY = "saju27_last_report_id";
+
+  function list() {
+    let arr = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || "[]");
+      if (Array.isArray(raw)) arr = raw.filter((x) => x && x.reportId);
+    } catch {
+      arr = [];
+    }
+    if (!arr.length) {
+      try {
+        const lastId = localStorage.getItem(LAST_KEY);
+        if (lastId) {
+          arr = [{ reportId: lastId, productName: "최근 본 내 리포트", name: "의뢰인", createdAt: "" }];
+        }
+      } catch {}
+    }
+    return arr;
+  }
+
+  function save(entry) {
+    if (!entry || !entry.reportId) return;
+    try {
+      const cur = list().filter((x) => x.reportId !== entry.reportId);
+      const item = {
+        reportId: String(entry.reportId),
+        orderId: String(entry.orderId || ""),
+        productName: String(entry.productName || "정미록 2027 리포트"),
+        productType: String(entry.productType || ""),
+        name: String(entry.name || "의뢰인"),
+        createdAt: String(entry.createdAt || new Date().toISOString()),
+      };
+      cur.unshift(item);
+      localStorage.setItem(KEY, JSON.stringify(cur.slice(0, 20)));
+      localStorage.setItem(LAST_KEY, item.reportId);
+    } catch {}
+  }
+
+  return { list, save };
+})();
 
 const EL_COLOR_MAP = {
   목: "#34d399",
@@ -277,6 +322,8 @@ function downloadSajuCalendarIcs(doc) {
   const km = rep.keyMonthsHighlight || saju.year2027?.keyMonths || {};
   const peaks = Array.isArray(km.peakMonths) ? km.peakMonths : [];
   const cautions = Array.isArray(km.cautionMonths) ? km.cautionMonths : [];
+  const spotlights = Array.isArray(rep.monthSpotlights) ? rep.monthSpotlights : [];
+  const spotByMonth = new Map(spotlights.map((s) => [Number(s.month), s]));
   const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const esc = (s) =>
     String(s || "")
@@ -290,22 +337,30 @@ function downloadSajuCalendarIcs(doc) {
   const events = [];
 
   peaks.forEach((p, idx) => {
+    const sp = spotByMonth.get(Number(p.month));
+    const desc = sp
+      ? `${name}님의 2027 잘 풀리는 달(${sp.title || ""})입니다.\n상황: ${sp.whatHappens || ""}\n피할 것: ${sp.avoid || ""}\n꼭 할 행동: ${sp.doThis || ""}`
+      : `${name}님의 2027 정미년 핵심 기회월입니다. ${km.peakSummary || ""}`;
     events.push({
       uid: `peak-${p.month}-${doc.reportId || idx}@jeongmirok`,
       dtstart: `2027${pad2(p.month)}01`,
       dtend: nextDayStr(p.month),
       summary: `[정미록] 2027 기회월 TOP ${idx + 1} (${p.month}월 · ${p.score}점)`,
-      desc: `${name}님의 2027 정미년 핵심 기회월입니다. ${km.peakSummary || ""}`,
+      desc,
     });
   });
 
   cautions.forEach((c, idx) => {
+    const sp = spotByMonth.get(Number(c.month));
+    const desc = sp
+      ? `${name}님의 2027 조심할 달(${sp.title || ""})입니다.\n상황: ${sp.whatHappens || ""}\n피할 것: ${sp.avoid || ""}\n꼭 할 행동: ${sp.doThis || ""}`
+      : `${name}님의 2027 정미년 변수 관리월입니다. 큰 지출·계약은 재확인하세요. ${km.cautionSummary || ""}`;
     events.push({
       uid: `caution-${c.month}-${doc.reportId || idx}@jeongmirok`,
       dtstart: `2027${pad2(c.month)}01`,
       dtend: nextDayStr(c.month),
       summary: `[정미록] 2027 주의월 체크 (${c.month}월 · ${c.score}점)`,
-      desc: `${name}님의 2027 정미년 변수 관리월입니다. 큰 지출·계약은 재확인하세요. ${km.cautionSummary || ""}`,
+      desc,
     });
   });
 
@@ -364,6 +419,127 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch {}
   }
   sajuHit("visit");
+
+  // 무료 다시보기 배너 & 모달 (구매 이력 자동 노출 + 주문번호/리포트ID 조회)
+  const historyBtn = document.getElementById("btn-open-history");
+  const historyModal = document.getElementById("history-modal");
+  const historyCloseBtn = document.getElementById("btn-close-history");
+  const historyListEl = document.getElementById("history-list");
+  const myReportsBanner = document.getElementById("my-reports-banner");
+  const myReportsList = document.getElementById("my-reports-list");
+  const lookupForm = document.getElementById("lookup-form");
+  const lookupInput = document.getElementById("lookup-input");
+  const lookupMsg = document.getElementById("lookup-msg");
+
+  function fmtDateShort(iso) {
+    const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${m[1]}.${m[2]}.${m[3]}` : "";
+  }
+
+  function renderHistoryItems(targetEl, items) {
+    if (!targetEl) return;
+    if (!items.length) {
+      targetEl.innerHTML = `<p style="font-size:13px;color:var(--muted);margin:6px 0;">이 기기에 저장된 구매 내역이 아직 없습니다. 다른 기기에서 결제하셨다면 아래에서 주문번호로 바로 불러오세요.</p>`;
+      return;
+    }
+    targetEl.innerHTML = "";
+    items.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "history-item";
+      const info = document.createElement("div");
+      info.className = "history-item-info";
+      const title = document.createElement("div");
+      title.className = "history-item-title";
+      title.textContent = item.productName || "정미록 2027 리포트";
+      const sub = document.createElement("div");
+      sub.className = "history-item-sub";
+      const dateStr = fmtDateShort(item.createdAt);
+      sub.textContent = [item.name || "의뢰인", dateStr, item.orderId || item.reportId].filter(Boolean).join(" · ");
+      info.appendChild(title);
+      info.appendChild(sub);
+
+      const link = document.createElement("a");
+      link.className = "btn btn-outline-gold btn-sm";
+      link.href = `report.html?id=${encodeURIComponent(item.reportId)}`;
+      link.textContent = "바로 열기";
+
+      row.appendChild(info);
+      row.appendChild(link);
+      targetEl.appendChild(row);
+    });
+  }
+
+  function refreshHistoryViews() {
+    const items = window.SAJU_HISTORY ? window.SAJU_HISTORY.list() : [];
+    renderHistoryItems(historyListEl, items);
+    if (myReportsBanner && myReportsList) {
+      if (items.length > 0) {
+        myReportsBanner.style.display = "block";
+        const heading = document.getElementById("my-reports-title");
+        if (heading) heading.textContent = `📂 내가 구매한 리포트 (${items.length}건) — 다시 결제 없이 바로 보기`;
+        renderHistoryItems(myReportsList, items.slice(0, 3));
+      } else {
+        myReportsBanner.style.display = "none";
+      }
+    }
+  }
+
+  refreshHistoryViews();
+
+  historyBtn?.addEventListener("click", () => {
+    refreshHistoryViews();
+    if (lookupMsg) lookupMsg.textContent = "";
+    historyModal?.classList.add("open");
+  });
+  historyCloseBtn?.addEventListener("click", () => historyModal?.classList.remove("open"));
+  historyModal?.addEventListener("click", (e) => {
+    if (e.target === historyModal) historyModal.classList.remove("open");
+  });
+
+  lookupForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = (lookupInput?.value || "").trim();
+    if (!q) {
+      if (lookupMsg) {
+        lookupMsg.className = "lookup-msg err";
+        lookupMsg.textContent = "주문번호(SJ27_...) 또는 리포트ID(R27_...)를 입력해 주세요.";
+      }
+      return;
+    }
+    if (lookupMsg) {
+      lookupMsg.className = "lookup-msg";
+      lookupMsg.textContent = "조회 중입니다...";
+    }
+    try {
+      const res = await fetch(`${window.SAJU_CONFIG.API_BASE}/lookup?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      if (!res.ok || !data.ok || !data.reportId) {
+        if (lookupMsg) {
+          lookupMsg.className = "lookup-msg err";
+          lookupMsg.textContent = data.message || "일치하는 리포트를 찾지 못했습니다.";
+        }
+        return;
+      }
+      window.SAJU_HISTORY?.save({
+        reportId: data.reportId,
+        orderId: data.orderId,
+        productName: data.productName,
+        productType: data.productType,
+        name: data.name,
+        createdAt: data.createdAt,
+      });
+      if (lookupMsg) {
+        lookupMsg.className = "lookup-msg ok";
+        lookupMsg.textContent = "찾았습니다! 리포트로 이동합니다...";
+      }
+      location.href = `report.html?id=${encodeURIComponent(data.reportId)}`;
+    } catch {
+      if (lookupMsg) {
+        lookupMsg.className = "lookup-msg err";
+        lookupMsg.textContent = "네트워크 상태를 확인한 뒤 다시 시도해 주세요.";
+      }
+    }
+  });
 
   // 공유 초대 배너 (?share=ID 또는 ?from=이름&ch=캐릭터)
   const shareId = params.get("share");
@@ -840,34 +1016,36 @@ document.addEventListener("DOMContentLoaded", () => {
     const copyMsg = `내 2027 정미년 사주 캐릭터는 [${title} · ${code}]이래 👀 너는 뭐 나오는지 3초 만에 봐봐 👉 ${shareUrl}`;
     try {
       await navigator.clipboard.writeText(copyMsg);
-      alert("캐릭터 공유 문구와 링크가 복사되었습니다. 카톡·스레드·인스타에 바로 붙여넣어 보세요!");
+      alert("캐릭터 공유 문구와 링크가 복사되었습니다. 카톡·X·SNS에 바로 붙여넣어 보세요!");
       sajuHit("share_copy");
     } catch {
       prompt("아래 문구를 복사해 공유해 주세요:", copyMsg);
     }
   });
 
-  // 샘플 모달 (3탭)
+  // 샘플 모달 (3탭 — 한자 0% 쉬운 말 · v3.2 티어별 차별화)
   const modal = document.getElementById("sample-modal");
   const sampleBody = document.getElementById("sample-modal-body");
   const SAMPLE_CONTENT = {
     lite: `
-      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 경금 원석 · 2027 핵심 요약 리포트 (2,900원)</h4>
-      <p style="font-size:13.5px;color:var(--muted);">• <b>내 캐릭터 심층 진단:</b> 애매한 걸 못 참는 칼 같은 결단 원석 (금 38% · 화 25% · 목 0%)</p>
-      <p style="font-size:13.5px;"><b>1. 2027 기회월 2개 & 주의월 2개:</b> 기회월 <b>8월(89점)·12월(88점)</b>에 승부수를 띄우고, 주의월 <b>1월(75점)·4월(77점)</b>에는 큰 지출과 감정적 결정을 늦추는 전략.</p>
-      <p style="font-size:13.5px;"><b>2. 귀인 유형 vs 주의 인물:</b> 목(木) 기운의 차분한 기록형 파트너가 핵심 조력자, 속도만 앞세우는 사람은 서면 확인 필수.</p>
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 2,900원 · 2027 핵심 실전 처방전</h4>
+      <p style="font-size:13.5px;color:var(--muted);">• 가볍게 내 올해 핵심 방향과 꼭 피할 실수만 딱 챙기는 실속형</p>
+      <p style="font-size:13.5px;"><b>1. 내 고민 1줄 답변 + 막히는 이유:</b> “왜 자꾸 미루거나 급해지는지” 먼저 짚고, 이번 주 바로 할 행동 1가지를 알려드려요.</p>
+      <p style="font-size:13.5px;"><b>2. 상반기 vs 하반기 + 돈·일·관계 핵심 3가지:</b> 돈이 새는 구멍, 이직·부업 신호, 관계 선 긋기 기준을 쉬운 말로 정리해요.</p>
+      <p style="font-size:13.5px;"><b>3. 달별 상세 카드 4장 + 실수 3가지:</b> 잘 풀리는 달 2개·조심할 달 2개마다 <b>이런 일이 생겨요 / 피할 것 / 꼭 할 행동</b>을 카드별로 보여드리고 폰 달력(.ics)에 바로 저장돼요.</p>
     `,
     basic: `
-      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 경금 원석 · 2027 심층 신년운세 풀 리포트 (9,900원)</h4>
-      <p style="font-size:13.5px;color:var(--muted);">• <b>2,900원 핵심 요약 전체 포함 + 12개월 전체 흐름·4대 영역·PDF 저장</b></p>
-      <p style="font-size:13.5px;"><b>1. 12개월 점수 그래프 & 월별 실천 팁:</b> 1월(75점 기초점검)부터 8월(89점 전환신호)·12월(88점 매듭)까지 전 구간 제공.</p>
-      <p style="font-size:13.5px;"><b>2. 분기별(1-4분기) + 재물·직장·관계·컨디션 4대 영역:</b> 결제 즉시 전용 페이지에서 확인하고 PDF로 저장합니다.</p>
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 9,900원 · 2027 심층 풀 리포트 (인기 1위)</h4>
+      <p style="font-size:13.5px;color:var(--muted);">• <b>2,900원 핵심 요약 전체 포함</b> + 1년 완전 매뉴얼 4가지 추가</p>
+      <p style="font-size:13.5px;"><b>1. 1-12월 전체 그래프 + 달마다 주의 1줄:</b> 1월(75점)부터 8월(89점)·12월(88점)까지 모든 달의 할 일과 피할 실수를 한눈에 봐요.</p>
+      <p style="font-size:13.5px;"><b>2. 분기별 체크포인트 + 4대 영역 심층 해부:</b> 돈·직장·관계·건강마다 베스트 달, 위험 신호, 실천 행동 2가지를 따로 정리해요.</p>
+      <p style="font-size:13.5px;"><b>3. 상황별 GO / STOP 결정 기준표:</b> 큰돈 지출·이직·연애·계약 4가지 상황에서 <b>움직일 때 vs 멈출 때</b> 기준을 딱 잡아줘요.</p>
     `,
     premium: `
-      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 1:1 궁합 + 커리어 합본 리포트 (14,900원)</h4>
-      <p style="font-size:13.5px;color:var(--muted);">• <b>9,900원 풀 리포트 전체 포함 + 추가 2대 심층 섹션</b></p>
-      <p style="font-size:13.5px;"><b>3. 상대방과의 1:1 사주 궁합 분석:</b> 본인 원국과 상대방 원국의 오행 보완도·호흡 점수(예: 91점), 갈등을 줄이는 대화 타이밍, 2027 추천 공동 시기를 제공합니다.</p>
-      <p style="font-size:13.5px;"><b>4. 2027 커리어·수익 포지셔닝 플랜:</b> 상반기 포트폴리오 정리 전략, 하반기 조건 협상 포인트, 잘 맞는 협업 파트너 유형까지 구체적으로 정리합니다.</p>
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 14,900원 · 궁합 + 수입 설계 합본</h4>
+      <p style="font-size:13.5px;color:var(--muted);">• <b>9,900원 풀 리포트 전체 포함</b> + 2인 궁합·수입 전략 전용 섹션</p>
+      <p style="font-size:13.5px;"><b>1. 1:1 궁합 + 갈등 끄는 대화 멘트:</b> 잘 맞는 이유 3개, 부딪히는 순간 2개, 실제로 바로 써먹는 <b>❌ 싸움 나는 말 vs ✅ 갈등 끄는 말</b>을 알려드려요.</p>
+      <p style="font-size:13.5px;"><b>2. 돈 붙는 일 방식 & 수입 올리는 3단계:</b> 나랑 맞는 일 환경, 피할 조직·계약 패턴, 1-3월 → 4-8월 → 9-12월 실행 순서를 정리해요.</p>
     `,
   };
 

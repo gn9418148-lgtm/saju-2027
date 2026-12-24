@@ -58,7 +58,7 @@
       const inferredPlan =
         amount === 2900
           ? "lite"
-          : amount === 7000
+          : amount === 4900 || amount === 7000
           ? "upgrade_basic"
           : amount === 14900
           ? "premium"
@@ -125,6 +125,16 @@
           }
           try {
             localStorage.setItem("saju27_last_report_id", data.reportId);
+            if (window.SAJU_HISTORY && window.SAJU_HISTORY.save) {
+              window.SAJU_HISTORY.save({
+                reportId: data.reportId,
+                orderId: data.orderId || orderId,
+                productName: data.productName || "정미록 2027 리포트",
+                productType: data.productType || productType,
+                name: birthData.name || "의뢰인",
+                createdAt: data.approvedAt || new Date().toISOString(),
+              });
+            }
           } catch {}
           iconEl.textContent = "✨";
           titleEl.textContent = "리포트 생성이 완료되었습니다!";
