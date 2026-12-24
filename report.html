@@ -48,7 +48,12 @@
           </div>
         </div>
 
-        <p id="r-summary" style="font-size:15px;margin:14px 0 10px;"></p>
+        <div class="sec-head-row" style="margin:14px 0 6px;">
+          <strong style="font-size:14px;color:var(--gold-bright);">한눈에 보는 요약</strong>
+          <button type="button" id="btn-easy-summary" class="btn-easy-toggle">💡 더 쉽게 설명하기</button>
+        </div>
+        <div id="easy-box-summary" class="easy-explain-box" style="display:none;"></div>
+        <p id="r-summary" style="font-size:15px;margin:8px 0 10px;"></p>
         <p id="r-concern-advice" style="font-size:14px;color:var(--gold-bright);margin:0 0 16px;"></p>
 
         <div class="share-row no-print">
@@ -58,14 +63,22 @@
       </section>
 
       <section id="r-qa-card" class="card qa-answer-card" style="display:none;">
-        <h2 class="section-title">🎯 내 고민 맞춤 답변</h2>
-        <div class="qa-question-pill" id="r-qa-question"></div>
+        <div class="sec-head-row">
+          <h2 class="section-title" style="margin:0;">🎯 내 고민 맞춤 답변</h2>
+          <button type="button" id="btn-easy-qa" class="btn-easy-toggle">💡 더 쉽게 설명하기</button>
+        </div>
+        <div id="easy-box-qa" class="easy-explain-box" style="display:none;"></div>
+        <div class="qa-question-pill" id="r-qa-question" style="margin-top:10px;"></div>
         <p id="r-qa-answer" style="font-size:15px;margin:10px 0 12px;"></p>
         <div class="qa-action-box" id="r-qa-action"></div>
       </section>
 
       <section class="card">
-        <h2 class="section-title">📅 잘 풀리는 달 vs 조심할 달</h2>
+        <div class="sec-head-row">
+          <h2 class="section-title" style="margin:0;">📅 잘 풀리는 달 vs 조심할 달</h2>
+          <button type="button" id="btn-easy-months" class="btn-easy-toggle">💡 더 쉽게 설명하기</button>
+        </div>
+        <div id="easy-box-months" class="easy-explain-box" style="display:none;"></div>
         <div class="quarters-grid" style="margin-top:12px;">
           <div class="quarter-card" style="border-color:rgba(78,205,196,0.35);">
             <strong style="color:var(--ok);">📈 잘 풀리는 달 TOP 2</strong>
@@ -171,6 +184,11 @@
       <details class="card clean-details">
         <summary>내 사주 기본 정보 펼쳐보기 (명리표 · 성향 설명)</summary>
         <div style="margin-top:14px;">
+          <div class="sec-head-row" style="margin-bottom:8px;">
+            <span style="font-size:13px;color:var(--muted);">어려운 한자가 불편하다면 눌러보세요</span>
+            <button type="button" id="btn-easy-core" class="btn-easy-toggle">💡 더 쉽게 설명하기</button>
+          </div>
+          <div id="easy-box-core" class="easy-explain-box" style="display:none;"></div>
           <p class="section-sub" id="r-daymaster"></p>
           <div id="r-pillars"></div>
           <div id="r-elements"></div>
@@ -314,6 +332,10 @@
         document.getElementById("r-core-daymaster").textContent = rep.coreAnalysis.dayMasterReading;
         document.getElementById("r-core-elements").textContent = rep.coreAnalysis.elementBalance;
         document.getElementById("r-core-2027").textContent = rep.coreAnalysis.year2027Interaction;
+
+        if (window.SAJU_EASY && window.SAJU_EASY.bindReportEasyToggles) {
+          window.SAJU_EASY.bindReportEasyToggles(doc);
+        }
 
         if (rep.yearTheme2027) {
           document.getElementById("r-year-card").style.display = "block";

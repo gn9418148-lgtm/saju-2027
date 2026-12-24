@@ -258,6 +258,81 @@ a {
   margin: 0 0 22px;
 }
 
+.hero-sub-one {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 0 auto 14px;
+}
+
+.diff-compact-card {
+  padding: 18px 20px;
+}
+
+.diff-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .diff-grid-compact {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diff-mini {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.diff-mini-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.diff-mini-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sec-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-easy-toggle {
+  background: rgba(78, 205, 196, 0.14);
+  color: var(--ok);
+  border: 1px solid rgba(78, 205, 196, 0.4);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.easy-explain-box {
+  margin: 10px 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(78, 205, 196, 0.10);
+  border-left: 3px solid var(--ok);
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--text);
+}
+
 .card-gold {
   border-color: var(--border);
   background: linear-gradient(180deg, rgba(217, 180, 106, 0.06), var(--card));

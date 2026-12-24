@@ -34,6 +34,73 @@ const EL_COLOR_MAP = {
   수: "#60a5fa",
 };
 
+// 공용 초간단 쉬운 번역 엔진
+window.SAJU_EASY = (function () {
+  const TRAIT = {
+    목: "새로운 일을 시작하고 앞장서는 힘",
+    화: "표현하고 분위기를 띄우는 힘",
+    토: "차분하게 중심 잡고 정리하는 힘",
+    금: "딱 끊어 정리하고 기준 세우는 힘",
+    수: "흐름을 읽고 아이디어를 내는 힘",
+  };
+  const HABIT = {
+    목: "미뤄둔 일 1개만 오늘 10분 시작하기",
+    화: "마음에 둔 사람에게 먼저 안부 보내기",
+    토: "일요일 밤 다음 주 일정 3개만 적어두기",
+    금: "안 쓰는 구독·지출 2개만 이번 주 끊기",
+    수: "큰 결정 전 하루 쉬고 다음 날 다시 보기",
+  };
+
+  function bindToggle(btnId, boxId, text) {
+    const btn = document.getElementById(btnId);
+    const box = document.getElementById(boxId);
+    if (!btn || !box) return;
+    box.textContent = text;
+    box.style.display = "none";
+    btn.textContent = "💡 더 쉽게 설명하기";
+    btn.onclick = () => {
+      const open = box.style.display !== "none";
+      box.style.display = open ? "none" : "block";
+      btn.textContent = open ? "💡 더 쉽게 설명하기" : "쉬운 설명 접기 ▴";
+    };
+  }
+
+  function buildEasyTexts(saju, report) {
+    const name = saju?.inputSummary?.name || "나";
+    const dom = saju?.elements?.dominant || "토";
+    const lack = saju?.elements?.lacking || "토";
+    const domTrait = TRAIT[dom] || TRAIT.토;
+    const lackTrait = TRAIT[lack] || TRAIT.토;
+    const lackHabit = HABIT[lack] || HABIT.토;
+    const km = saju?.year2027?.keyMonths || {};
+    const peaks = Array.isArray(km.peakMonths) ? km.peakMonths.map((x) => `${x.month}월`) : [];
+    const cauts = Array.isArray(km.cautionMonths) ? km.cautionMonths.map((x) => `${x.month}월`) : [];
+    const peakStr = peaks.length ? peaks.join("·") : "하반기";
+    const cautStr = cauts.length ? cauts.join("·") : "변수 달";
+    const cautMonth = km.cautionMonths?.[0]?.month || "상반기 주의";
+    const q = report?.customAnswer?.question || "2027년 고민";
+
+    return {
+      free: `💡 쉽게 말하면: ${name}님은 '${domTrait}'이 장점이고, '${lackTrait}'만 챙기면 2027년이 훨씬 풀려요. 오늘 당장 '${lackHabit}'부터 가볍게 시작해 보세요.`,
+      summary: `💡 쉽게 말하면: ${name}님은 평소 '${domTrait}'이 강하고 '${lackTrait}'만 보태면 훨씬 편해져요. 2027년엔 ${peakStr}에 적극적으로 움직이고, ${cautStr}에 큰돈 쓰기·화내기만 피하면 성공이에요.`,
+      qa: `💡 쉽게 말하면: 고민하신 "${q}"은(는) ${cautMonth}월엔 잠시 멈추고 ${peakStr}에 맞춰 실행하는 게 가장 유리해요. 오늘 당장 '${lackHabit}'부터 10분만 해보세요.`,
+      months: `💡 쉽게 말하면: ${peakStr} = 제안·이직·계약·새 일 시작하기 좋은 달 / ${cautStr} = 큰돈 결제·투자·감정 싸움을 꼭 피해야 할 달이에요. 맨 위 '📅 폰 달력 저장'을 눌러두면 안 까먹어요.`,
+      core: `💡 쉽게 말하면: 타고난 성향 중 '${domTrait}'이 가장 크고 '${lackTrait}'이 적어요. 부족한 걸 채우는 '${lackHabit}'을 일주일에 두 번만 해도 한 해가 훨씬 안정됩니다.`,
+    };
+  }
+
+  function bindReportEasyToggles(doc) {
+    if (!doc || !doc.saju) return;
+    const t = buildEasyTexts(doc.saju, doc.report || {});
+    bindToggle("btn-easy-summary", "easy-box-summary", t.summary);
+    bindToggle("btn-easy-qa", "easy-box-qa", t.qa);
+    bindToggle("btn-easy-months", "easy-box-months", t.months);
+    bindToggle("btn-easy-core", "easy-box-core", t.core);
+  }
+
+  return { bindToggle, buildEasyTexts, bindReportEasyToggles };
+})();
+
 function sajuHit(ev, extra = {}) {
   try {
     const src =
@@ -688,6 +755,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("free-elements").innerHTML = renderElementBarsHtml(saju.elements);
     document.getElementById("free-summary").textContent = reading.summary;
     document.getElementById("free-lucky").textContent = `균형 팁: ${reading.luckyHint}`;
+    if (window.SAJU_EASY) {
+      const easyTxt = window.SAJU_EASY.buildEasyTexts(saju, reading).free;
+      window.SAJU_EASY.bindToggle("btn-free-easy", "free-easy-box", easyTxt);
+    }
 
     // 블러 페이월 4카드 렌더링
     const blurGrid = document.getElementById("blur-cards-grid");
