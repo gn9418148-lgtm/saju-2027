@@ -203,6 +203,7 @@
             <li><b>폰 달력(.ics) 저장</b> &amp; 귀인/주의 인물</li>
             <li>내 사주 캐릭터 심층 뼈때림 · 행운 루틴 3가지</li>
           </ul>
+          <div class="plan-cta-hint">선택하면 바로 결제창으로 이동 ↓</div>
         </button>
 
         <button type="button" class="plan-card active" data-plan="basic">
@@ -217,6 +218,7 @@
             <li>재물 · 직장 · 관계 · 컨디션 4대 영역</li>
             <li>행운 루틴 5가지 · PDF 인쇄 저장</li>
           </ul>
+          <div class="plan-cta-hint">선택하면 바로 결제창으로 이동 ↓</div>
         </button>
 
         <button type="button" class="plan-card" data-plan="premium">
@@ -230,6 +232,7 @@
             <li>갈등 예방 대화 팁 &amp; 추천 공동 시기</li>
             <li>상·하반기 커리어 몸값 포지셔닝 플랜</li>
           </ul>
+          <div class="plan-cta-hint">상대방 입력 후 바로 결제 ↓</div>
         </button>
       </div>
 
@@ -283,16 +286,12 @@
             </select>
           </div>
         </div>
+        <button type="button" id="btn-go-widget-from-partner" class="btn btn-outline-gold btn-sm" style="margin-top:10px;width:100%;">입력 완료 · 아래 결제창으로 바로 이동 ↓</button>
       </div>
 
-      <div class="notice-box">
-        <b>안내 및 이용 고지:</b><br>
-        • 본 서비스는 전통 명리학(만세력)과 AI 텍스트 분석을 활용한 <b>오락·자기이해 참고용 디지털 콘텐츠</b>입니다. 미래 사건을 확정적으로 예측하지 않으며 의료·법률·재무·투자·심리 상담을 대체하지 않습니다.<br>
-        • 결제 즉시 리포트가 생성·열람되는 디지털 상품 특성상, 리포트 열람 개시 후에는 전자상거래법 제17조 제2항에 따라 청약철회가 제한됩니다(미열람 상태 7일 이내 또는 시스템 오류 시 전액 환불).<br>
-        • 만 19세 미만 미성년자는 법정대리인의 동의 없이 유료 결제를 이용할 수 없습니다.
-      </div>
+      <div id="checkout-widget-anchor" class="selected-plan-banner"></div>
 
-      <div class="widget-shell">
+      <div class="widget-shell" id="toss-widget-shell">
         <div id="payment-method"></div>
         <div id="agreement"></div>
       </div>
@@ -300,6 +299,13 @@
       <button type="button" id="btn-toss-pay" class="btn btn-primary">
         9,900원 결제하고 리포트 즉시 열람하기
       </button>
+
+      <div class="notice-box">
+        <b>안내 및 이용 고지:</b><br>
+        • 본 서비스는 전통 명리학(만세력)과 AI 텍스트 분석을 활용한 <b>오락·자기이해 참고용 디지털 콘텐츠</b>입니다. 미래 사건을 확정적으로 예측하지 않으며 의료·법률·재무·투자·심리 상담을 대체하지 않습니다.<br>
+        • 결제 즉시 리포트가 생성·열람되는 디지털 상품 특성상, 리포트 열람 개시 후에는 전자상거래법 제17조 제2항에 따라 청약철회가 제한됩니다(미열람 상태 7일 이내 또는 시스템 오류 시 전액 환불).<br>
+        • 만 19세 미만 미성년자는 법정대리인의 동의 없이 유료 결제를 이용할 수 없습니다.
+      </div>
     </section>
 
     <section class="card">

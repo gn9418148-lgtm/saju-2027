@@ -729,12 +729,36 @@ a {
   margin-bottom: 4px;
 }
 
+.plan-cta-hint {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(217, 180, 106, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-align: center;
+}
+
+.selected-plan-banner {
+  scroll-margin-top: 14px;
+  background: rgba(217, 180, 106, 0.14);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 12px 0 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-align: center;
+}
+
 .partner-box {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px;
   margin-bottom: 16px;
+  scroll-margin-top: 14px;
 }
 
 /* Compliance / Notice */
@@ -758,6 +782,11 @@ a {
   padding: 8px;
   margin-bottom: 12px;
   color: #111;
+  transition: box-shadow 0.25s ease;
+}
+
+.widget-shell.highlight-pulse {
+  box-shadow: 0 0 0 3px var(--gold-bright), 0 0 22px rgba(242, 213, 148, 0.45);
 }
 
 /* Sticky Bottom CTA */

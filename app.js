@@ -711,8 +711,7 @@ document.addEventListener("DOMContentLoaded", () => {
       card.addEventListener("click", () => {
         sajuHit("blur_tap");
         const rec = card.dataset.planRec || "basic";
-        selectPlan(rec, true);
-        document.getElementById("checkout-section").scrollIntoView({ behavior: "smooth", block: "start" });
+        selectPlan(rec, true, true);
       });
     });
 
@@ -848,13 +847,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const planCards = document.querySelectorAll(".plan-card");
   const partnerBox = document.getElementById("partner-form-box");
   const payBtn = document.getElementById("btn-toss-pay");
+  const widgetAnchor = document.getElementById("checkout-widget-anchor");
+  const widgetShell = document.getElementById("toss-widget-shell");
 
-  function selectPlan(planKey, trackHit = true) {
+  function scrollAndPulseWidget() {
+    if (widgetAnchor) {
+      widgetAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (widgetShell) {
+      widgetShell.classList.remove("highlight-pulse");
+      void widgetShell.offsetWidth;
+      widgetShell.classList.add("highlight-pulse");
+      setTimeout(() => widgetShell.classList.remove("highlight-pulse"), 900);
+    }
+  }
+
+  function selectPlan(planKey, trackHit = true, scrollToWidget = false) {
     selectedPlan = window.SAJU_CONFIG.PRODUCTS[planKey] ? planKey : "basic";
     const prod = window.SAJU_CONFIG.PRODUCTS[selectedPlan];
     planCards.forEach((c) => c.classList.toggle("active", c.dataset.plan === selectedPlan));
     partnerBox.style.display = selectedPlan === "premium" ? "block" : "none";
-    payBtn.textContent = `${prod.price.toLocaleString("ko-KR")}원 결제하고 리포트 즉시 열람하기`;
+    const priceStr = prod.price.toLocaleString("ko-KR");
+    payBtn.textContent = `${priceStr}원 결제하고 리포트 즉시 열람하기`;
+    if (widgetAnchor) {
+      widgetAnchor.textContent = `✅ 선택한 상품: ${prod.name} · ${priceStr}원 — 아래에서 결제수단을 고르세요`;
+    }
     if (paymentMethodWidget && paymentMethodWidget.updateAmount) {
       try {
         paymentMethodWidget.updateAmount(prod.price);
@@ -863,10 +880,23 @@ document.addEventListener("DOMContentLoaded", () => {
     if (trackHit) {
       sajuHit(`plan_${prod.price}`);
     }
+    if (scrollToWidget) {
+      if (selectedPlan === "premium" && partnerBox) {
+        partnerBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        scrollAndPulseWidget();
+      }
+    }
   }
 
+  selectPlan(selectedPlan, false, false);
+
   planCards.forEach((card) => {
-    card.addEventListener("click", () => selectPlan(card.dataset.plan, true));
+    card.addEventListener("click", () => selectPlan(card.dataset.plan, true, true));
+  });
+
+  document.getElementById("btn-go-widget-from-partner")?.addEventListener("click", () => {
+    scrollAndPulseWidget();
   });
 
   // 결제 요청
