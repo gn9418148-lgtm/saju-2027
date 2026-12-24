@@ -124,11 +124,11 @@
         <div id="easy-box-months" class="easy-explain-box" style="display:none;"></div>
         <div id="r-month-spotlights" class="spotlight-grid" style="display:none;margin-top:12px;"></div>
         <div id="r-months-legacy" class="quarters-grid" style="margin-top:12px;">
-          <div class="quarter-card" style="border-color:rgba(78,205,196,0.35);">
+          <div class="quarter-card" style="border-color:rgba(15,118,110,0.28);">
             <strong style="color:var(--ok);">📈 잘 풀리는 달 TOP 2</strong>
             <p id="r-peak-summary" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
-          <div class="quarter-card" style="border-color:rgba(251,113,133,0.35);">
+          <div class="quarter-card" style="border-color:rgba(185,28,28,0.28);">
             <strong style="color:var(--fire);">🛡️ 조심할 달 2개</strong>
             <p id="r-caution-summary" style="font-size:14px;margin:8px 0 0;"></p>
           </div>
@@ -245,11 +245,11 @@
         <h2 class="section-title">2027 일·수입 늘리는 전략</h2>
         <p id="r-cd-pos" style="font-size:14.5px;"></p>
         <div id="r-cd-fit-wrap" class="quarters-grid" style="display:none;margin:12px 0;">
-          <div class="quarter-card" style="border-color:rgba(78,205,196,0.35);">
+          <div class="quarter-card" style="border-color:rgba(15,118,110,0.28);">
             <strong style="color:var(--ok);">✅ 돈 붙는 일 방식</strong>
             <p id="r-cd-fit" style="font-size:13.8px;margin:8px 0 0;"></p>
           </div>
-          <div class="quarter-card" style="border-color:rgba(251,113,133,0.35);">
+          <div class="quarter-card" style="border-color:rgba(185,28,28,0.28);">
             <strong style="color:var(--fire);">🚫 피할 조직·계약 패턴</strong>
             <p id="r-cd-avoid" style="font-size:13.8px;margin:8px 0 0;"></p>
           </div>
@@ -488,7 +488,7 @@
                 </div>
                 <div class="spotlight-title">${esc(m.title || "")}</div>
                 <p class="spotlight-line">${esc(m.whatHappens || "")}</p>
-                <p class="spotlight-line" style="color:#fda4af;"><b>🚫 피할 것:</b> ${esc(m.avoid || "")}</p>
+                <p class="spotlight-line" style="color:var(--crimson);"><b>🚫 피할 것:</b> ${esc(m.avoid || "")}</p>
                 <p class="spotlight-line" style="color:var(--ok);"><b>✅ 꼭 할 행동:</b> ${esc(m.doThis || "")}</p>
               </div>`;
             })
@@ -522,7 +522,7 @@
               (t, i) => `<div class="trap-struct">
                 <div class="trap-struct-title">실수 ${i + 1}. ${esc(t.title)}</div>
                 <div class="trap-struct-row"><b>상황:</b> ${esc(t.situation || "")}</div>
-                <div class="trap-struct-row" style="color:#fda4af;"><b>🚫 하지 말 것:</b> ${esc(t.dontDo || "")}</div>
+                <div class="trap-struct-row" style="color:var(--crimson);"><b>🚫 하지 말 것:</b> ${esc(t.dontDo || "")}</div>
                 <div class="trap-struct-row" style="color:var(--ok);"><b>✅ 대신 할 것:</b> ${esc(t.doInstead || "")}</div>
               </div>`
             )
@@ -649,8 +649,8 @@
           if (hasGood || hasClash) {
             ptsEl.style.display = "block";
             ptsEl.innerHTML = `<div class="quarters-grid">
-              ${hasGood ? `<div class="quarter-card" style="border-color:rgba(78,205,196,0.35);"><strong style="color:var(--ok);">잘 맞는 이유</strong><ul class="domain-actions" style="color:var(--text);">${rep.compatibility.goodPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-              ${hasClash ? `<div class="quarter-card" style="border-color:rgba(251,113,133,0.35);"><strong style="color:var(--fire);">부딪히기 쉬운 순간</strong><ul class="domain-actions" style="color:var(--text);">${rep.compatibility.clashPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+              ${hasGood ? `<div class="quarter-card" style="border-color:rgba(15,118,110,0.28);"><strong style="color:var(--ok);">잘 맞는 이유</strong><ul class="domain-actions" style="color:var(--text);">${rep.compatibility.goodPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+              ${hasClash ? `<div class="quarter-card" style="border-color:rgba(185,28,28,0.28);"><strong style="color:var(--fire);">부딪히기 쉬운 순간</strong><ul class="domain-actions" style="color:var(--text);">${rep.compatibility.clashPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
             </div>`;
           }
           if (rep.compatibility.talkScript && rep.compatibility.talkScript.bad && rep.compatibility.talkScript.good) {
