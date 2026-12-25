@@ -8,21 +8,48 @@ window.SAJU_CONFIG = {
       price: 2900,
       name: "2027 정미년 핵심 요약 리포트",
     },
+    lite_duo: {
+      code: "lite_duo",
+      price: 4900,
+      name: "2027 정미년 핵심 요약 1+1 (가족·연인 2인)",
+      isDuo: true,
+    },
     basic: {
       code: "basic",
       price: 9900,
       name: "2027 정미년 AI 신년운세 심층 리포트",
     },
+    basic_duo: {
+      code: "basic_duo",
+      price: 14900,
+      name: "2027 정미년 심층 풀 리포트 1+1 (가족·연인 2인)",
+      isDuo: true,
+    },
     premium: {
       code: "premium",
       price: 14900,
       name: "2027 신년운세 + 1:1 궁합·커리어 합본 리포트",
+      isDuo: true,
+    },
+    couple_pack: {
+      code: "couple_pack",
+      price: 19900,
+      name: "2027 커플·가족 궁합·커리어 풀패키지 (2인 합본)",
+      isDuo: true,
     },
     upgrade_basic: {
       code: "upgrade_basic",
       price: 4900,
       name: "2027 정미년 심층 풀 리포트 특별 업그레이드 (2,900원 구매자 한정)",
     },
+    upgrade_duo: {
+      code: "upgrade_duo",
+      price: 2000,
+      name: "가족·연인 1명 추가 업그레이드 (1+1 완성)",
+    },
+  },
+  isDuoPlan(planKey) {
+    return ["lite_duo", "basic_duo", "couple_pack", "premium"].includes(planKey);
   },
 };
 
@@ -605,7 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let selectedConcern = "overall";
-  let selectedPlan = "basic";
+  let selectedPlan = "lite_duo";
   let lastFreeData = null;
   let isCheckoutInView = false;
 
@@ -617,10 +644,64 @@ document.addEventListener("DOMContentLoaded", () => {
       concernChips.forEach((c) => c.classList.toggle("active", c === chip));
       sajuHit("concern_pick");
       if (selectedConcern === "love") {
-        selectPlan("premium", false);
+        selectPlan("lite_duo", false);
       }
     });
   });
+
+  // URL 파라미터 ?topic= 1:1 맞춤 히어로
+  const topicParam = (params.get("topic") || "").toLowerCase().trim();
+  const TOPIC_HERO = {
+    samjae: {
+      badge: "2027 정미년 날삼재 안내 · 돼지·토끼·양띠",
+      title: "2027년 날삼재, 진짜 조심할 달은 따로 있어요",
+      sub: "삼재 마지막 해 · 불안 대신 조심할 2달과 기회 2달을 3초 무료 확인",
+      concern: "overall",
+      chips: ["날삼재 조심할 달", "재물·지출 관리", "이사·이직 시기"],
+    },
+    job: {
+      title: "2027년 이직·퇴사, 움직일 달과 버틸 달은?",
+      sub: "로그인 없이 3초 무료 · 내 사주 기준 GO·STOP 이직 타이밍 확인",
+      concern: "career",
+    },
+    money: {
+      title: "2027년 돈 들어오는 달 vs 지출 조심할 달은?",
+      sub: "로그인 없이 3초 무료 · 통장 새는 구멍과 기회월 2개 먼저 확인",
+      concern: "wealth",
+    },
+    couple: {
+      title: "우리 둘 2027년 궁합, 잘 맞는 점과 갈등 포인트는?",
+      sub: "로그인 없이 3초 무료 · 1+1 번들로 두 사람 함께 확인",
+      concern: "love",
+      defaultPlan: "lite_duo",
+    },
+  };
+  const topicCfg = TOPIC_HERO[topicParam];
+  if (topicCfg) {
+    sajuHit("topic_land");
+    const badgeEl = document.getElementById("hero-badge-top");
+    const titleEl = document.getElementById("hero-title");
+    const subEl = document.getElementById("hero-sub");
+    if (badgeEl && topicCfg.badge) {
+      badgeEl.textContent = topicCfg.badge;
+      badgeEl.style.display = "inline-block";
+    }
+    if (titleEl && topicCfg.title) titleEl.textContent = topicCfg.title;
+    if (subEl && topicCfg.sub) subEl.textContent = topicCfg.sub;
+    if (topicCfg.concern) {
+      selectedConcern = topicCfg.concern;
+      concernChips.forEach((c) => c.classList.toggle("active", c.dataset.concern === selectedConcern));
+    }
+    if (Array.isArray(topicCfg.chips)) {
+      const chipBtns = document.querySelectorAll(".q-sample-chip");
+      topicCfg.chips.forEach((txt, idx) => {
+        if (chipBtns[idx]) chipBtns[idx].textContent = txt;
+      });
+    }
+    if (topicCfg.defaultPlan) {
+      selectedPlan = topicCfg.defaultPlan;
+    }
+  }
 
   // 생년월일 1.5초 초고속 듀얼 입력 (8자리 숫자 직접 입력 + 연/월/일 빠른 선택 양방향 동기화)
   function daysInMonth(year, month) {
@@ -800,6 +881,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
+  window.SAJU_FAST_BIRTH = setupFastBirthInput;
+
   const mainBirthCtrl = setupFastBirthInput({
     hiddenId: "birth-date",
     textId: "birth-date-text",
@@ -833,7 +916,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (saved.customQuestion && document.getElementById("custom-question")) {
         document.getElementById("custom-question").value = saved.customQuestion;
       }
-      if (saved.concern) {
+      if (saved.concern && !topicCfg) {
         selectedConcern = saved.concern;
         concernChips.forEach((c) => c.classList.toggle("active", c.dataset.concern === selectedConcern));
       }
@@ -968,19 +1051,38 @@ document.addEventListener("DOMContentLoaded", () => {
       window.SAJU_EASY.bindToggle("btn-free-easy", "free-easy-box", easyTxt);
     }
 
+    // 공유 보너스 힌트 카드 렌더링 (공유 시 즉시 잠금 해제)
+    const bonusCard = document.getElementById("free-bonus-card");
+    const bh = reading.bonusHint;
+    if (bonusCard && bh && bh.detail) {
+      bonusCard.style.display = "block";
+      const titleEl = document.getElementById("bonus-hint-title");
+      const detailEl = document.getElementById("bonus-hint-detail");
+      const compatEl = document.getElementById("bonus-hint-compat");
+      if (titleEl) titleEl.textContent = bh.title || "2027년 나만의 추가 주의 힌트";
+      if (detailEl) detailEl.textContent = bh.detail;
+      if (compatEl) compatEl.textContent = bh.compatTip ? `🤝 ${bh.compatTip}` : "";
+      applyBonusUnlockState();
+    }
+
     // 블러 페이월 4카드 렌더링
     const blurGrid = document.getElementById("blur-cards-grid");
     const locked = reading.lockedPreview || [];
+    const mapBlurPlan = (rec) => {
+      if (rec === "premium") return "couple_pack";
+      if (rec === "basic") return "basic_duo";
+      return "lite_duo";
+    };
     blurGrid.innerHTML = locked
       .map(
         (item) => `
-      <button type="button" class="blur-card" data-plan-rec="${item.recommendedPlan || "basic"}">
+      <button type="button" class="blur-card" data-plan-rec="${mapBlurPlan(item.recommendedPlan)}">
         <div class="blur-badge">${item.badge}</div>
         <div class="blur-title">🔒 ${item.title}</div>
         <p class="blur-lead">${item.visibleLead}</p>
         <div class="blur-wrap">
           <div class="blur-secret">${item.blurredText}</div>
-          <div class="blur-lock-pill"><span>눌러서 잠금 해제하기</span></div>
+          <div class="blur-lock-pill"><span>눌러서 목차·1+1 가격 보기</span></div>
         </div>
       </button>`
       )
@@ -989,8 +1091,9 @@ document.addEventListener("DOMContentLoaded", () => {
     blurGrid.querySelectorAll(".blur-card").forEach((card) => {
       card.addEventListener("click", () => {
         sajuHit("blur_tap");
-        const rec = card.dataset.planRec || "basic";
-        selectPlan(rec, true, true);
+        const rec = card.dataset.planRec || "lite_duo";
+        selectPlan(rec, true, false);
+        checkoutEl?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
@@ -1040,42 +1143,65 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.getElementById("btn-copy-share").addEventListener("click", async () => {
+  function applyBonusUnlockState() {
+    let unlocked = false;
+    try {
+      unlocked = localStorage.getItem("saju27_bonus_unlocked") === "1";
+    } catch {}
+    const lockedEl = document.getElementById("bonus-hint-locked");
+    const openEl = document.getElementById("bonus-hint-open");
+    if (lockedEl) lockedEl.style.display = unlocked ? "none" : "block";
+    if (openEl) openEl.style.display = unlocked ? "block" : "none";
+  }
+
+  async function shareAndUnlockBonus() {
     const name = lastFreeData?.saju?.inputSummary?.name || "나";
     const title = lastFreeData?.saju?.character?.title || "2027 정미년";
     const code = lastFreeData?.saju?.character?.code || "정미";
     const shareUrl = `${location.origin}${location.pathname}?from=${encodeURIComponent(name)}&ch=${encodeURIComponent(code)}&src=share_free`;
     const copyMsg = `내 2027 정미년 사주 캐릭터는 [${title} · ${code}]이래 👀 너는 뭐 나오는지 3초 만에 봐봐 👉 ${shareUrl}`;
+    let copied = false;
     try {
       await navigator.clipboard.writeText(copyMsg);
-      alert("캐릭터 공유 문구와 링크가 복사되었습니다. 카톡·X·SNS에 바로 붙여넣어 보세요!");
-      sajuHit("share_copy");
+      copied = true;
     } catch {
       prompt("아래 문구를 복사해 공유해 주세요:", copyMsg);
     }
-  });
+    try {
+      localStorage.setItem("saju27_bonus_unlocked", "1");
+    } catch {}
+    applyBonusUnlockState();
+    sajuHit("share_copy");
+    sajuHit("share_unlock");
+    if (copied) {
+      alert("공유 문구가 복사되고 2027년 보너스 힌트가 바로 열렸어요! 카톡·X에 붙여넣어 친구와 비교해 보세요.");
+    }
+  }
 
-  // 샘플 모달 (3탭 — 한자 0% 쉬운 말 · v3.2 티어별 차별화)
+  document.getElementById("btn-copy-share").addEventListener("click", shareAndUnlockBonus);
+  document.getElementById("btn-unlock-share")?.addEventListener("click", shareAndUnlockBonus);
+
+  // 샘플 모달 (3탭 — 한자 0% 쉬운 말 · v4.1 1+1 안내 반영)
   const modal = document.getElementById("sample-modal");
   const sampleBody = document.getElementById("sample-modal-body");
   const SAMPLE_CONTENT = {
     lite: `
-      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 2,900원 · 2027 핵심 실전 처방전</h4>
-      <p style="font-size:13.5px;color:var(--muted);">• 가볍게 내 올해 핵심 방향과 꼭 피할 실수만 딱 챙기는 실속형</p>
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 1인 2,900원 · 1+1 4,900원 핵심 요약</h4>
+      <p style="font-size:13.5px;color:var(--muted);">• 1+1(4,900원) 선택 시 1인당 2,450원으로 가족·연인 리포트와 궁합 요약까지 함께 열려요.</p>
       <p style="font-size:13.5px;"><b>1. 내 고민 1줄 답변 + 막히는 이유:</b> “왜 자꾸 미루거나 급해지는지” 먼저 짚고, 이번 주 바로 할 행동 1가지를 알려드려요.</p>
       <p style="font-size:13.5px;"><b>2. 상반기 vs 하반기 + 돈·일·관계 핵심 3가지:</b> 돈이 새는 구멍, 이직·부업 신호, 관계 선 긋기 기준을 쉬운 말로 정리해요.</p>
       <p style="font-size:13.5px;"><b>3. 달별 상세 카드 4장 + 실수 3가지:</b> 잘 풀리는 달 2개·조심할 달 2개마다 <b>이런 일이 생겨요 / 피할 것 / 꼭 할 행동</b>을 카드별로 보여드리고 폰 달력(.ics)에 바로 저장돼요.</p>
     `,
     basic: `
-      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 9,900원 · 2027 심층 풀 리포트 (인기 1위)</h4>
-      <p style="font-size:13.5px;color:var(--muted);">• <b>2,900원 핵심 요약 전체 포함</b> + 1년 완전 매뉴얼 4가지 추가</p>
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 1인 9,900원 · 1+1 14,900원 풀 리포트</h4>
+      <p style="font-size:13.5px;color:var(--muted);">• <b>핵심 요약 전체 포함</b> + 1년 완전 매뉴얼 4가지 추가 (1+1 선택 시 2인 각각 생성 + 궁합 요약)</p>
       <p style="font-size:13.5px;"><b>1. 1-12월 전체 그래프 + 달마다 주의 1줄:</b> 1월(75점)부터 8월(89점)·12월(88점)까지 모든 달의 할 일과 피할 실수를 한눈에 봐요.</p>
       <p style="font-size:13.5px;"><b>2. 분기별 체크포인트 + 4대 영역 심층 해부:</b> 돈·직장·관계·건강마다 베스트 달, 위험 신호, 실천 행동 2가지를 따로 정리해요.</p>
       <p style="font-size:13.5px;"><b>3. 상황별 GO / STOP 결정 기준표:</b> 큰돈 지출·이직·연애·계약 4가지 상황에서 <b>움직일 때 vs 멈출 때</b> 기준을 딱 잡아줘요.</p>
     `,
     premium: `
-      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 14,900원 · 궁합 + 수입 설계 합본</h4>
-      <p style="font-size:13.5px;color:var(--muted);">• <b>9,900원 풀 리포트 전체 포함</b> + 2인 궁합·수입 전략 전용 섹션</p>
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 19,900원 · 커플·가족 궁합+커리어 풀패키지 (2인)</h4>
+      <p style="font-size:13.5px;color:var(--muted);">• <b>2인 풀 리포트 전체 포함</b> + 1:1 궁합 대화 멘트·수입 3단계 전용 섹션</p>
       <p style="font-size:13.5px;"><b>1. 1:1 궁합 + 갈등 끄는 대화 멘트:</b> 잘 맞는 이유 3개, 부딪히는 순간 2개, 실제로 바로 써먹는 <b>❌ 싸움 나는 말 vs ✅ 갈등 끄는 말</b>을 알려드려요.</p>
       <p style="font-size:13.5px;"><b>2. 돈 붙는 일 방식 & 수입 올리는 3단계:</b> 나랑 맞는 일 환경, 피할 조직·계약 패턴, 1-3월 → 4-8월 → 9-12월 실행 순서를 정리해요.</p>
     `,
@@ -1115,7 +1241,7 @@ document.addEventListener("DOMContentLoaded", () => {
       paymentWidget = PaymentWidget(window.SAJU_CONFIG.TOSS_CLIENT_KEY, customerKey);
       paymentMethodWidget = paymentWidget.renderPaymentMethods(
         "#payment-method",
-        { value: window.SAJU_CONFIG.PRODUCTS.basic.price },
+        { value: window.SAJU_CONFIG.PRODUCTS.lite_duo.price },
         { variantKey: "DEFAULT" }
       );
       paymentWidget.renderAgreement("#agreement");
@@ -1144,10 +1270,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function selectPlan(planKey, trackHit = true, scrollToWidget = false) {
-    selectedPlan = window.SAJU_CONFIG.PRODUCTS[planKey] ? planKey : "basic";
+    selectedPlan = window.SAJU_CONFIG.PRODUCTS[planKey] ? planKey : "lite_duo";
     const prod = window.SAJU_CONFIG.PRODUCTS[selectedPlan];
+    const isDuo = window.SAJU_CONFIG.isDuoPlan(selectedPlan);
     planCards.forEach((c) => c.classList.toggle("active", c.dataset.plan === selectedPlan));
-    partnerBox.style.display = selectedPlan === "premium" ? "block" : "none";
+    partnerBox.style.display = isDuo ? "block" : "none";
     const priceStr = prod.price.toLocaleString("ko-KR");
     payBtn.textContent = `${priceStr}원 결제하고 리포트 즉시 열람하기`;
     if (widgetAnchor) {
@@ -1162,7 +1289,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sajuHit(`plan_${prod.price}`);
     }
     if (scrollToWidget) {
-      if (selectedPlan === "premium" && partnerBox) {
+      if (isDuo && partnerBox) {
         partnerBox.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
         scrollAndPulseWidget();
@@ -1191,7 +1318,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const prod = window.SAJU_CONFIG.PRODUCTS[selectedPlan];
     let partnerData = null;
-    if (selectedPlan === "premium") {
+    if (window.SAJU_CONFIG.isDuoPlan(selectedPlan)) {
       if (partnerBirthCtrl.isPartial()) {
         alert("상대방 생년월일을 8자리 숫자로 끝까지 입력하거나 비워두세요. (예: 19910820)");
         partnerBirthCtrl.focus();

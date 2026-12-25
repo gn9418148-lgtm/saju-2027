@@ -55,17 +55,25 @@
         birthDraft = JSON.parse(localStorage.getItem("saju27_birth_draft") || "{}");
       } catch {}
 
+      const sourceReportId = qs.get("srcReport") || draft.sourceReportId || "";
       const inferredPlan =
-        amount === 2900
+        amount === 2000
+          ? "upgrade_duo"
+          : amount === 2900
           ? "lite"
-          : amount === 4900 || amount === 7000
+          : amount === 4900
+          ? sourceReportId
+            ? "upgrade_basic"
+            : "lite_duo"
+          : amount === 7000
           ? "upgrade_basic"
           : amount === 14900
-          ? "premium"
+          ? "basic_duo"
+          : amount === 19900
+          ? "couple_pack"
           : "basic";
       const productType = planFromQs || draft.productType || inferredPlan;
-      const sourceReportId = qs.get("srcReport") || draft.sourceReportId || "";
-      const isUpgrade = productType === "upgrade_basic";
+      const isUpgrade = productType === "upgrade_basic" || productType === "upgrade_duo";
       const concern = qs.get("cn") || draft.concern || birthDraft.concern || "overall";
       const customQuestion = qs.get("cq") || draft.customQuestion || birthDraft.customQuestion || "";
       const qsBirth = qs.get("bd")

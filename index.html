@@ -44,8 +44,9 @@
     </div>
 
     <section class="hero hero-slim">
-      <h1>2027년, 내 돈과 기회 열리는 달은?</h1>
-      <p class="hero-sub-one">로그인 없이 3초 무료 · 8글자 오행표 + 내 고민 1줄 맞춤 풀이</p>
+      <div id="hero-badge-top" class="hero-badge" style="display:none;"></div>
+      <h1 id="hero-title">2027년, 내 돈과 기회 열리는 달은?</h1>
+      <p id="hero-sub" class="hero-sub-one">로그인 없이 3초 무료 · 8글자 오행표 + 내 고민 1줄 맞춤 풀이</p>
       <div class="hero-actions" style="margin-top:10px;">
         <button type="button" id="btn-open-sample" class="btn btn-outline-gold btn-sm">샘플 미리보기</button>
       </div>
@@ -171,6 +172,21 @@
           <button type="button" id="btn-copy-share" class="btn btn-secondary btn-sm">친구에게 공유</button>
         </div>
 
+        <div id="free-bonus-card" class="bonus-hint-card" style="display:none;">
+          <div class="bonus-hint-head">
+            <span class="bonus-badge">🎁 공유 보너스</span>
+            <strong id="bonus-hint-title">2027년 나만의 추가 주의 힌트</strong>
+          </div>
+          <div id="bonus-hint-locked" class="bonus-hint-locked">
+            <div class="bonus-hint-blur-text">평소 강한 성향을 앞세우다 지치기 쉬우니 2027년엔 부족한 습관을 먼저 채우세요. 올해 힘이 되는 사람 특징도 함께 열립니다.</div>
+            <button type="button" id="btn-unlock-share" class="btn btn-primary btn-sm" style="margin-top:10px;">🔗 친구에게 공유하고 보너스 힌트 바로 열기</button>
+          </div>
+          <div id="bonus-hint-open" class="bonus-hint-open" style="display:none;">
+            <p id="bonus-hint-detail" style="margin:0 0 8px;font-size:13.8px;"></p>
+            <p id="bonus-hint-compat" style="margin:0;font-size:13.5px;color:var(--ok);font-weight:600;"></p>
+          </div>
+        </div>
+
         <!-- 결정적 핵심 구간 블러(Blur) 페이월 -->
         <div class="blur-section">
           <h3 class="section-title" style="font-size:18px;">🔒 아래 핵심 리포트 잠금 해제</h3>
@@ -186,68 +202,106 @@
       </div>
       <p class="section-sub">구독·자동연장 없는 1회 결제 · 즉시 열람</p>
 
+      <div id="toc-preview-box" class="toc-preview-box">
+        <div class="toc-preview-title">📋 결제하면 바로 열리는 리포트 목차 (1줄 예시)</div>
+        <ul class="toc-preview-list">
+          <li><b>① 내 고민 1줄 맞춤 답변</b> — “왜 자꾸 미루는지 + 이번 주 바로 할 행동 1가지”</li>
+          <li><b>② 잘 풀리는 달 2개 · 조심할 달 2개</b> — “달마다 이런 일이 생겨요 / 피할 것 / 할 행동”</li>
+          <li><b>③ 꼭 피할 실수 3가지 + 사람 구분</b> — “그날 결제 금지 등 실전 대처 · 조력자 특징”</li>
+          <li><b>④ 1-12월 그래프 · GO/STOP 기준표</b> — “풀 리포트 이상 · 큰돈/이직/연애/계약 기준”</li>
+          <li><b>⑤ 폰 달력(.ics) · 180일 무료 다시보기</b> — “한 번 저장하면 언제든 다시 열람”</li>
+        </ul>
+      </div>
+
+      <div class="plan-group-head is-duo">💞 가족·연인 1+1 번들 <span>(1명 가격대에 2명 함께)</span></div>
       <div class="plans-grid-3">
-        <button type="button" class="plan-card" data-plan="lite">
-          <span class="plan-tag">핵심 실전 처방</span>
-          <div class="plan-title">2027 핵심 요약</div>
+        <button type="button" class="plan-card active" data-plan="lite_duo">
+          <span class="plan-tag hot">1인당 2,450원</span>
+          <div class="plan-title">핵심 요약 1+1</div>
+          <div class="plan-anchor">19,800원</div>
+          <div class="plan-price">4,900원 <span>/ 2인</span></div>
+          <ul class="plan-list">
+            <li><b>본인 + 상대방 2인 핵심 요약</b></li>
+            <li><b>두 사람 2027 궁합 호흡 요약</b></li>
+            <li>상대방 몰라도 나중에 무료 추가</li>
+          </ul>
+          <div class="plan-cta-hint">선택 · 상대방 입력 또는 바로 결제 ↓</div>
+        </button>
+
+        <button type="button" class="plan-card" data-plan="basic_duo">
+          <span class="plan-tag hot">BEST 1+1</span>
+          <div class="plan-title">풀 리포트 1+1</div>
+          <div class="plan-anchor">58,000원</div>
+          <div class="plan-price">14,900원 <span>/ 2인</span></div>
+          <ul class="plan-list">
+            <li><b>2인 각각 1-12월 전체 그래프</b></li>
+            <li><b>2인 GO/STOP 기준표 + 4대 영역</b></li>
+            <li>두 사람 궁합 요약 포함</li>
+          </ul>
+          <div class="plan-cta-hint">선택 · 상대방 입력 또는 바로 결제 ↓</div>
+        </button>
+
+        <button type="button" class="plan-card" data-plan="couple_pack">
+          <span class="plan-tag">궁합+커리어 풀패키지</span>
+          <div class="plan-title">커플·가족 풀패키지</div>
+          <div class="plan-anchor">69,000원</div>
+          <div class="plan-price">19,900원 <span>/ 2인</span></div>
+          <ul class="plan-list">
+            <li><b>2인 풀 리포트 전체 포함</b></li>
+            <li><b>1:1 갈등 끄는 대화 멘트</b></li>
+            <li>돈 붙는 일 방식 · 수입 3단계</li>
+          </ul>
+          <div class="plan-cta-hint">상대방 입력 또는 나중에 추가 ↓</div>
+        </button>
+      </div>
+
+      <div class="plan-group-head is-solo">👤 나 혼자 보기 <span>(1인 단품)</span></div>
+      <div class="plans-grid-solo">
+        <button type="button" class="plan-card plan-card-compact" data-plan="lite">
+          <span class="plan-tag">가볍게 시작</span>
+          <div class="plan-title">핵심 요약 (1인)</div>
           <div class="plan-anchor">9,900원</div>
           <div class="plan-price">2,900원 <span>/ 1회</span></div>
           <ul class="plan-list">
-            <li><b>내 고민 1줄 답변 + 막히는 이유</b></li>
-            <li><b>돈·일·관계 3대 처방 · 상/하반기</b></li>
-            <li><b>4개 달별 피할 것/할 행동 · 달력 저장</b></li>
+            <li>내 고민 1줄 답변 + 실수 3가지</li>
+            <li>기회2·주의2 달별 카드 + 달력 저장</li>
           </ul>
           <div class="plan-cta-hint">선택하면 바로 결제창으로 ↓</div>
         </button>
 
-        <button type="button" class="plan-card active" data-plan="basic">
-          <span class="plan-tag hot">인기 1위</span>
-          <div class="plan-title">2027 심층 풀 리포트</div>
+        <button type="button" class="plan-card plan-card-compact" data-plan="basic">
+          <span class="plan-tag">1인 인기</span>
+          <div class="plan-title">심층 풀 리포트 (1인)</div>
           <div class="plan-anchor">29,000원</div>
           <div class="plan-price">9,900원 <span>/ 1회</span></div>
           <ul class="plan-list">
-            <li>핵심 요약 전체 포함</li>
-            <li><b>1-12월 전체 그래프 · 주의 1줄</b></li>
-            <li><b>4대 영역 심층 · GO/STOP 기준표</b></li>
+            <li>핵심 요약 + 1-12월 전체 그래프</li>
+            <li>4대 영역 심층 + GO/STOP 기준표</li>
           </ul>
           <div class="plan-cta-hint">선택하면 바로 결제창으로 ↓</div>
-        </button>
-
-        <button type="button" class="plan-card" data-plan="premium">
-          <span class="plan-tag">궁합 + 수입 설계</span>
-          <div class="plan-title">궁합 · 커리어 합본</div>
-          <div class="plan-anchor">49,000원</div>
-          <div class="plan-price">14,900원 <span>/ 1회</span></div>
-          <ul class="plan-list">
-            <li>풀 리포트 전체 포함</li>
-            <li><b>1:1 궁합 + 갈등 끄는 대화 멘트</b></li>
-            <li><b>수입 올리는 3단계 실행 순서</b></li>
-          </ul>
-          <div class="plan-cta-hint">상대방 입력 후 결제 ↓</div>
         </button>
       </div>
 
       <details class="clean-details" style="margin-bottom:16px;">
-        <summary>한눈에 비교하기 (2,900원 vs 9,900원 vs 14,900원)</summary>
+        <summary>한눈에 비교하기 (1인 단품 vs 1+1 번들)</summary>
         <div class="tier-compare-wrap">
           <table class="tier-compare-table">
             <thead>
               <tr>
                 <th>포함 항목</th>
-                <th>2,900원</th>
-                <th>9,900원</th>
-                <th>14,900원</th>
+                <th>1인 2,900</th>
+                <th>1+1 4,900</th>
+                <th>1인 9,900</th>
+                <th>1+1 14,900</th>
+                <th>풀팩 19,900</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>내 고민 답변 + 막히는 이유</td><td>✓</td><td>✓</td><td>✓</td></tr>
-              <tr><td>상반기·하반기 흐름 + 돈·일·관계 처방</td><td>✓</td><td>✓</td><td>✓</td></tr>
-              <tr><td>기회2·주의2 달별 행동카드 + 실수3</td><td>✓</td><td>✓</td><td>✓</td></tr>
-              <tr><td>좋은 사람/조심할 말버릇 + 폰 달력</td><td>✓</td><td>✓</td><td>✓</td></tr>
-              <tr><td>1-12월 전체 점수표·주의 1줄·분기</td><td>-</td><td>✓</td><td>✓</td></tr>
-              <tr><td>4대 영역 심층 + GO/STOP 기준표</td><td>-</td><td>✓</td><td>✓</td></tr>
-              <tr><td>1:1 궁합 + 갈등 끄는 대화 멘트</td><td>-</td><td>-</td><td>✓</td></tr>
-              <tr><td>돈 붙는 일 방식 + 수입 3단계</td><td>-</td><td>-</td><td>✓</td></tr>
+              <tr><td>내 고민 답변 + 실수 3가지</td><td>✓</td><td>2인</td><td>✓</td><td>2인</td><td>2인</td></tr>
+              <tr><td>기회2·주의2 + 폰 달력</td><td>✓</td><td>2인</td><td>✓</td><td>2인</td><td>2인</td></tr>
+              <tr><td>두 사람 궁합 요약</td><td>-</td><td>✓</td><td>-</td><td>✓</td><td>✓</td></tr>
+              <tr><td>1-12월 그래프 · GO/STOP</td><td>-</td><td>-</td><td>✓</td><td>2인</td><td>2인</td></tr>
+              <tr><td>갈등 끄는 멘트 · 수입 3단계</td><td>-</td><td>-</td><td>-</td><td>-</td><td>✓</td></tr>
             </tbody>
           </table>
         </div>
@@ -255,10 +309,10 @@
 
       <div id="partner-form-box" class="partner-box" style="display:none;">
         <div style="font-weight:700;font-size:14px;color:var(--gold-bright);margin-bottom:6px;">
-          상대방 정보 입력 (연인·썸·배우자·동업자 — 선택 입력)
+          상대방 정보 입력 (가족·연인·배우자·동업자 — 선택 입력)
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
-          상대방 생년월일을 입력하면 두 사람의 일간과 오행을 직접 대조해 드립니다. 모르면 비워두셔도 내 원국 기준 최적 파트너 성향을 분석해 드립니다.
+          상대방 생년월일을 지금 입력하면 2인 리포트가 한 번에 열립니다. 지금 모르셔도 비워두고 결제 후 리포트 안에서 언제든 1회 무료로 추가할 수 있어요.
         </p>
         <div class="form-grid">
           <div class="field">
@@ -314,7 +368,7 @@
       </div>
 
       <button type="button" id="btn-toss-pay" class="btn btn-primary">
-        9,900원 결제하고 리포트 즉시 열람하기
+        4,900원 결제하고 리포트 즉시 열람하기
       </button>
 
       <div class="notice-box">
@@ -349,7 +403,7 @@
       <div class="biz-info">
         <b>상호:</b> 솜사탕 | <b>대표자:</b> 송애희 | <b>사업자등록번호:</b> 402-37-23073 (간이과세자 · 통신판매업 신고면제 대상)<br>
         <b>사업장 주소:</b> 전남광주통합특별시 광산구 용아로 390, 2층 | <b>고객센터:</b> 010-2448-9726 | <b>이메일:</b> bluesky-1224@naver.com (문의·링크 재발급·환불 요청은 이메일로 남겨주시면 가장 빠르게 확인해 드립니다)<br>
-        <b>상품 안내:</b> 2027 핵심 요약 리포트(2,900원) · 2027 AI 신년운세 심층 리포트(9,900원) · 신년운세+궁합·커리어 합본 리포트(14,900원) · 1회성 건별 결제 · 물리적 배송 없음(결제 즉시 웹 리포트 제공)<br>
+        <b>상품 안내:</b> 1인 핵심 요약(2,900원) · 핵심 요약 1+1(4,900원) · 1인 심층 풀 리포트(9,900원) · 풀 리포트 1+1(14,900원) · 커플·가족 풀패키지(19,900원) · 1회성 건별 결제 · 물리적 배송 없음(결제 즉시 웹 리포트 제공)<br>
         <b>청소년 보호 안내:</b> 본 유료 콘텐츠는 만 19세 미만 미성년자의 단독 결제를 제한합니다.
       </div>
     </footer>
@@ -360,7 +414,7 @@
     <div class="sticky-cta-inner">
       <div>
         <div class="sticky-cta-text" id="sticky-cta-title">🔓 내 2027 기회월·주의월 잠금 해제</div>
-        <div class="sticky-cta-sub">2,900원 핵심 요약 · 9,900원 12개월 풀 리포트</div>
+        <div class="sticky-cta-sub">1인 2,900원 · 가족·연인 1+1 4,900원</div>
       </div>
       <button type="button" id="btn-sticky-go" class="btn btn-primary btn-sm" style="width:auto;white-space:nowrap;">전체 열람하기</button>
     </div>
@@ -374,9 +428,9 @@
         <button type="button" id="btn-close-sample" class="btn btn-secondary btn-sm">닫기</button>
       </div>
       <div class="tabs">
-        <button type="button" class="tab-btn" data-tab="lite">2,900원 요약</button>
-        <button type="button" class="tab-btn active" data-tab="basic">9,900원 풀 리포트</button>
-        <button type="button" class="tab-btn" data-tab="premium">14,900원 합본</button>
+        <button type="button" class="tab-btn" data-tab="lite">2,900원 / 1+1 4,900</button>
+        <button type="button" class="tab-btn active" data-tab="basic">9,900원 / 1+1 14,900</button>
+        <button type="button" class="tab-btn" data-tab="premium">19,900원 풀패키지</button>
       </div>
       <div id="sample-modal-body"></div>
     </div>

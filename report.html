@@ -34,6 +34,61 @@
     </div>
 
     <div id="report-root" style="display:none;">
+      <div id="r-duo-switcher" class="duo-switcher no-print" style="display:none;">
+        <button type="button" id="btn-duo-main" class="duo-tab active">👤 본인 리포트</button>
+        <button type="button" id="btn-duo-partner" class="duo-tab">💞 상대방 리포트</button>
+      </div>
+
+      <section id="r-duo-claim-card" class="card duo-claim-card no-print" style="display:none;">
+        <div class="hero-badge">1+1 가족·연인 무료 추가 대기 중</div>
+        <h2 class="section-title" style="font-size:18px;margin-bottom:6px;">💞 아직 입력하지 않은 1명 리포트를 무료로 여세요</h2>
+        <p class="section-sub" style="margin-bottom:12px;">상대방(가족·연인·동업자) 생년월일을 입력하면 <b>추가 결제 없이 1회 바로 생성</b>됩니다.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="claim-name">상대방 이름/호칭</label>
+            <input type="text" id="claim-name" maxlength="20" placeholder="예: 엄마 / 연인 / 배우자">
+          </div>
+          <div class="field">
+            <label for="claim-birth-date-text">상대방 생년월일 (양력)</label>
+            <input type="tel" inputmode="numeric" id="claim-birth-date-text" maxlength="10" placeholder="숫자 8자리 (예: 19910820)">
+            <div class="bday-selects" aria-label="상대방 생년월일 빠른 선택">
+              <select id="claim-birth-year" aria-label="상대방 출생 연도"></select>
+              <select id="claim-birth-month" aria-label="상대방 출생 월"></select>
+              <select id="claim-birth-day" aria-label="상대방 출생 일"></select>
+            </div>
+            <div class="birth-date-hint" id="claim-birth-date-hint">예: 19910820 숫자 8자리 또는 아래 선택</div>
+            <input type="hidden" id="claim-birth-date" value="">
+          </div>
+          <div class="field">
+            <label for="claim-birth-time">출생 시간</label>
+            <select id="claim-birth-time">
+              <option value="unknown">태어난 시간 모름</option>
+              <option value="00:00">자시 (23:00-01:00)</option>
+              <option value="02:00">축시 (01:00-03:00)</option>
+              <option value="04:00">인시 (03:00-05:00)</option>
+              <option value="06:00">묘시 (05:00-07:00)</option>
+              <option value="08:00">진시 (07:00-09:00)</option>
+              <option value="10:00">사시 (09:00-11:00)</option>
+              <option value="12:00">오시 (11:00-13:00)</option>
+              <option value="14:00">미시 (13:00-15:00)</option>
+              <option value="16:00">신시 (15:00-17:00)</option>
+              <option value="18:00">유시 (17:00-19:00)</option>
+              <option value="20:00">술시 (19:00-21:00)</option>
+              <option value="22:00">해시 (21:00-23:00)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="claim-gender">성별</label>
+            <select id="claim-gender">
+              <option value="unspecified">선택 안 함</option>
+              <option value="female">여성</option>
+              <option value="male">남성</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" id="btn-claim-duo" class="btn btn-primary" style="margin-top:12px;">무료로 상대방 리포트 생성하기</button>
+      </section>
+
       <nav id="r-quick-nav" class="quick-nav no-print" aria-label="리포트 빠른 이동"></nav>
 
       <section id="r-top-card" class="card card-gold quick-target">
@@ -136,10 +191,10 @@
       </section>
 
       <section id="r-upsell-mid-teaser" class="card upsell-mid-card no-print" style="display:none;">
-        <div class="hero-badge">2,900원 구매자 한정 특별가 · 2,100원 추가 할인</div>
-        <h2 class="section-title" style="font-size:18px;margin-bottom:6px;">🔒 나머지 8개월 흐름과 GO / STOP 기준표가 잠겨 있어요</h2>
+        <div class="hero-badge">2,900원 구매자 한정 특별 업그레이드</div>
+        <h2 class="section-title" style="font-size:18px;margin-bottom:6px;">🔒 +2,000원 1명 추가 · +4,900원 풀 리포트 확장</h2>
         <p class="section-sub" style="margin-bottom:12px;">
-          위 기회월·주의월 4개 외에 <b>나머지 8개월 점수·주의 1줄</b>과 <b>큰돈·이직·연애·계약 결정 기준표</b>를 다시 입력 없이 바로 열 수 있습니다.
+          <b>+2,000원으로 가족·연인 1명 추가(1+1 완성)</b>하거나, <b>+4,900원으로 나머지 8개월 점수·GO/STOP 기준표</b>를 다시 입력 없이 바로 열 수 있습니다.
         </p>
         <div class="upsell-blur-chart-wrap">
           <div id="r-mid-blur-chart" class="upsell-blur-chart"></div>
@@ -159,7 +214,7 @@
           </div>
         </div>
         <button type="button" id="btn-mid-upsell-go" class="btn btn-primary" style="margin-top:14px;">
-          🔓 4,900원으로 나머지 8개월 + 결정 기준표 바로 열기 ↓
+          🔓 +2,000원 1명 추가 / +4,900원 전체 열기 ↓
         </button>
       </section>
 
@@ -300,7 +355,7 @@
         <button type="button" id="btn-r-share" class="btn btn-secondary btn-sm">친구 공유</button>
       </div>
 
-      <!-- lite(2,900원) 구매자 전용 하단 1클릭 차액(7,000원) 업셀 -->
+      <!-- lite(2,900원) 구매자 전용 하단 2트랙 업셀 (+2,000원 1명 추가 / +4,900원 풀 리포트) -->
       <section id="r-upsell-card" class="card card-gold no-print" style="display:none;text-align:center;">
         <div id="r-upsell-already" style="display:none;">
           <div class="hero-badge">업그레이드 완료</div>
@@ -309,24 +364,84 @@
         </div>
 
         <div id="r-upsell-offer" style="display:none;">
-          <div class="hero-badge">2,900원 구매자 한정 특별가 (2,100원 추가 할인)</div>
-          <h2 class="section-title">4,900원으로 1년 완전 매뉴얼 열기</h2>
-          <p class="section-sub" style="margin-bottom:10px;">
+          <div class="hero-badge">2,900원 구매자 한정 특별 업그레이드</div>
+          <h2 class="section-title" id="r-upsell-heading">원하는 업그레이드를 선택하세요</h2>
+
+          <div class="upsell-mode-tabs" id="r-upsell-mode-tabs">
+            <button type="button" class="upsell-mode-btn active" data-upmode="upgrade_basic">
+              <b>+4,900원</b>
+              <span>1-12월 풀 리포트 확장</span>
+            </button>
+            <button type="button" class="upsell-mode-btn" id="btn-upmode-duo" data-upmode="upgrade_duo" style="display:none;">
+              <b>+2,000원</b>
+              <span>가족·연인 1명 추가 (1+1)</span>
+            </button>
+          </div>
+
+          <p class="section-sub" id="r-upsell-sub" style="margin-bottom:10px;">
             다시 입력할 필요 없이 아래 3가지 심층 섹션이 바로 열립니다.
           </p>
-          <div class="upsell-preview-strip">
+          <div class="upsell-preview-strip" id="r-upsell-strip">
             <span>🔒 1-12월 전체 그래프 · 주의 1줄</span>
             <span>🔒 4대 영역 심층 해부</span>
             <span>🔒 GO / STOP 결정 기준표</span>
           </div>
-          <div class="upsell-price-row">
+          <div class="upsell-price-row" id="r-upsell-price-row">
             <span class="upsell-strike">정가 29,000원</span>
             <span class="upsell-arrow">→</span>
             <span class="upsell-strike">일반가 9,900원</span>
             <span class="upsell-arrow">→</span>
-            <span class="upsell-final">특별가 4,900원</span>
+            <span class="upsell-final" id="r-upsell-final-price">특별가 4,900원</span>
           </div>
-          <button type="button" id="btn-open-upsell" class="btn btn-primary" style="width:auto;padding:13px 26px;">
+
+          <div id="upsell-duo-partner-wrap" class="partner-box" style="display:none;text-align:left;margin-top:12px;">
+            <div style="font-weight:700;font-size:13.5px;color:var(--gold-bright);margin-bottom:6px;">상대방 정보 입력 (선택 · 나중에 무료 추가 가능)</div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="up-duo-name">상대방 이름/호칭</label>
+                <input type="text" id="up-duo-name" maxlength="20" placeholder="예: 연인 / 가족">
+              </div>
+              <div class="field">
+                <label for="up-duo-birth-date-text">상대방 생년월일 (양력 · 선택)</label>
+                <input type="tel" inputmode="numeric" id="up-duo-birth-date-text" maxlength="10" placeholder="숫자 8자리 (예: 19910820)">
+                <div class="bday-selects">
+                  <select id="up-duo-birth-year" aria-label="출생 연도"></select>
+                  <select id="up-duo-birth-month" aria-label="출생 월"></select>
+                  <select id="up-duo-birth-day" aria-label="출생 일"></select>
+                </div>
+                <div class="birth-date-hint" id="up-duo-birth-date-hint">비워두고 결제 후 리포트 안에서 무료 추가할 수 있어요.</div>
+                <input type="hidden" id="up-duo-birth-date" value="">
+              </div>
+              <div class="field">
+                <label for="up-duo-birth-time">출생 시간</label>
+                <select id="up-duo-birth-time">
+                  <option value="unknown">태어난 시간 모름</option>
+                  <option value="00:00">자시 (23:00-01:00)</option>
+                  <option value="02:00">축시 (01:00-03:00)</option>
+                  <option value="04:00">인시 (03:00-05:00)</option>
+                  <option value="06:00">묘시 (05:00-07:00)</option>
+                  <option value="08:00">진시 (07:00-09:00)</option>
+                  <option value="10:00">사시 (09:00-11:00)</option>
+                  <option value="12:00">오시 (11:00-13:00)</option>
+                  <option value="14:00">미시 (13:00-15:00)</option>
+                  <option value="16:00">신시 (15:00-17:00)</option>
+                  <option value="18:00">유시 (17:00-19:00)</option>
+                  <option value="20:00">술시 (19:00-21:00)</option>
+                  <option value="22:00">해시 (21:00-23:00)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="up-duo-gender">성별</label>
+                <select id="up-duo-gender">
+                  <option value="unspecified">선택 안 함</option>
+                  <option value="female">여성</option>
+                  <option value="male">남성</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-open-upsell" class="btn btn-primary" style="width:auto;padding:13px 26px;margin-top:8px;">
             4,900원으로 전체 열기
           </button>
 
@@ -351,10 +466,10 @@
     <div id="r-upsell-sticky" class="report-sticky-upsell no-print" style="display:none;">
       <div class="report-sticky-upsell-inner">
         <div>
-          <div class="report-sticky-title">🔒 나머지 8개월 그래프 · GO/STOP 기준표</div>
-          <div class="report-sticky-sub">2,900원 구매자 한정 특별가 4,900원 (1회 결제)</div>
+          <div class="report-sticky-title">🔓 +2,000원 1명 추가 / +4,900원 풀 리포트</div>
+          <div class="report-sticky-sub">2,900원 구매자 한정 특별 업그레이드 (1회 결제)</div>
         </div>
-        <button type="button" id="btn-sticky-upsell-go" class="btn btn-primary btn-sm" style="width:auto;white-space:nowrap;">4,900원 열기</button>
+        <button type="button" id="btn-sticky-upsell-go" class="btn btn-primary btn-sm" style="width:auto;white-space:nowrap;">업그레이드</button>
       </div>
     </div>
 
@@ -404,7 +519,100 @@
         const doc = json.data;
         const saju = doc.saju;
         const rep = doc.report;
-        const ch = saju.character || {};
+        let activeDocForIcs = doc;
+        let activeSajuForCard = saju;
+        let activeRepForCard = rep;
+
+        // Reusable fast 8-digit birth input helper for claim & upgrade_duo forms
+        function bindFastBirthLocal(prefix, defaultHint) {
+          const hiddenEl = document.getElementById(`${prefix}-birth-date`);
+          const textEl = document.getElementById(`${prefix}-birth-date-text`);
+          const yearEl = document.getElementById(`${prefix}-birth-year`);
+          const monthEl = document.getElementById(`${prefix}-birth-month`);
+          const dayEl = document.getElementById(`${prefix}-birth-day`);
+          const hintEl = document.getElementById(`${prefix}-birth-date-hint`);
+          if (!hiddenEl || !textEl || !yearEl || !monthEl || !dayEl || !hintEl) {
+            return { isPartial: () => false, focus: () => {}, value: () => "" };
+          }
+          const dim = (y, m) => (y && m ? new Date(y, m, 0).getDate() : 31);
+          const fillD = (sel) => {
+            const maxD = dim(Number(yearEl.value) || 2000, Number(monthEl.value) || 1);
+            dayEl.innerHTML = `<option value="">일</option>`;
+            for (let d = 1; d <= maxD; d++) {
+              const o = document.createElement("option");
+              o.value = String(d).padStart(2, "0");
+              o.textContent = `${d}일`;
+              dayEl.appendChild(o);
+            }
+            if (sel) dayEl.value = String(Math.min(Number(sel), maxD)).padStart(2, "0");
+          };
+          yearEl.innerHTML = `<option value="">연도</option>`;
+          for (let y = 2026; y >= 1920; y--) {
+            const o = document.createElement("option");
+            o.value = String(y);
+            o.textContent = `${y}년`;
+            yearEl.appendChild(o);
+          }
+          monthEl.innerHTML = `<option value="">월</option>`;
+          for (let m = 1; m <= 12; m++) {
+            const o = document.createElement("option");
+            o.value = String(m).padStart(2, "0");
+            o.textContent = `${m}월`;
+            monthEl.appendChild(o);
+          }
+          fillD("");
+          const valid = (y, m, d) =>
+            Number.isInteger(y) && Number.isInteger(m) && Number.isInteger(d) &&
+            y >= 1920 && y <= 2027 && m >= 1 && m <= 12 && d >= 1 && d <= dim(y, m);
+          const apply = (y, m, d) => {
+            const mm = String(m).padStart(2, "0");
+            const dd = String(d).padStart(2, "0");
+            const iso = `${y}-${mm}-${dd}`;
+            hiddenEl.value = iso;
+            textEl.value = iso;
+            yearEl.value = y >= 1920 && y <= 2026 ? String(y) : "";
+            monthEl.value = mm;
+            fillD(dd);
+            hintEl.textContent = `✅ ${y}년 ${m}월 ${d}일 (양력)`;
+            hintEl.className = "birth-date-hint ok";
+          };
+          textEl.addEventListener("input", () => {
+            const dg = (textEl.value || "").replace(/\D/g, "").slice(0, 8);
+            textEl.value = dg.length > 6 ? `${dg.slice(0, 4)}-${dg.slice(4, 6)}-${dg.slice(6, 8)}` : dg.length > 4 ? `${dg.slice(0, 4)}-${dg.slice(4, 6)}` : dg;
+            if (dg.length === 8) {
+              const y = Number(dg.slice(0, 4)), m = Number(dg.slice(4, 6)), d = Number(dg.slice(6, 8));
+              if (valid(y, m, d)) apply(y, m, d);
+              else {
+                hiddenEl.value = "";
+                hintEl.textContent = "올바른 양력 날짜를 입력해 주세요.";
+                hintEl.className = "birth-date-hint err";
+              }
+            } else {
+              hiddenEl.value = "";
+              hintEl.textContent = defaultHint;
+              hintEl.className = "birth-date-hint";
+            }
+          });
+          const fromSel = () => {
+            const pd = dayEl.value;
+            fillD(pd);
+            if (yearEl.value && monthEl.value && dayEl.value) {
+              const y = Number(yearEl.value), m = Number(monthEl.value), d = Number(dayEl.value);
+              if (valid(y, m, d)) { apply(y, m, d); return; }
+            }
+            hiddenEl.value = "";
+            hintEl.textContent = defaultHint;
+            hintEl.className = "birth-date-hint";
+          };
+          yearEl.addEventListener("change", fromSel);
+          monthEl.addEventListener("change", fromSel);
+          dayEl.addEventListener("change", fromSel);
+          return {
+            isPartial: () => (textEl.value || "").replace(/\D/g, "").length > 0 && !hiddenEl.value,
+            focus: () => textEl.focus(),
+            value: () => hiddenEl.value || "",
+          };
+        }
 
         if (window.SAJU_HISTORY && window.SAJU_HISTORY.save) {
           window.SAJU_HISTORY.save({
@@ -417,440 +625,651 @@
           });
         }
 
-        const pYear = saju.pillars?.year?.ko || "";
-        const pMonth = saju.pillars?.month?.ko || "";
-        const pDay = saju.pillars?.day?.ko || "";
-        const pHour = saju.pillars?.hour?.ko || "시간 미상(삼주)";
-        const credEl = document.getElementById("r-credibility-bar");
-        if (credEl) {
-          credEl.style.display = "block";
-          credEl.textContent = `${pYear}년 ${pMonth}월 ${pDay}일 ${pHour} · 강한 성향 ${saju.elements.dominant} / 보완 ${saju.elements.lacking} · 180일 무료 다시보기`;
-        }
-
-        const glanceEl = document.getElementById("r-at-a-glance");
-        if (glanceEl) {
-          const pkList = (saju.year2027?.keyMonths?.peakMonths || []).slice(0, 2).map((x) => `${x.month}월(${x.score}점)`).join(" · ") || "-";
-          const ctList = (saju.year2027?.keyMonths?.cautionMonths || []).slice(0, 2).map((x) => `${x.month}월(${x.score}점)`).join(" · ") || "-";
-          const dmShort = `${ch.code || saju.dayMaster.ko} · ${(ch.subtitle || "").split("·")[1]?.trim() || saju.elements.dominant}`;
-          glanceEl.innerHTML = `<div class="glance-item is-peak">
-              <div class="glance-lbl">📈 최고 기회월</div>
-              <div class="glance-val">${esc(pkList)}</div>
-            </div>
-            <div class="glance-item is-caution">
-              <div class="glance-lbl">🛡️ 조심할 달</div>
-              <div class="glance-val">${esc(ctList)}</div>
-            </div>
-            <div class="glance-item">
-              <div class="glance-lbl">🎯 내 핵심 일간</div>
-              <div class="glance-val">${esc(dmShort)}</div>
-            </div>`;
-        }
-
-        document.getElementById("r-product-badge").textContent = `${doc.productName} · 주문 ${doc.orderId}`;
-        document.getElementById("r-char-hanja").textContent = saju.dayMaster.hanja;
-        document.getElementById("r-char-code").textContent = ch.code || saju.dayMaster.ko;
-        document.getElementById("r-char-title").textContent = ch.title || saju.dayMaster.label;
-        document.getElementById("r-headline").textContent = rep.headline;
-        document.getElementById("r-meta").textContent =
-          `${saju.inputSummary.name} · ${saju.inputSummary.birthDate} (${saju.inputSummary.birthTime}) · ${saju.inputSummary.zodiac}띠`;
-        document.getElementById("r-summary").textContent = rep.summary;
-        if (rep.concernAdvice) {
-          document.getElementById("r-concern-advice").textContent = rep.concernAdvice;
-        }
-        if (Array.isArray(rep.roastPoints) && rep.roastPoints.length) {
-          document.getElementById("r-roast-box").style.display = "block";
-          document.getElementById("r-roast-list").innerHTML = rep.roastPoints.map((x) => `<li>${esc(x)}</li>`).join("");
-        }
-
-        if (rep.halfYearFlow && (rep.halfYearFlow.firstHalf || rep.halfYearFlow.secondHalf)) {
-          document.getElementById("r-halfyear-card").style.display = "block";
-          document.getElementById("r-half-first").textContent = rep.halfYearFlow.firstHalf || "";
-          document.getElementById("r-half-second").textContent = rep.halfYearFlow.secondHalf || "";
-        }
-
-        if (doc.productType === "lite" && rep.threePillarsFocus && rep.threePillarsFocus.money) {
-          document.getElementById("r-three-focus-card").style.display = "block";
-          document.getElementById("r-tf-money").textContent = rep.threePillarsFocus.money || "";
-          document.getElementById("r-tf-work").textContent = rep.threePillarsFocus.work || "";
-          document.getElementById("r-tf-rel").textContent = rep.threePillarsFocus.relationship || "";
-        }
-
-        if (Array.isArray(rep.monthSpotlights) && rep.monthSpotlights.length === 4) {
-          const spotEl = document.getElementById("r-month-spotlights");
-          spotEl.style.display = "grid";
-          spotEl.innerHTML = rep.monthSpotlights
-            .map((m) => {
-              const isPeak = m.type === "peak";
-              return `<div class="spotlight-card ${isPeak ? "peak" : "caution"}">
-                <div class="spotlight-head">
-                  <span class="spotlight-badge">${isPeak ? "📈 기회월" : "🛡️ 주의월"} · ${esc(m.month)}월</span>
-                  <span class="score-pill">${esc(m.score)}점</span>
-                </div>
-                <div class="spotlight-title">${esc(m.title || "")}</div>
-                <p class="spotlight-line">${esc(m.whatHappens || "")}</p>
-                <p class="spotlight-line" style="color:var(--crimson);"><b>🚫 피할 것:</b> ${esc(m.avoid || "")}</p>
-                <p class="spotlight-line" style="color:var(--ok);"><b>✅ 꼭 할 행동:</b> ${esc(m.doThis || "")}</p>
-              </div>`;
-            })
-            .join("");
-          document.getElementById("r-months-legacy").style.display = "none";
-        } else if (rep.keyMonthsHighlight) {
-          document.getElementById("r-peak-summary").textContent = rep.keyMonthsHighlight.peakSummary;
-          document.getElementById("r-caution-summary").textContent = rep.keyMonthsHighlight.cautionSummary;
-        }
-        if (rep.peopleGuide) {
-          document.getElementById("r-noble-type").textContent = rep.peopleGuide.nobleType;
-          document.getElementById("r-caution-type").textContent = rep.peopleGuide.cautionType;
-        }
-
-        if (rep.customAnswer && rep.customAnswer.directAnswer) {
-          document.getElementById("r-qa-card").style.display = "block";
-          document.getElementById("r-qa-question").textContent = `Q. ${rep.customAnswer.question}`;
-          if (rep.customAnswer.whyBlocked) {
-            const whyEl = document.getElementById("r-qa-why");
-            whyEl.style.display = "block";
-            whyEl.textContent = `💡 왜 자꾸 고민이 길어질까? ${rep.customAnswer.whyBlocked}`;
-          }
-          document.getElementById("r-qa-answer").textContent = rep.customAnswer.directAnswer;
-          document.getElementById("r-qa-action").textContent = `👉 이번 주 실행 1단계: ${rep.customAnswer.actionStep || ""}`;
-        }
-
-        if (Array.isArray(rep.avoidTrapsDetail) && rep.avoidTrapsDetail.length) {
-          document.getElementById("r-traps-card").style.display = "block";
-          document.getElementById("r-traps-list").innerHTML = rep.avoidTrapsDetail
-            .map(
-              (t, i) => `<div class="trap-struct">
-                <div class="trap-struct-title">실수 ${i + 1}. ${esc(t.title)}</div>
-                <div class="trap-struct-row"><b>상황:</b> ${esc(t.situation || "")}</div>
-                <div class="trap-struct-row" style="color:var(--crimson);"><b>🚫 하지 말 것:</b> ${esc(t.dontDo || "")}</div>
-                <div class="trap-struct-row" style="color:var(--ok);"><b>✅ 대신 할 것:</b> ${esc(t.doInstead || "")}</div>
-              </div>`
-            )
-            .join("");
-        } else if (Array.isArray(rep.avoidTraps) && rep.avoidTraps.length) {
-          document.getElementById("r-traps-card").style.display = "block";
-          document.getElementById("r-traps-list").innerHTML = rep.avoidTraps
-            .map((t, i) => `<div class="trap-item"><b>실수 ${i + 1}.</b> ${esc(t)}</div>`)
-            .join("");
-        }
-
-        document.getElementById("r-daymaster").textContent = `${saju.dayMaster.label} — ${saju.dayMaster.trait}`;
-        document.getElementById("r-pillars").innerHTML = renderPillarsHtml(saju.pillars);
-        document.getElementById("r-elements").innerHTML = renderElementBarsHtml(saju.elements);
-        document.getElementById("r-core-daymaster").textContent = rep.coreAnalysis.dayMasterReading;
-        document.getElementById("r-core-elements").textContent = rep.coreAnalysis.elementBalance;
-        document.getElementById("r-core-2027").textContent = rep.coreAnalysis.year2027Interaction;
-
-        if (window.SAJU_EASY && window.SAJU_EASY.bindReportEasyToggles) {
-          window.SAJU_EASY.bindReportEasyToggles(doc);
-        }
-
-        if (rep.yearTheme2027) {
-          document.getElementById("r-year-card").style.display = "block";
-          document.getElementById("r-overall").textContent = rep.yearTheme2027.overall;
-          document.getElementById("r-quarters").innerHTML = rep.yearTheme2027.quarters
-            .map(
-              (q) => `<div class="quarter-card">
-                <strong style="color:var(--gold-bright);">${esc(q.q)} · ${esc(q.focus)}</strong>
-                <p style="font-size:13.5px;margin:6px 0 0;">${esc(q.note)}</p>
-                ${q.checkpoint ? `<p class="quarter-checkpoint">✓ 체크포인트: ${esc(q.checkpoint)}</p>` : ""}
-              </div>`
-            )
-            .join("");
-        }
-
-        if (Array.isArray(rep.monthlyGuide) && rep.monthlyGuide.length) {
-          document.getElementById("r-monthly-card").style.display = "block";
-          document.getElementById("r-month-chart").innerHTML = rep.monthlyGuide
-            .map((m) => {
-              const h = Math.max(20, Math.min(100, Math.round(((m.score - 60) / 35) * 80 + 18)));
-              return `<div class="month-bar-col">
-                <div class="month-bar-fill" style="height:${h}%;" title="${esc(m.month)}월 ${esc(m.score)}점"></div>
-                <div class="month-bar-lbl">${esc(m.month)}월</div>
-              </div>`;
-            })
-            .join("");
-          document.getElementById("r-monthly").innerHTML = rep.monthlyGuide
-            .map(
-              (m) => `<div class="month-item">
-                <div class="month-head">
-                  <span>${esc(m.month)}월 · ${esc(m.keyword)}</span>
-                  <span class="score-pill">${esc(m.score)}점</span>
-                </div>
-                <p style="font-size:13px;color:var(--text);margin:0;">${esc(m.tip)}</p>
-                ${m.caution ? `<p class="month-caution-line">⚠️ ${esc(m.caution)}</p>` : ""}
-              </div>`
-            )
-            .join("");
-        }
-
-        if (rep.domainsDetail && rep.domainsDetail.wealth) {
-          document.getElementById("r-domains-card").style.display = "block";
-          const domMeta = [
-            ["wealth", "💰 돈 · 지출"],
-            ["career", "💼 직장 · 일"],
-            ["relationship", "💞 사람 · 연애"],
-            ["wellness", "🌿 건강 · 컨디션"],
+        function buildQuickNav() {
+          const qnav = document.getElementById("r-quick-nav");
+          if (!qnav) return;
+          const defs = [
+            ["r-top-card", "✨ 요약"],
+            ["r-qa-card", "🎯 고민답변"],
+            ["r-months-card", "📅 기회·주의달"],
+            ["r-three-focus-card", "💰 돈·일·관계"],
+            ["r-traps-card", "⚠️ 실수 3가지"],
+            ["r-monthly-card", "📊 1-12월"],
+            ["r-decision-card", "🚦 GO/STOP"],
+            ["r-compat-card", "💞 궁합"],
           ];
-          document.getElementById("r-domains-grid").innerHTML = domMeta
-            .map(([k, title]) => {
-              const d = rep.domainsDetail[k];
-              if (!d) return "";
-              const acts = Array.isArray(d.actions) ? d.actions.map((a) => `<li>${esc(a)}</li>`).join("") : "";
-              return `<div class="quarter-card">
-                <strong style="color:var(--gold-bright);">${title}</strong>
-                <div class="domain-meta-row">
-                  ${d.bestMonth ? `<span class="domain-pill">베스트 달: ${esc(d.bestMonth)}</span>` : ""}
-                </div>
-                <p style="font-size:13.8px;margin:0 0 6px;">${esc(d.trend || "")}</p>
-                ${d.riskTrigger ? `<p class="domain-risk"><b>주의 순간:</b> ${esc(d.riskTrigger)}</p>` : ""}
-                ${acts ? `<ul class="domain-actions">${acts}</ul>` : ""}
+          const buttons = [];
+          for (const [id, lbl] of defs) {
+            const sec = document.getElementById(id);
+            if (sec && getComputedStyle(sec).display !== "none") {
+              buttons.push(`<button type="button" class="quick-nav-chip" data-jump="${id}">${lbl}</button>`);
+            }
+          }
+          if (doc.productType === "lite" && (!doc.upgradedTo || !doc.upgradedDuoTo)) {
+            buttons.push(`<button type="button" class="quick-nav-chip is-gold" data-jump="r-upsell-card">🔓 업그레이드</button>`);
+          }
+          qnav.innerHTML = buttons.join("");
+          qnav.querySelectorAll("[data-jump]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const target = document.getElementById(btn.dataset.jump);
+              if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          });
+        }
+
+        function renderView(vSaju, vRep, vProdType, isPartnerView) {
+          const ch = vSaju.character || {};
+          activeDocForIcs = { reportId: doc.reportId, saju: vSaju, report: vRep };
+          activeSajuForCard = vSaju;
+          activeRepForCard = vRep;
+
+          // Reset optional sections cleanly before rendering active view
+          [
+            "r-roast-box",
+            "r-halfyear-card",
+            "r-three-focus-card",
+            "r-qa-card",
+            "r-traps-card",
+            "r-year-card",
+            "r-monthly-card",
+            "r-domains-card",
+            "r-decision-card",
+            "r-compat-card",
+            "r-career-card",
+          ].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = "none";
+          });
+          document.getElementById("r-month-spotlights").style.display = "none";
+          document.getElementById("r-months-legacy").style.display = "grid";
+          document.getElementById("r-qa-why").style.display = "none";
+          document.getElementById("r-compat-points").style.display = "none";
+          document.getElementById("r-compat-talk").style.display = "none";
+          document.getElementById("r-cd-fit-wrap").style.display = "none";
+          document.getElementById("r-cd-steps-wrap").style.display = "none";
+          document.getElementById("r-lucky-besttime").style.display = "none";
+          document.getElementById("r-partner-pillars").innerHTML = "";
+
+          const pYear = vSaju.pillars?.year?.ko || "";
+          const pMonth = vSaju.pillars?.month?.ko || "";
+          const pDay = vSaju.pillars?.day?.ko || "";
+          const pHour = vSaju.pillars?.hour?.ko || "시간 미상(삼주)";
+          const credEl = document.getElementById("r-credibility-bar");
+          if (credEl) {
+            credEl.style.display = "block";
+            credEl.textContent = `${pYear}년 ${pMonth}월 ${pDay}일 ${pHour} · 강한 성향 ${vSaju.elements.dominant} / 보완 ${vSaju.elements.lacking} · 180일 무료 다시보기`;
+          }
+
+          const glanceEl = document.getElementById("r-at-a-glance");
+          if (glanceEl) {
+            const pkList = (vSaju.year2027?.keyMonths?.peakMonths || []).slice(0, 2).map((x) => `${x.month}월(${x.score}점)`).join(" · ") || "-";
+            const ctList = (vSaju.year2027?.keyMonths?.cautionMonths || []).slice(0, 2).map((x) => `${x.month}월(${x.score}점)`).join(" · ") || "-";
+            const dmShort = `${ch.code || vSaju.dayMaster.ko} · ${(ch.subtitle || "").split("·")[1]?.trim() || vSaju.elements.dominant}`;
+            glanceEl.innerHTML = `<div class="glance-item is-peak">
+                <div class="glance-lbl">📈 최고 기회월</div>
+                <div class="glance-val">${esc(pkList)}</div>
+              </div>
+              <div class="glance-item is-caution">
+                <div class="glance-lbl">🛡️ 조심할 달</div>
+                <div class="glance-val">${esc(ctList)}</div>
+              </div>
+              <div class="glance-item">
+                <div class="glance-lbl">🎯 내 핵심 일간</div>
+                <div class="glance-val">${esc(dmShort)}</div>
               </div>`;
-            })
-            .join("");
-        } else if (rep.domains) {
-          document.getElementById("r-domains-card").style.display = "block";
-          document.getElementById("r-dom-wealth").textContent = rep.domains.wealth;
-          document.getElementById("r-dom-career").textContent = rep.domains.career;
-          document.getElementById("r-dom-rel").textContent = rep.domains.relationship;
-          document.getElementById("r-dom-well").textContent = rep.domains.wellness;
-        }
+          }
 
-        if (doc.productType !== "lite" && Array.isArray(rep.decisionMatrix) && rep.decisionMatrix.length) {
-          document.getElementById("r-decision-card").style.display = "block";
-          document.getElementById("r-decision-grid").innerHTML = rep.decisionMatrix
-            .map(
-              (d) => `<div class="decision-card">
-                <div class="decision-topic">${esc(d.topic)}</div>
-                <div class="decision-row">
-                  <span class="go-pill">✅ GO · 움직여도 좋아요</span>
-                  <span>${esc(d.goWhen)}</span>
-                </div>
-                <div class="decision-row">
-                  <span class="stop-pill">🛑 STOP · 잠시 멈추세요</span>
-                  <span>${esc(d.stopWhen)}</span>
-                </div>
-              </div>`
-            )
-            .join("");
-        }
+          const viewLabel = isPartnerView ? `상대방(${vSaju.inputSummary.name})` : doc.productName;
+          document.getElementById("r-product-badge").textContent = `${viewLabel} · 주문 ${doc.orderId}`;
+          document.getElementById("r-char-hanja").textContent = vSaju.dayMaster.hanja;
+          document.getElementById("r-char-code").textContent = ch.code || vSaju.dayMaster.ko;
+          document.getElementById("r-char-title").textContent = ch.title || vSaju.dayMaster.label;
+          document.getElementById("r-headline").textContent = vRep.headline;
+          document.getElementById("r-meta").textContent =
+            `${vSaju.inputSummary.name} · ${vSaju.inputSummary.birthDate} (${vSaju.inputSummary.birthTime}) · ${vSaju.inputSummary.zodiac}띠`;
+          document.getElementById("r-summary").textContent = vRep.summary;
+          document.getElementById("r-concern-advice").textContent = vRep.concernAdvice || "";
+          if (Array.isArray(vRep.roastPoints) && vRep.roastPoints.length) {
+            document.getElementById("r-roast-box").style.display = "block";
+            document.getElementById("r-roast-list").innerHTML = vRep.roastPoints.map((x) => `<li>${esc(x)}</li>`).join("");
+          }
 
-        if (doc.productType === "premium" && rep.compatibility) {
-          document.getElementById("r-compat-card").style.display = "block";
-          document.getElementById("r-compat-score").textContent = `궁합 호흡 지수 ${rep.compatibility.score}점`;
-          document.getElementById("r-compat-headline").textContent = rep.compatibility.headline;
-          if (rep.compatibility.partnerPillarsSummary) {
-            document.getElementById("r-partner-pillars").innerHTML = renderPillarsHtml(rep.compatibility.partnerPillarsSummary);
+          if (vRep.halfYearFlow && (vRep.halfYearFlow.firstHalf || vRep.halfYearFlow.secondHalf)) {
+            document.getElementById("r-halfyear-card").style.display = "block";
+            document.getElementById("r-half-first").textContent = vRep.halfYearFlow.firstHalf || "";
+            document.getElementById("r-half-second").textContent = vRep.halfYearFlow.secondHalf || "";
           }
-          document.getElementById("r-compat-synergy").textContent = rep.compatibility.synergy;
-          const ptsEl = document.getElementById("r-compat-points");
-          const hasGood = Array.isArray(rep.compatibility.goodPoints) && rep.compatibility.goodPoints.length;
-          const hasClash = Array.isArray(rep.compatibility.clashPoints) && rep.compatibility.clashPoints.length;
-          if (hasGood || hasClash) {
-            ptsEl.style.display = "block";
-            ptsEl.innerHTML = `<div class="quarters-grid">
-              ${hasGood ? `<div class="quarter-card" style="border-color:rgba(15,118,110,0.28);"><strong style="color:var(--ok);">잘 맞는 이유</strong><ul class="domain-actions" style="color:var(--text);">${rep.compatibility.goodPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-              ${hasClash ? `<div class="quarter-card" style="border-color:rgba(185,28,28,0.28);"><strong style="color:var(--fire);">부딪히기 쉬운 순간</strong><ul class="domain-actions" style="color:var(--text);">${rep.compatibility.clashPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-            </div>`;
-          }
-          if (rep.compatibility.talkScript && rep.compatibility.talkScript.bad && rep.compatibility.talkScript.good) {
-            const tsEl = document.getElementById("r-compat-talk");
-            tsEl.style.display = "grid";
-            tsEl.innerHTML = `<div class="talk-bad"><b>❌ 싸움 나는 말</b><br>"${esc(rep.compatibility.talkScript.bad)}"</div>
-              <div class="talk-good"><b>✅ 갈등 끄는 현실 멘트</b><br>"${esc(rep.compatibility.talkScript.good)}"</div>`;
-          }
-          document.getElementById("r-compat-caution").textContent = `대화·갈등 예방 팁: ${rep.compatibility.caution}`;
-          document.getElementById("r-compat-season").textContent = `추천 공동 시기: ${rep.compatibility.bestSeason}`;
-        }
 
-        if (doc.productType === "premium" && rep.careerDeepDive) {
-          document.getElementById("r-career-card").style.display = "block";
-          document.getElementById("r-cd-pos").textContent = rep.careerDeepDive.positioning;
-          if (rep.careerDeepDive.fitStyle || rep.careerDeepDive.avoidPattern) {
-            document.getElementById("r-cd-fit-wrap").style.display = "grid";
-            document.getElementById("r-cd-fit").textContent = rep.careerDeepDive.fitStyle || "";
-            document.getElementById("r-cd-avoid").textContent = rep.careerDeepDive.avoidPattern || "";
+          if ((vProdType === "lite" || vProdType === "lite_duo") && vRep.threePillarsFocus && vRep.threePillarsFocus.money) {
+            document.getElementById("r-three-focus-card").style.display = "block";
+            document.getElementById("r-tf-money").textContent = vRep.threePillarsFocus.money || "";
+            document.getElementById("r-tf-work").textContent = vRep.threePillarsFocus.work || "";
+            document.getElementById("r-tf-rel").textContent = vRep.threePillarsFocus.relationship || "";
           }
-          document.getElementById("r-cd-h1").textContent = rep.careerDeepDive.firstHalfAction;
-          document.getElementById("r-cd-h2").textContent = rep.careerDeepDive.secondHalfAction;
-          if (Array.isArray(rep.careerDeepDive.incomeSteps) && rep.careerDeepDive.incomeSteps.length) {
-            document.getElementById("r-cd-steps-wrap").style.display = "block";
-            document.getElementById("r-cd-steps").innerHTML = rep.careerDeepDive.incomeSteps
-              .map((st) => `<li>${esc(st)}</li>`)
+
+          if (Array.isArray(vRep.monthSpotlights) && vRep.monthSpotlights.length === 4) {
+            const spotEl = document.getElementById("r-month-spotlights");
+            spotEl.style.display = "grid";
+            spotEl.innerHTML = vRep.monthSpotlights
+              .map((m) => {
+                const isPeak = m.type === "peak";
+                return `<div class="spotlight-card ${isPeak ? "peak" : "caution"}">
+                  <div class="spotlight-head">
+                    <span class="spotlight-badge">${isPeak ? "📈 기회월" : "🛡️ 주의월"} · ${esc(m.month)}월</span>
+                    <span class="score-pill">${esc(m.score)}점</span>
+                  </div>
+                  <div class="spotlight-title">${esc(m.title || "")}</div>
+                  <p class="spotlight-line">${esc(m.whatHappens || "")}</p>
+                  <p class="spotlight-line" style="color:var(--crimson);"><b>🚫 피할 것:</b> ${esc(m.avoid || "")}</p>
+                  <p class="spotlight-line" style="color:var(--ok);"><b>✅ 꼭 할 행동:</b> ${esc(m.doThis || "")}</p>
+                </div>`;
+              })
+              .join("");
+            document.getElementById("r-months-legacy").style.display = "none";
+          } else if (vRep.keyMonthsHighlight) {
+            document.getElementById("r-peak-summary").textContent = vRep.keyMonthsHighlight.peakSummary;
+            document.getElementById("r-caution-summary").textContent = vRep.keyMonthsHighlight.cautionSummary;
+          }
+          if (vRep.peopleGuide) {
+            document.getElementById("r-noble-type").textContent = vRep.peopleGuide.nobleType;
+            document.getElementById("r-caution-type").textContent = vRep.peopleGuide.cautionType;
+          }
+
+          if (vRep.customAnswer && vRep.customAnswer.directAnswer) {
+            document.getElementById("r-qa-card").style.display = "block";
+            document.getElementById("r-qa-question").textContent = `Q. ${vRep.customAnswer.question}`;
+            if (vRep.customAnswer.whyBlocked) {
+              const whyEl = document.getElementById("r-qa-why");
+              whyEl.style.display = "block";
+              whyEl.textContent = `💡 왜 자꾸 고민이 길어질까? ${vRep.customAnswer.whyBlocked}`;
+            }
+            document.getElementById("r-qa-answer").textContent = vRep.customAnswer.directAnswer;
+            document.getElementById("r-qa-action").textContent = `👉 이번 주 실행 1단계: ${vRep.customAnswer.actionStep || ""}`;
+          }
+
+          if (Array.isArray(vRep.avoidTrapsDetail) && vRep.avoidTrapsDetail.length) {
+            document.getElementById("r-traps-card").style.display = "block";
+            document.getElementById("r-traps-list").innerHTML = vRep.avoidTrapsDetail
+              .map(
+                (t, i) => `<div class="trap-struct">
+                  <div class="trap-struct-title">실수 ${i + 1}. ${esc(t.title)}</div>
+                  <div class="trap-struct-row"><b>상황:</b> ${esc(t.situation || "")}</div>
+                  <div class="trap-struct-row" style="color:var(--crimson);"><b>🚫 하지 말 것:</b> ${esc(t.dontDo || "")}</div>
+                  <div class="trap-struct-row" style="color:var(--ok);"><b>✅ 대신 할 것:</b> ${esc(t.doInstead || "")}</div>
+                </div>`
+              )
+              .join("");
+          } else if (Array.isArray(vRep.avoidTraps) && vRep.avoidTraps.length) {
+            document.getElementById("r-traps-card").style.display = "block";
+            document.getElementById("r-traps-list").innerHTML = vRep.avoidTraps
+              .map((t, i) => `<div class="trap-item"><b>실수 ${i + 1}.</b> ${esc(t)}</div>`)
               .join("");
           }
-          document.getElementById("r-cd-collab").textContent = `협업 궁합: ${rep.careerDeepDive.collaborationType}`;
+
+          document.getElementById("r-daymaster").textContent = `${vSaju.dayMaster.label} — ${vSaju.dayMaster.trait}`;
+          document.getElementById("r-pillars").innerHTML = renderPillarsHtml(vSaju.pillars);
+          document.getElementById("r-elements").innerHTML = renderElementBarsHtml(vSaju.elements);
+          document.getElementById("r-core-daymaster").textContent = vRep.coreAnalysis.dayMasterReading;
+          document.getElementById("r-core-elements").textContent = vRep.coreAnalysis.elementBalance;
+          document.getElementById("r-core-2027").textContent = vRep.coreAnalysis.year2027Interaction;
+
+          if (window.SAJU_EASY && window.SAJU_EASY.bindReportEasyToggles) {
+            window.SAJU_EASY.bindReportEasyToggles({ saju: vSaju, report: vRep });
+          }
+
+          if (vRep.yearTheme2027) {
+            document.getElementById("r-year-card").style.display = "block";
+            document.getElementById("r-overall").textContent = vRep.yearTheme2027.overall;
+            document.getElementById("r-quarters").innerHTML = vRep.yearTheme2027.quarters
+              .map(
+                (q) => `<div class="quarter-card">
+                  <strong style="color:var(--gold-bright);">${esc(q.q)} · ${esc(q.focus)}</strong>
+                  <p style="font-size:13.5px;margin:6px 0 0;">${esc(q.note)}</p>
+                  ${q.checkpoint ? `<p class="quarter-checkpoint">✓ 체크포인트: ${esc(q.checkpoint)}</p>` : ""}
+                </div>`
+              )
+              .join("");
+          }
+
+          if (Array.isArray(vRep.monthlyGuide) && vRep.monthlyGuide.length) {
+            document.getElementById("r-monthly-card").style.display = "block";
+            document.getElementById("r-month-chart").innerHTML = vRep.monthlyGuide
+              .map((m) => {
+                const h = Math.max(20, Math.min(100, Math.round(((m.score - 60) / 35) * 80 + 18)));
+                return `<div class="month-bar-col">
+                  <div class="month-bar-fill" style="height:${h}%;" title="${esc(m.month)}월 ${esc(m.score)}점"></div>
+                  <div class="month-bar-lbl">${esc(m.month)}월</div>
+                </div>`;
+              })
+              .join("");
+            document.getElementById("r-monthly").innerHTML = vRep.monthlyGuide
+              .map(
+                (m) => `<div class="month-item">
+                  <div class="month-head">
+                    <span>${esc(m.month)}월 · ${esc(m.keyword)}</span>
+                    <span class="score-pill">${esc(m.score)}점</span>
+                  </div>
+                  <p style="font-size:13px;color:var(--text);margin:0;">${esc(m.tip)}</p>
+                  ${m.caution ? `<p class="month-caution-line">⚠️ ${esc(m.caution)}</p>` : ""}
+                </div>`
+              )
+              .join("");
+          }
+
+          if (vRep.domainsDetail && vRep.domainsDetail.wealth) {
+            document.getElementById("r-domains-card").style.display = "block";
+            const domMeta = [
+              ["wealth", "💰 돈 · 지출"],
+              ["career", "💼 직장 · 일"],
+              ["relationship", "💞 사람 · 연애"],
+              ["wellness", "🌿 건강 · 컨디션"],
+            ];
+            document.getElementById("r-domains-grid").innerHTML = domMeta
+              .map(([k, title]) => {
+                const d = vRep.domainsDetail[k];
+                if (!d) return "";
+                const acts = Array.isArray(d.actions) ? d.actions.map((a) => `<li>${esc(a)}</li>`).join("") : "";
+                return `<div class="quarter-card">
+                  <strong style="color:var(--gold-bright);">${title}</strong>
+                  <div class="domain-meta-row">
+                    ${d.bestMonth ? `<span class="domain-pill">베스트 달: ${esc(d.bestMonth)}</span>` : ""}
+                  </div>
+                  <p style="font-size:13.8px;margin:0 0 6px;">${esc(d.trend || "")}</p>
+                  ${d.riskTrigger ? `<p class="domain-risk"><b>주의 순간:</b> ${esc(d.riskTrigger)}</p>` : ""}
+                  ${acts ? `<ul class="domain-actions">${acts}</ul>` : ""}
+                </div>`;
+              })
+              .join("");
+          } else if (vRep.domains) {
+            document.getElementById("r-domains-card").style.display = "block";
+            document.getElementById("r-dom-wealth").textContent = vRep.domains.wealth;
+            document.getElementById("r-dom-career").textContent = vRep.domains.career;
+            document.getElementById("r-dom-rel").textContent = vRep.domains.relationship;
+            document.getElementById("r-dom-well").textContent = vRep.domains.wellness;
+          }
+
+          if (vProdType !== "lite" && vProdType !== "lite_duo" && Array.isArray(vRep.decisionMatrix) && vRep.decisionMatrix.length) {
+            document.getElementById("r-decision-card").style.display = "block";
+            document.getElementById("r-decision-grid").innerHTML = vRep.decisionMatrix
+              .map(
+                (d) => `<div class="decision-card">
+                  <div class="decision-topic">${esc(d.topic)}</div>
+                  <div class="decision-row">
+                    <span class="go-pill">✅ GO · 움직여도 좋아요</span>
+                    <span>${esc(d.goWhen)}</span>
+                  </div>
+                  <div class="decision-row">
+                    <span class="stop-pill">🛑 STOP · 잠시 멈추세요</span>
+                    <span>${esc(d.stopWhen)}</span>
+                  </div>
+                </div>`
+              )
+              .join("");
+          }
+
+          const compat = vRep.compatibility || doc.report.compatibility;
+          if (compat && (vProdType === "premium" || vProdType === "couple_pack" || vProdType === "lite_duo" || vProdType === "basic_duo" || Boolean(doc.partnerReport))) {
+            document.getElementById("r-compat-card").style.display = "block";
+            document.getElementById("r-compat-score").textContent = `궁합 호흡 지수 ${compat.score}점`;
+            document.getElementById("r-compat-headline").textContent = compat.headline;
+            if (compat.partnerPillarsSummary) {
+              document.getElementById("r-partner-pillars").innerHTML = renderPillarsHtml(compat.partnerPillarsSummary);
+            }
+            document.getElementById("r-compat-synergy").textContent = compat.synergy;
+            const ptsEl = document.getElementById("r-compat-points");
+            const hasGood = Array.isArray(compat.goodPoints) && compat.goodPoints.length;
+            const hasClash = Array.isArray(compat.clashPoints) && compat.clashPoints.length;
+            if (hasGood || hasClash) {
+              ptsEl.style.display = "block";
+              ptsEl.innerHTML = `<div class="quarters-grid">
+                ${hasGood ? `<div class="quarter-card" style="border-color:rgba(15,118,110,0.28);"><strong style="color:var(--ok);">잘 맞는 이유</strong><ul class="domain-actions" style="color:var(--text);">${compat.goodPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+                ${hasClash ? `<div class="quarter-card" style="border-color:rgba(185,28,28,0.28);"><strong style="color:var(--fire);">부딪히기 쉬운 순간</strong><ul class="domain-actions" style="color:var(--text);">${compat.clashPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+              </div>`;
+            }
+            if (compat.talkScript && compat.talkScript.bad && compat.talkScript.good) {
+              const tsEl = document.getElementById("r-compat-talk");
+              tsEl.style.display = "grid";
+              tsEl.innerHTML = `<div class="talk-bad"><b>❌ 싸움 나는 말</b><br>"${esc(compat.talkScript.bad)}"</div>
+                <div class="talk-good"><b>✅ 갈등 끄는 현실 멘트</b><br>"${esc(compat.talkScript.good)}"</div>`;
+            }
+            document.getElementById("r-compat-caution").textContent = `대화·갈등 예방 팁: ${compat.caution}`;
+            document.getElementById("r-compat-season").textContent = `추천 공동 시기: ${compat.bestSeason}`;
+          }
+
+          if (vRep.careerDeepDive) {
+            document.getElementById("r-career-card").style.display = "block";
+            document.getElementById("r-cd-pos").textContent = vRep.careerDeepDive.positioning;
+            if (vRep.careerDeepDive.fitStyle || vRep.careerDeepDive.avoidPattern) {
+              document.getElementById("r-cd-fit-wrap").style.display = "grid";
+              document.getElementById("r-cd-fit").textContent = vRep.careerDeepDive.fitStyle || "";
+              document.getElementById("r-cd-avoid").textContent = vRep.careerDeepDive.avoidPattern || "";
+            }
+            document.getElementById("r-cd-h1").textContent = vRep.careerDeepDive.firstHalfAction;
+            document.getElementById("r-cd-h2").textContent = vRep.careerDeepDive.secondHalfAction;
+            if (Array.isArray(vRep.careerDeepDive.incomeSteps) && vRep.careerDeepDive.incomeSteps.length) {
+              document.getElementById("r-cd-steps-wrap").style.display = "block";
+              document.getElementById("r-cd-steps").innerHTML = vRep.careerDeepDive.incomeSteps
+                .map((st) => `<li>${esc(st)}</li>`)
+                .join("");
+            }
+            document.getElementById("r-cd-collab").textContent = `협업 궁합: ${vRep.careerDeepDive.collaborationType}`;
+          }
+
+          document.getElementById("r-lucky-meta").textContent =
+            `추천 색상: ${vRep.luckyGuide.color}${vRep.luckyGuide.colorReason ? ` (${vRep.luckyGuide.colorReason})` : ""} | 숫자: ${vRep.luckyGuide.number} | 공간·방향: ${vRep.luckyGuide.direction}`;
+          if (vRep.luckyGuide.bestTime) {
+            const btEl = document.getElementById("r-lucky-besttime");
+            btEl.style.display = "block";
+            btEl.textContent = `⏰ 내 맞춤 시간대: ${vRep.luckyGuide.bestTime}`;
+          }
+          document.getElementById("r-lucky-habits").innerHTML = vRep.luckyGuide.habits
+            .map((h) => `<li style="margin-bottom:6px;">${esc(h)}</li>`)
+            .join("");
+
+          document.getElementById("r-disclaimer").textContent = vRep.disclaimer;
+          buildQuickNav();
         }
 
-        if (doc.upgradedTo) {
+        // Initial render (본인 리포트)
+        renderView(saju, rep, doc.productType, false);
+
+        // 2인(1+1) 리포트 탭 스위처
+        if (doc.partnerReport && doc.partnerSaju) {
+          const sw = document.getElementById("r-duo-switcher");
+          const btnMain = document.getElementById("btn-duo-main");
+          const btnPartner = document.getElementById("btn-duo-partner");
+          sw.style.display = "grid";
+          btnMain.textContent = `👤 ${saju.inputSummary?.name || "본인"} 리포트`;
+          btnPartner.textContent = `💞 ${doc.partnerSaju.inputSummary?.name || "상대방"} 리포트`;
+          btnMain.addEventListener("click", () => {
+            btnMain.classList.add("active");
+            btnPartner.classList.remove("active");
+            renderView(saju, rep, doc.productType, false);
+          });
+          btnPartner.addEventListener("click", () => {
+            btnPartner.classList.add("active");
+            btnMain.classList.remove("active");
+            const pProd = doc.duoTier || (doc.productType === "lite_duo" ? "lite" : "basic");
+            renderView(doc.partnerSaju, doc.partnerReport, pProd, true);
+          });
+        }
+
+        // 상대방 미입력 1+1 리포트 무료 추가 폼 (/saju/duo-claim)
+        if (doc.duoPending === true && !doc.partnerReport) {
+          const claimCard = document.getElementById("r-duo-claim-card");
+          claimCard.style.display = "block";
+          const claimBirth = bindFastBirthLocal("claim", "예: 19910820 숫자 8자리 또는 아래 선택");
+          const claimBtn = document.getElementById("btn-claim-duo");
+          claimBtn.addEventListener("click", async () => {
+            if (claimBirth.isPartial() || !claimBirth.value()) {
+              alert("상대방 생년월일을 8자리 숫자로 입력하거나 연·월·일을 선택해 주세요.");
+              claimBirth.focus();
+              return;
+            }
+            claimBtn.disabled = true;
+            claimBtn.textContent = "상대방 리포트 생성 중... (5-15초)";
+            try {
+              const r = await fetch(`${window.SAJU_CONFIG.API_BASE}/duo-claim`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  reportId: doc.reportId,
+                  partnerData: {
+                    name: (document.getElementById("claim-name").value || "").trim() || "상대방",
+                    birthDate: claimBirth.value(),
+                    birthTime: document.getElementById("claim-birth-time").value || "unknown",
+                    gender: document.getElementById("claim-gender").value || "unspecified",
+                  },
+                }),
+              });
+              const d = await r.json();
+              if (!r.ok || !d.ok) {
+                alert(d.message || "상대방 리포트 생성 중 오류가 발생했습니다.");
+                claimBtn.disabled = false;
+                claimBtn.textContent = "무료로 상대방 리포트 생성하기";
+                return;
+              }
+              location.reload();
+            } catch {
+              alert("네트워크 상태를 확인한 뒤 다시 시도해 주세요.");
+              claimBtn.disabled = false;
+              claimBtn.textContent = "무료로 상대방 리포트 생성하기";
+            }
+          });
+        }
+
+        // lite(2,900원) 구매자 2트랙 업셀 (TDZ 버그 수정: 상태 변수 선선언)
+        let upsellPaymentWidget = null;
+        let upsellWidgetInitialized = false;
+        let upsellMode = "upgrade_basic";
+        let upsellBirthCtrl = null;
+
+        if (doc.upgradedTo && doc.upgradedDuoTo) {
           document.getElementById("r-upsell-card").style.display = "block";
           document.getElementById("r-upsell-already").style.display = "block";
           document.getElementById("btn-view-upgraded").href = `report.html?id=${encodeURIComponent(doc.upgradedTo)}`;
         } else if (doc.productType === "lite") {
-          const upsellCard = document.getElementById("r-upsell-card");
-          const upsellOffer = document.getElementById("r-upsell-offer");
-          const openUpsellBtn = document.getElementById("btn-open-upsell");
-          const upsellCheckoutBox = document.getElementById("upsell-checkout-box");
-          const upsellPayBtn = document.getElementById("btn-upsell-pay");
+          const canUpgradeBasic = !doc.upgradedTo;
+          const canUpgradeDuo = !doc.partnerReport && !doc.upgradedDuoTo;
+          if (!canUpgradeBasic && !canUpgradeDuo) {
+            document.getElementById("r-upsell-card").style.display = "block";
+            document.getElementById("r-upsell-already").style.display = "block";
+            document.getElementById("btn-view-upgraded").href = `report.html?id=${encodeURIComponent(doc.upgradedTo || doc.upgradedDuoTo)}`;
+          } else {
+            const upsellCard = document.getElementById("r-upsell-card");
+            const upsellOffer = document.getElementById("r-upsell-offer");
+            const openUpsellBtn = document.getElementById("btn-open-upsell");
+            const upsellCheckoutBox = document.getElementById("upsell-checkout-box");
+            const upsellPayBtn = document.getElementById("btn-upsell-pay");
+            const duoModeBtn = document.getElementById("btn-upmode-duo");
+            const duoPartnerWrap = document.getElementById("upsell-duo-partner-wrap");
+            const modeBtns = document.querySelectorAll(".upsell-mode-btn");
 
-          upsellCard.style.display = "block";
-          upsellOffer.style.display = "block";
-          sajuHit("upsell_view");
+            upsellCard.style.display = "block";
+            upsellOffer.style.display = "block";
+            if (canUpgradeDuo && duoModeBtn) {
+              duoModeBtn.style.display = "flex";
+              upsellBirthCtrl = bindFastBirthLocal("up-duo", "비워두고 결제 후 리포트 안에서 무료 추가할 수 있어요.");
+            }
+            if (!canUpgradeBasic && canUpgradeDuo) {
+              upsellMode = "upgrade_duo";
+              modeBtns.forEach((b) => {
+                if (b.dataset.upmode === "upgrade_basic") b.style.display = "none";
+                b.classList.toggle("active", b.dataset.upmode === "upgrade_duo");
+              });
+            }
+            sajuHit("upsell_view");
 
-          const triggerUpsellCheckout = () => {
-            sajuHit("upsell_click");
-            upsellCheckoutBox.style.display = "block";
-            openUpsellBtn.style.display = "none";
-            if (!upsellWidgetInitialized && typeof PaymentWidget !== "undefined") {
-              upsellWidgetInitialized = true;
-              const customerKey =
-                localStorage.getItem("saju27_cust_key") ||
-                `SJ_CUST_${Math.random().toString(36).substring(2, 11).toUpperCase()}`;
-              try {
-                localStorage.setItem("saju27_cust_key", customerKey);
-              } catch {}
-              try {
-                upsellPaymentWidget = PaymentWidget(window.SAJU_CONFIG.TOSS_CLIENT_KEY, customerKey);
-                upsellPaymentWidget.renderPaymentMethods(
-                  "#upsell-payment-method",
-                  { value: 4900 },
-                  { variantKey: "DEFAULT" }
+            const applyUpsellMode = (mode) => {
+              upsellMode = mode === "upgrade_duo" && canUpgradeDuo ? "upgrade_duo" : "upgrade_basic";
+              modeBtns.forEach((b) => b.classList.toggle("active", b.dataset.upmode === upsellMode));
+              const isDuoUp = upsellMode === "upgrade_duo";
+              const price = isDuoUp ? 2000 : 4900;
+              if (duoPartnerWrap) duoPartnerWrap.style.display = isDuoUp ? "block" : "none";
+              document.getElementById("r-upsell-sub").textContent = isDuoUp
+                ? "2,000원만 더하면 가족·연인 1명 핵심 요약과 두 사람 궁합 요약이 바로 열립니다."
+                : "다시 입력할 필요 없이 아래 3가지 심층 섹션이 바로 열립니다.";
+              document.getElementById("r-upsell-strip").innerHTML = isDuoUp
+                ? "<span>🔒 가족·연인 1명 2027 핵심 요약</span><span>🔒 두 사람 궁합 호흡 요약</span><span>🔒 상대방 몰라도 나중에 무료 추가</span>"
+                : "<span>🔒 1-12월 전체 그래프 · 주의 1줄</span><span>🔒 4대 영역 심층 해부</span><span>🔒 GO / STOP 결정 기준표</span>";
+              document.getElementById("r-upsell-final-price").textContent = `특별가 ${price.toLocaleString("ko-KR")}원`;
+              openUpsellBtn.textContent = isDuoUp ? "2,000원으로 1명 추가하기" : "4,900원으로 전체 열기";
+              upsellPayBtn.textContent = isDuoUp ? "2,000원 결제하고 1+1 완성하기" : "4,900원 결제하고 바로 보기";
+              if (upsellPaymentWidget && upsellPaymentWidget.updateAmount) {
+                try {
+                  upsellPaymentWidget.updateAmount(price);
+                } catch {}
+              }
+            };
+            modeBtns.forEach((b) => b.addEventListener("click", () => applyUpsellMode(b.dataset.upmode)));
+            applyUpsellMode(upsellMode);
+
+            const triggerUpsellCheckout = () => {
+              const isDuoUp = upsellMode === "upgrade_duo";
+              const initVal = isDuoUp ? 2000 : 4900;
+              sajuHit(isDuoUp ? "upsell_duo_click" : "upsell_click");
+              upsellCheckoutBox.style.display = "block";
+              openUpsellBtn.style.display = "none";
+              if (!upsellWidgetInitialized && typeof PaymentWidget !== "undefined") {
+                upsellWidgetInitialized = true;
+                const customerKey =
+                  localStorage.getItem("saju27_cust_key") ||
+                  `SJ_CUST_${Math.random().toString(36).substring(2, 11).toUpperCase()}`;
+                try {
+                  localStorage.setItem("saju27_cust_key", customerKey);
+                } catch {}
+                try {
+                  upsellPaymentWidget = PaymentWidget(window.SAJU_CONFIG.TOSS_CLIENT_KEY, customerKey);
+                  upsellPaymentWidget.renderPaymentMethods(
+                    "#upsell-payment-method",
+                    { value: initVal },
+                    { variantKey: "DEFAULT" }
+                  );
+                  upsellPaymentWidget.renderAgreement("#upsell-agreement");
+                } catch (e) {
+                  console.log("Upsell PaymentWidget init error", e);
+                }
+              }
+              upsellCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            };
+
+            const midTeaserCard = document.getElementById("r-upsell-mid-teaser");
+            const midChartEl = document.getElementById("r-mid-blur-chart");
+            const midGoBtn = document.getElementById("btn-mid-upsell-go");
+            const stickyUpsell = document.getElementById("r-upsell-sticky");
+            const stickyGoBtn = document.getElementById("btn-sticky-upsell-go");
+            if (midTeaserCard && midChartEl) {
+              const km = saju.year2027?.keyMonths || {};
+              const scores = Array.isArray(km.scores) && km.scores.length === 12
+                ? km.scores
+                : [75, 79, 82, 80, 86, 84, 78, 81, 88, 85, 83, 79];
+              const openMonths = new Set([
+                ...((km.peakMonths || []).map((x) => Number(x.month))),
+                ...((km.cautionMonths || []).map((x) => Number(x.month))),
+              ]);
+              const peakSet = new Set((km.peakMonths || []).map((x) => Number(x.month)));
+              const cautionSet = new Set((km.cautionMonths || []).map((x) => Number(x.month)));
+              midChartEl.innerHTML = scores
+                .map((sc, i) => {
+                  const m = i + 1;
+                  const isOpen = openMonths.has(m);
+                  const h = Math.max(22, Math.min(98, Math.round(((sc - 60) / 35) * 76 + 20)));
+                  const cls = !isOpen
+                    ? "upsell-bar-fill is-locked"
+                    : peakSet.has(m)
+                    ? "upsell-bar-fill is-peak"
+                    : cautionSet.has(m)
+                    ? "upsell-bar-fill is-caution"
+                    : "upsell-bar-fill";
+                  return `<div class="upsell-bar-col">
+                    <div class="upsell-bar-score">${isOpen ? esc(sc) : "?"}</div>
+                    <div class="${cls}" style="height:${h}%;"></div>
+                    <div class="month-bar-lbl">${m}월</div>
+                  </div>`;
+                })
+                .join("");
+              midTeaserCard.style.display = "block";
+              if (midGoBtn) midGoBtn.addEventListener("click", triggerUpsellCheckout);
+            }
+
+            if (stickyUpsell && stickyGoBtn) {
+              stickyUpsell.style.display = "block";
+              document.body.classList.add("has-sticky-upsell");
+              stickyGoBtn.addEventListener("click", triggerUpsellCheckout);
+              if ("IntersectionObserver" in window) {
+                const io = new IntersectionObserver(
+                  (entries) => {
+                    const vis = entries.some((en) => en.isIntersecting);
+                    stickyUpsell.classList.toggle("is-hidden", vis);
+                  },
+                  { threshold: 0.1 }
                 );
-                upsellPaymentWidget.renderAgreement("#upsell-agreement");
-              } catch (e) {
-                console.log("Upsell PaymentWidget init error", e);
+                io.observe(upsellCard);
               }
             }
-            upsellCard.scrollIntoView({ behavior: "smooth", block: "start" });
-          };
 
-          // Mid-report 12-month blurred chart teaser (lite only)
-          const midTeaserCard = document.getElementById("r-upsell-mid-teaser");
-          const midChartEl = document.getElementById("r-mid-blur-chart");
-          const midGoBtn = document.getElementById("btn-mid-upsell-go");
-          const stickyUpsell = document.getElementById("r-upsell-sticky");
-          const stickyGoBtn = document.getElementById("btn-sticky-upsell-go");
-          if (midTeaserCard && midChartEl) {
-            const km = saju.year2027?.keyMonths || {};
-            const scores = Array.isArray(km.scores) && km.scores.length === 12
-              ? km.scores
-              : [75, 79, 82, 80, 86, 84, 78, 81, 88, 85, 83, 79];
-            const openMonths = new Set([
-              ...((km.peakMonths || []).map((x) => Number(x.month))),
-              ...((km.cautionMonths || []).map((x) => Number(x.month))),
-            ]);
-            const peakSet = new Set((km.peakMonths || []).map((x) => Number(x.month)));
-            const cautionSet = new Set((km.cautionMonths || []).map((x) => Number(x.month)));
-            midChartEl.innerHTML = scores
-              .map((sc, i) => {
-                const m = i + 1;
-                const isOpen = openMonths.has(m);
-                const h = Math.max(22, Math.min(98, Math.round(((sc - 60) / 35) * 76 + 20)));
-                const cls = !isOpen
-                  ? "upsell-bar-fill is-locked"
-                  : peakSet.has(m)
-                  ? "upsell-bar-fill is-peak"
-                  : cautionSet.has(m)
-                  ? "upsell-bar-fill is-caution"
-                  : "upsell-bar-fill";
-                return `<div class="upsell-bar-col">
-                  <div class="upsell-bar-score">${isOpen ? esc(sc) : "?"}</div>
-                  <div class="${cls}" style="height:${h}%;"></div>
-                  <div class="month-bar-lbl">${m}월</div>
-                </div>`;
-              })
-              .join("");
-            midTeaserCard.style.display = "block";
-            if (midGoBtn) {
-              midGoBtn.addEventListener("click", triggerUpsellCheckout);
-            }
-          }
+            openUpsellBtn.addEventListener("click", triggerUpsellCheckout);
 
-          if (stickyUpsell && stickyGoBtn) {
-            stickyUpsell.style.display = "block";
-            document.body.classList.add("has-sticky-upsell");
-            stickyGoBtn.addEventListener("click", triggerUpsellCheckout);
-            if ("IntersectionObserver" in window) {
-              const io = new IntersectionObserver(
-                (entries) => {
-                  const vis = entries.some((en) => en.isIntersecting);
-                  stickyUpsell.classList.toggle("is-hidden", vis);
-                },
-                { threshold: 0.1 }
-              );
-              io.observe(upsellCard);
-            }
-          }
-
-          let upsellPaymentWidget = null;
-          let upsellWidgetInitialized = false;
-
-          openUpsellBtn.addEventListener("click", triggerUpsellCheckout);
-
-          upsellPayBtn.addEventListener("click", () => {
-            if (!upsellPaymentWidget) {
-              alert("결제 위젯을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.");
-              return;
-            }
-            sajuHit("upsell_payreq");
-            try {
-              localStorage.setItem(
-                "saju27_pending_order",
-                JSON.stringify({
-                  productType: "upgrade_basic",
-                  sourceReportId: reportId,
-                  price: 4900,
-                })
-              );
-            } catch {}
-            const orderId =
-              "SJ27U_" +
-              Date.now() +
-              "_" +
-              Math.random().toString(36).substring(2, 6).toUpperCase() +
-              "_upsell";
-            const baseUrl = location.origin + location.pathname.replace(/[^/]*$/, "");
-            upsellPaymentWidget
-              .requestPayment({
-                orderId,
-                orderName: window.SAJU_CONFIG.PRODUCTS.upgrade_basic.name,
-                customerName: saju.inputSummary?.name || "정미록 고객",
-                successUrl: `${baseUrl}success.html?plan=upgrade_basic&srcReport=${encodeURIComponent(reportId)}`,
-                failUrl: `${baseUrl}fail.html`,
-              })
-              .catch((err) => {
-                if (err && err.code !== "USER_CANCEL") {
-                  alert(err.message || "결제 요청 중 오류가 발생했습니다.");
+            upsellPayBtn.addEventListener("click", () => {
+              if (!upsellPaymentWidget) {
+                alert("결제 위젯을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.");
+                return;
+              }
+              const isDuoUp = upsellMode === "upgrade_duo";
+              const price = isDuoUp ? 2000 : 4900;
+              let partnerData = null;
+              if (isDuoUp && upsellBirthCtrl) {
+                if (upsellBirthCtrl.isPartial()) {
+                  alert("상대방 생년월일을 8자리 숫자로 끝까지 입력하거나 비워두세요.");
+                  upsellBirthCtrl.focus();
+                  return;
                 }
-              });
-          });
+                const pDate = upsellBirthCtrl.value();
+                if (pDate) {
+                  partnerData = {
+                    name: (document.getElementById("up-duo-name").value || "").trim() || "상대방",
+                    birthDate: pDate,
+                    birthTime: document.getElementById("up-duo-birth-time").value || "unknown",
+                    gender: document.getElementById("up-duo-gender").value || "unspecified",
+                  };
+                }
+              }
+              sajuHit(isDuoUp ? "upsell_duo_payreq" : "upsell_payreq");
+              try {
+                localStorage.setItem(
+                  "saju27_pending_order",
+                  JSON.stringify({
+                    productType: upsellMode,
+                    sourceReportId: reportId,
+                    price,
+                    partnerData,
+                  })
+                );
+              } catch {}
+              const orderId =
+                "SJ27U_" +
+                Date.now() +
+                "_" +
+                Math.random().toString(36).substring(2, 6).toUpperCase() +
+                (isDuoUp ? "_duo" : "_upsell");
+              const baseUrl = location.origin + location.pathname.replace(/[^/]*$/, "");
+              const sp = new URLSearchParams({ plan: upsellMode, srcReport: reportId });
+              if (partnerData && partnerData.birthDate) {
+                sp.set("pn", partnerData.name);
+                sp.set("pbd", partnerData.birthDate);
+                sp.set("pbt", partnerData.birthTime);
+                sp.set("pbg", partnerData.gender);
+              }
+              upsellPaymentWidget
+                .requestPayment({
+                  orderId,
+                  orderName: window.SAJU_CONFIG.PRODUCTS[upsellMode].name,
+                  customerName: saju.inputSummary?.name || "정미록 고객",
+                  successUrl: `${baseUrl}success.html?${sp.toString()}`,
+                  failUrl: `${baseUrl}fail.html`,
+                })
+                .catch((err) => {
+                  if (err && err.code !== "USER_CANCEL") {
+                    alert(err.message || "결제 요청 중 오류가 발생했습니다.");
+                  }
+                });
+            });
+          }
         }
 
-        document.getElementById("r-lucky-meta").textContent =
-          `추천 색상: ${rep.luckyGuide.color}${rep.luckyGuide.colorReason ? ` (${rep.luckyGuide.colorReason})` : ""} | 숫자: ${rep.luckyGuide.number} | 공간·방향: ${rep.luckyGuide.direction}`;
-        if (rep.luckyGuide.bestTime) {
-          const btEl = document.getElementById("r-lucky-besttime");
-          btEl.style.display = "block";
-          btEl.textContent = `⏰ 내 맞춤 시간대: ${rep.luckyGuide.bestTime}`;
-        }
-        document.getElementById("r-lucky-habits").innerHTML = rep.luckyGuide.habits
-          .map((h) => `<li style="margin-bottom:6px;">${esc(h)}</li>`)
-          .join("");
-
-        document.getElementById("r-disclaimer").textContent = rep.disclaimer;
-
-        document.getElementById("btn-r-ics").addEventListener("click", () => downloadSajuCalendarIcs(doc));
+        document.getElementById("btn-r-ics").addEventListener("click", () => downloadSajuCalendarIcs(activeDocForIcs));
         document.getElementById("btn-r-print").addEventListener("click", () => window.print());
         document.getElementById("btn-r-card").addEventListener("click", () => {
+          const ch = activeSajuForCard.character || {};
           downloadSajuShareCard({
-            name: saju.inputSummary.name,
-            dayMasterLabel: saju.dayMaster.label,
+            name: activeSajuForCard.inputSummary.name,
+            dayMasterLabel: activeSajuForCard.dayMaster.label,
             characterTitle: ch.title || "",
             characterCode: ch.code || "",
-            keyword: saju.year2027.relation.keyword,
-            oneLiner: rep.headline,
-            pillars: saju.pillars,
-            ratios: saju.elements.ratios,
+            keyword: activeSajuForCard.year2027.relation.keyword,
+            oneLiner: activeRepForCard.headline,
+            pillars: activeSajuForCard.pillars,
+            ratios: activeSajuForCard.elements.ratios,
           });
         });
         document.getElementById("btn-r-keep").addEventListener("click", async () => {
@@ -876,38 +1295,7 @@
 
         loadingEl.style.display = "none";
         rootEl.style.display = "block";
-
-        // Build sticky quick-jump navigation chips for visible sections
-        const qnav = document.getElementById("r-quick-nav");
-        if (qnav) {
-          const defs = [
-            ["r-top-card", "✨ 요약"],
-            ["r-qa-card", "🎯 고민답변"],
-            ["r-months-card", "📅 기회·주의달"],
-            ["r-three-focus-card", "💰 돈·일·관계"],
-            ["r-traps-card", "⚠️ 실수 3가지"],
-            ["r-monthly-card", "📊 1-12월"],
-            ["r-decision-card", "🚦 GO/STOP"],
-            ["r-compat-card", "💞 궁합"],
-          ];
-          const buttons = [];
-          for (const [id, lbl] of defs) {
-            const sec = document.getElementById(id);
-            if (sec && getComputedStyle(sec).display !== "none") {
-              buttons.push(`<button type="button" class="quick-nav-chip" data-jump="${id}">${lbl}</button>`);
-            }
-          }
-          if (doc.productType === "lite" && !doc.upgradedTo) {
-            buttons.push(`<button type="button" class="quick-nav-chip is-gold" data-jump="r-upsell-card">🔓 4,900원 열기</button>`);
-          }
-          qnav.innerHTML = buttons.join("");
-          qnav.querySelectorAll("[data-jump]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const target = document.getElementById(btn.dataset.jump);
-              if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-            });
-          });
-        }
+        buildQuickNav();
       } catch (err) {
         loadingEl.style.display = "none";
         document.getElementById("error-msg").textContent = err.message || "리포트를 찾지 못했습니다.";
