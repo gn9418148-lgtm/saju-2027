@@ -613,8 +613,8 @@ document.addEventListener("DOMContentLoaded", () => {
           const title = document.getElementById("share-banner-title");
           const desc = document.getElementById("share-banner-desc");
           if (box && title && desc) {
-            title.textContent = `${d.share.name}님의 2027 사주 캐릭터: [${d.share.characterTitle || d.share.dayMasterLabel}]`;
-            desc.textContent = `키워드 «${d.share.keyword}» — 아래에서 내 2027 사주 캐릭터와 기회월도 3초 만에 확인해 보세요.`;
+            title.textContent = `✨ ${d.share.name}님이 추천한 2027 사주 캐릭터: [${d.share.characterTitle || d.share.dayMasterLabel}]`;
+            desc.textContent = `키워드 «${d.share.keyword}» — 회원가입 없이 3초 만에 내 2027 사주 캐릭터와 기회월도 확인해 보세요.`;
             box.style.display = "block";
           }
         }
@@ -632,7 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let selectedConcern = "overall";
-  let selectedPlan = "lite_duo";
+  let selectedPlan = "basic";
   let lastFreeData = null;
   let isCheckoutInView = false;
 
@@ -644,7 +644,7 @@ document.addEventListener("DOMContentLoaded", () => {
       concernChips.forEach((c) => c.classList.toggle("active", c === chip));
       sajuHit("concern_pick");
       if (selectedConcern === "love") {
-        selectPlan("lite_duo", false);
+        selectPlan("basic_duo", false);
       }
     });
   });
@@ -673,7 +673,7 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "우리 둘 2027년 궁합, 잘 맞는 점과 갈등 포인트는?",
       sub: "로그인 없이 3초 무료 · 1+1 번들로 두 사람 함께 확인",
       concern: "love",
-      defaultPlan: "lite_duo",
+      defaultPlan: "basic_duo",
     },
   };
   const topicCfg = TOPIC_HERO[topicParam];
@@ -1069,9 +1069,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const blurGrid = document.getElementById("blur-cards-grid");
     const locked = reading.lockedPreview || [];
     const mapBlurPlan = (rec) => {
-      if (rec === "premium") return "couple_pack";
-      if (rec === "basic") return "basic_duo";
-      return "lite_duo";
+      if (rec === "premium") return "basic_duo";
+      if (rec === "basic") return "basic";
+      return "basic";
     };
     blurGrid.innerHTML = locked
       .map(
@@ -1082,7 +1082,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="blur-lead">${item.visibleLead}</p>
         <div class="blur-wrap">
           <div class="blur-secret">${item.blurredText}</div>
-          <div class="blur-lock-pill"><span>눌러서 목차·1+1 가격 보기</span></div>
+          <div class="blur-lock-pill"><span>눌러서 목차·가격 바로 보기</span></div>
         </div>
       </button>`
       )
@@ -1091,7 +1091,7 @@ document.addEventListener("DOMContentLoaded", () => {
     blurGrid.querySelectorAll(".blur-card").forEach((card) => {
       card.addEventListener("click", () => {
         sajuHit("blur_tap");
-        const rec = card.dataset.planRec || "lite_duo";
+        const rec = card.dataset.planRec || "basic";
         selectPlan(rec, true, false);
         checkoutEl?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -1241,7 +1241,7 @@ document.addEventListener("DOMContentLoaded", () => {
       paymentWidget = PaymentWidget(window.SAJU_CONFIG.TOSS_CLIENT_KEY, customerKey);
       paymentMethodWidget = paymentWidget.renderPaymentMethods(
         "#payment-method",
-        { value: window.SAJU_CONFIG.PRODUCTS.lite_duo.price },
+        { value: window.SAJU_CONFIG.PRODUCTS.basic.price },
         { variantKey: "DEFAULT" }
       );
       paymentWidget.renderAgreement("#agreement");
@@ -1270,7 +1270,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function selectPlan(planKey, trackHit = true, scrollToWidget = false) {
-    selectedPlan = window.SAJU_CONFIG.PRODUCTS[planKey] ? planKey : "lite_duo";
+    selectedPlan = window.SAJU_CONFIG.PRODUCTS[planKey] ? planKey : "basic";
     const prod = window.SAJU_CONFIG.PRODUCTS[selectedPlan];
     const isDuo = window.SAJU_CONFIG.isDuoPlan(selectedPlan);
     planCards.forEach((c) => c.classList.toggle("active", c.dataset.plan === selectedPlan));
@@ -1289,11 +1289,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sajuHit(`plan_${prod.price}`);
     }
     if (scrollToWidget) {
-      if (isDuo && partnerBox) {
-        partnerBox.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        scrollAndPulseWidget();
-      }
+      scrollAndPulseWidget();
     }
   }
 

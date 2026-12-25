@@ -127,6 +127,14 @@
         </div>
       </section>
 
+      <section id="r-top-upsell-bump" class="card top-upsell-bump no-print" style="display:none;">
+        <div class="top-upsell-bump-title">💞 방금 본 스타일로 1명 더 보거나 12개월 전체 열기 (다시 입력 0초)</div>
+        <div class="top-upsell-bump-btns">
+          <button type="button" id="btn-top-bump-duo" class="btn btn-outline-gold btn-sm" style="display:none;">+2,000원 · 가족/연인 1명 추가</button>
+          <button type="button" id="btn-top-bump-basic" class="btn btn-primary btn-sm" style="display:none;">+4,900원 · 1-12월 풀 리포트 열기</button>
+        </div>
+      </section>
+
       <section id="r-halfyear-card" class="card" style="display:none;">
         <h2 class="section-title">🗓️ 2027 상반기 vs 하반기 흐름</h2>
         <div class="quarters-grid" style="margin-top:12px;">
@@ -1040,6 +1048,7 @@
 
         // lite(2,900원) 구매자 2트랙 업셀 (TDZ 버그 수정: 상태 변수 선선언)
         let upsellPaymentWidget = null;
+        let upsellMethodWidget = null;
         let upsellWidgetInitialized = false;
         let upsellMode = "upgrade_basic";
         let upsellBirthCtrl = null;
@@ -1095,9 +1104,9 @@
               document.getElementById("r-upsell-final-price").textContent = `특별가 ${price.toLocaleString("ko-KR")}원`;
               openUpsellBtn.textContent = isDuoUp ? "2,000원으로 1명 추가하기" : "4,900원으로 전체 열기";
               upsellPayBtn.textContent = isDuoUp ? "2,000원 결제하고 1+1 완성하기" : "4,900원 결제하고 바로 보기";
-              if (upsellPaymentWidget && upsellPaymentWidget.updateAmount) {
+              if (upsellMethodWidget && upsellMethodWidget.updateAmount) {
                 try {
-                  upsellPaymentWidget.updateAmount(price);
+                  upsellMethodWidget.updateAmount(price);
                 } catch {}
               }
             };
@@ -1120,7 +1129,7 @@
                 } catch {}
                 try {
                   upsellPaymentWidget = PaymentWidget(window.SAJU_CONFIG.TOSS_CLIENT_KEY, customerKey);
-                  upsellPaymentWidget.renderPaymentMethods(
+                  upsellMethodWidget = upsellPaymentWidget.renderPaymentMethods(
                     "#upsell-payment-method",
                     { value: initVal },
                     { variantKey: "DEFAULT" }
@@ -1129,9 +1138,34 @@
                 } catch (e) {
                   console.log("Upsell PaymentWidget init error", e);
                 }
+              } else if (upsellMethodWidget && upsellMethodWidget.updateAmount) {
+                try {
+                  upsellMethodWidget.updateAmount(initVal);
+                } catch {}
               }
               upsellCard.scrollIntoView({ behavior: "smooth", block: "start" });
             };
+
+            const topBumpCard = document.getElementById("r-top-upsell-bump");
+            const topBumpDuo = document.getElementById("btn-top-bump-duo");
+            const topBumpBasic = document.getElementById("btn-top-bump-basic");
+            if (topBumpCard && (canUpgradeDuo || canUpgradeBasic)) {
+              topBumpCard.style.display = "block";
+              if (topBumpDuo && canUpgradeDuo) {
+                topBumpDuo.style.display = "block";
+                topBumpDuo.addEventListener("click", () => {
+                  applyUpsellMode("upgrade_duo");
+                  triggerUpsellCheckout();
+                });
+              }
+              if (topBumpBasic && canUpgradeBasic) {
+                topBumpBasic.style.display = "block";
+                topBumpBasic.addEventListener("click", () => {
+                  applyUpsellMode("upgrade_basic");
+                  triggerUpsellCheckout();
+                });
+              }
+            }
 
             const midTeaserCard = document.getElementById("r-upsell-mid-teaser");
             const midChartEl = document.getElementById("r-mid-blur-chart");
