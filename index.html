@@ -72,15 +72,22 @@
             <input type="text" id="birth-name" maxlength="20" placeholder="예: 지민">
           </div>
           <div class="field">
-            <label for="birth-date-text">생년월일 (양력)</label>
+            <label for="birth-date-text">생년월일 (실제 태어난 날)</label>
+            <div class="cal-type-group" role="group" aria-label="양력 음력 선택" data-cal-for="birth">
+              <button type="button" class="cal-type-btn active" data-cal="solar">양력</button>
+              <button type="button" class="cal-type-btn" data-cal="lunar">음력(평달)</button>
+              <button type="button" class="cal-type-btn" data-cal="lunar_leap">음력(윤달)</button>
+            </div>
             <input type="tel" inputmode="numeric" id="birth-date-text" maxlength="10" autocomplete="bday" placeholder="숫자 8자리 (예: 19900515)">
             <div class="bday-selects" aria-label="생년월일 빠른 선택">
               <select id="birth-year" aria-label="출생 연도"></select>
               <select id="birth-month" aria-label="출생 월"></select>
               <select id="birth-day" aria-label="출생 일"></select>
             </div>
-            <div class="birth-date-hint" id="birth-date-hint">예: 19900515 숫자 8자리 또는 아래 선택</div>
+            <div class="birth-date-hint" id="birth-date-hint">호적(주민번호)이 아닌 실제 생일 8자리 (예: 19900515)</div>
             <input type="hidden" id="birth-date" value="">
+            <input type="hidden" id="birth-cal-type" value="solar">
+            <input type="hidden" id="birth-orig-date" value="">
           </div>
           <div class="field">
             <label for="birth-time">출생 시간</label>
@@ -311,7 +318,12 @@
               <input type="text" id="partner-name" maxlength="20" placeholder="예: 상대방">
             </div>
             <div class="field">
-              <label for="partner-birth-date-text">상대방 생년월일 (양력 · 선택)</label>
+              <label for="partner-birth-date-text">상대방 생년월일 (실제 태어난 날 · 선택)</label>
+              <div class="cal-type-group" role="group" aria-label="상대방 양력 음력 선택" data-cal-for="partner-birth">
+                <button type="button" class="cal-type-btn active" data-cal="solar">양력</button>
+                <button type="button" class="cal-type-btn" data-cal="lunar">음력(평달)</button>
+                <button type="button" class="cal-type-btn" data-cal="lunar_leap">음력(윤달)</button>
+              </div>
               <input type="tel" inputmode="numeric" id="partner-birth-date-text" maxlength="10" placeholder="숫자 8자리 입력 (예: 19910820)">
               <div class="bday-selects" aria-label="상대방 생년월일 빠른 선택">
                 <select id="partner-birth-year" aria-label="상대방 출생 연도"></select>
@@ -320,6 +332,8 @@
               </div>
               <div class="birth-date-hint" id="partner-birth-date-hint">비워두면 내 원국 기준 최적 파트너 성향을 분석합니다.</div>
               <input type="hidden" id="partner-birth-date" value="">
+              <input type="hidden" id="partner-birth-cal-type" value="solar">
+              <input type="hidden" id="partner-birth-orig-date" value="">
             </div>
             <div class="field">
               <label for="partner-birth-time">상대방 출생 시간</label>
@@ -459,6 +473,7 @@
     </div>
   </div>
 
+  <script src="lunar.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

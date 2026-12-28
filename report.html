@@ -52,15 +52,22 @@
             <input type="text" id="claim-name" maxlength="20" placeholder="예: 엄마 / 연인 / 배우자">
           </div>
           <div class="field">
-            <label for="claim-birth-date-text">상대방 생년월일 (양력)</label>
+            <label for="claim-birth-date-text">상대방 생년월일 (실제 태어난 날)</label>
+            <div class="cal-type-group" role="group" aria-label="상대방 양력 음력 선택" data-cal-for="claim-birth">
+              <button type="button" class="cal-type-btn active" data-cal="solar">양력</button>
+              <button type="button" class="cal-type-btn" data-cal="lunar">음력(평달)</button>
+              <button type="button" class="cal-type-btn" data-cal="lunar_leap">음력(윤달)</button>
+            </div>
             <input type="tel" inputmode="numeric" id="claim-birth-date-text" maxlength="10" placeholder="숫자 8자리 (예: 19910820)">
             <div class="bday-selects" aria-label="상대방 생년월일 빠른 선택">
               <select id="claim-birth-year" aria-label="상대방 출생 연도"></select>
               <select id="claim-birth-month" aria-label="상대방 출생 월"></select>
               <select id="claim-birth-day" aria-label="상대방 출생 일"></select>
             </div>
-            <div class="birth-date-hint" id="claim-birth-date-hint">예: 19910820 숫자 8자리 또는 아래 선택</div>
+            <div class="birth-date-hint" id="claim-birth-date-hint">호적(주민번호)이 아닌 실제 생일 8자리 (예: 19910820)</div>
             <input type="hidden" id="claim-birth-date" value="">
+            <input type="hidden" id="claim-birth-cal-type" value="solar">
+            <input type="hidden" id="claim-birth-orig-date" value="">
           </div>
           <div class="field">
             <label for="claim-birth-time">출생 시간</label>
@@ -413,7 +420,12 @@
                 <input type="text" id="up-duo-name" maxlength="20" placeholder="예: 연인 / 가족">
               </div>
               <div class="field">
-                <label for="up-duo-birth-date-text">상대방 생년월일 (양력 · 선택)</label>
+                <label for="up-duo-birth-date-text">상대방 생년월일 (실제 태어난 날 · 선택)</label>
+                <div class="cal-type-group" role="group" aria-label="상대방 양력 음력 선택" data-cal-for="up-duo-birth">
+                  <button type="button" class="cal-type-btn active" data-cal="solar">양력</button>
+                  <button type="button" class="cal-type-btn" data-cal="lunar">음력(평달)</button>
+                  <button type="button" class="cal-type-btn" data-cal="lunar_leap">음력(윤달)</button>
+                </div>
                 <input type="tel" inputmode="numeric" id="up-duo-birth-date-text" maxlength="10" placeholder="숫자 8자리 (예: 19910820)">
                 <div class="bday-selects">
                   <select id="up-duo-birth-year" aria-label="출생 연도"></select>
@@ -422,6 +434,8 @@
                 </div>
                 <div class="birth-date-hint" id="up-duo-birth-date-hint">비워두고 결제 후 리포트 안에서 무료 추가할 수 있어요.</div>
                 <input type="hidden" id="up-duo-birth-date" value="">
+                <input type="hidden" id="up-duo-birth-cal-type" value="solar">
+                <input type="hidden" id="up-duo-birth-orig-date" value="">
               </div>
               <div class="field">
                 <label for="up-duo-birth-time">출생 시간</label>
@@ -497,6 +511,7 @@
     </footer>
   </div>
 
+  <script src="lunar.js"></script>
   <script src="app.js"></script>
   <script>
     (async function () {
@@ -534,95 +549,23 @@
         let activeSajuForCard = saju;
         let activeRepForCard = rep;
 
-        // Reusable fast 8-digit birth input helper for claim & upgrade_duo forms
+        // Reusable fast 8-digit birth input helper with Korean lunar conversion (via window.SAJU_FAST_BIRTH)
         function bindFastBirthLocal(prefix, defaultHint) {
-          const hiddenEl = document.getElementById(`${prefix}-birth-date`);
-          const textEl = document.getElementById(`${prefix}-birth-date-text`);
-          const yearEl = document.getElementById(`${prefix}-birth-year`);
-          const monthEl = document.getElementById(`${prefix}-birth-month`);
-          const dayEl = document.getElementById(`${prefix}-birth-day`);
-          const hintEl = document.getElementById(`${prefix}-birth-date-hint`);
-          if (!hiddenEl || !textEl || !yearEl || !monthEl || !dayEl || !hintEl) {
-            return { isPartial: () => false, focus: () => {}, value: () => "" };
+          if (typeof window.SAJU_FAST_BIRTH !== "function") {
+            return { isPartial: () => false, focus: () => {}, value: () => "", getMeta: () => ({ birthDate: "", calendarType: "solar", originalBirthDate: "" }) };
           }
-          const dim = (y, m) => (y && m ? new Date(y, m, 0).getDate() : 31);
-          const fillD = (sel) => {
-            const maxD = dim(Number(yearEl.value) || 2000, Number(monthEl.value) || 1);
-            dayEl.innerHTML = `<option value="">일</option>`;
-            for (let d = 1; d <= maxD; d++) {
-              const o = document.createElement("option");
-              o.value = String(d).padStart(2, "0");
-              o.textContent = `${d}일`;
-              dayEl.appendChild(o);
-            }
-            if (sel) dayEl.value = String(Math.min(Number(sel), maxD)).padStart(2, "0");
-          };
-          yearEl.innerHTML = `<option value="">연도</option>`;
-          for (let y = 2026; y >= 1920; y--) {
-            const o = document.createElement("option");
-            o.value = String(y);
-            o.textContent = `${y}년`;
-            yearEl.appendChild(o);
-          }
-          monthEl.innerHTML = `<option value="">월</option>`;
-          for (let m = 1; m <= 12; m++) {
-            const o = document.createElement("option");
-            o.value = String(m).padStart(2, "0");
-            o.textContent = `${m}월`;
-            monthEl.appendChild(o);
-          }
-          fillD("");
-          const valid = (y, m, d) =>
-            Number.isInteger(y) && Number.isInteger(m) && Number.isInteger(d) &&
-            y >= 1920 && y <= 2027 && m >= 1 && m <= 12 && d >= 1 && d <= dim(y, m);
-          const apply = (y, m, d) => {
-            const mm = String(m).padStart(2, "0");
-            const dd = String(d).padStart(2, "0");
-            const iso = `${y}-${mm}-${dd}`;
-            hiddenEl.value = iso;
-            textEl.value = iso;
-            yearEl.value = y >= 1920 && y <= 2026 ? String(y) : "";
-            monthEl.value = mm;
-            fillD(dd);
-            hintEl.textContent = `✅ ${y}년 ${m}월 ${d}일 (양력)`;
-            hintEl.className = "birth-date-hint ok";
-          };
-          textEl.addEventListener("input", () => {
-            const dg = (textEl.value || "").replace(/\D/g, "").slice(0, 8);
-            textEl.value = dg.length > 6 ? `${dg.slice(0, 4)}-${dg.slice(4, 6)}-${dg.slice(6, 8)}` : dg.length > 4 ? `${dg.slice(0, 4)}-${dg.slice(4, 6)}` : dg;
-            if (dg.length === 8) {
-              const y = Number(dg.slice(0, 4)), m = Number(dg.slice(4, 6)), d = Number(dg.slice(6, 8));
-              if (valid(y, m, d)) apply(y, m, d);
-              else {
-                hiddenEl.value = "";
-                hintEl.textContent = "올바른 양력 날짜를 입력해 주세요.";
-                hintEl.className = "birth-date-hint err";
-              }
-            } else {
-              hiddenEl.value = "";
-              hintEl.textContent = defaultHint;
-              hintEl.className = "birth-date-hint";
-            }
+          return window.SAJU_FAST_BIRTH({
+            hiddenId: `${prefix}-birth-date`,
+            textId: `${prefix}-birth-date-text`,
+            yearId: `${prefix}-birth-year`,
+            monthId: `${prefix}-birth-month`,
+            dayId: `${prefix}-birth-day`,
+            hintId: `${prefix}-birth-date-hint`,
+            calGroupSelector: `[data-cal-for="${prefix}-birth"]`,
+            calHiddenId: `${prefix}-birth-cal-type`,
+            origHiddenId: `${prefix}-birth-orig-date`,
+            defaultHint,
           });
-          const fromSel = () => {
-            const pd = dayEl.value;
-            fillD(pd);
-            if (yearEl.value && monthEl.value && dayEl.value) {
-              const y = Number(yearEl.value), m = Number(monthEl.value), d = Number(dayEl.value);
-              if (valid(y, m, d)) { apply(y, m, d); return; }
-            }
-            hiddenEl.value = "";
-            hintEl.textContent = defaultHint;
-            hintEl.className = "birth-date-hint";
-          };
-          yearEl.addEventListener("change", fromSel);
-          monthEl.addEventListener("change", fromSel);
-          dayEl.addEventListener("change", fromSel);
-          return {
-            isPartial: () => (textEl.value || "").replace(/\D/g, "").length > 0 && !hiddenEl.value,
-            focus: () => textEl.focus(),
-            value: () => hiddenEl.value || "",
-          };
         }
 
         if (window.SAJU_HISTORY && window.SAJU_HISTORY.save) {
@@ -736,8 +679,12 @@
           document.getElementById("r-char-code").textContent = ch.code || vSaju.dayMaster.ko;
           document.getElementById("r-char-title").textContent = ch.title || vSaju.dayMaster.label;
           document.getElementById("r-headline").textContent = vRep.headline;
+          const calDisp =
+            vSaju.inputSummary.calendarType && vSaju.inputSummary.calendarType !== "solar" && vSaju.inputSummary.originalBirthDate
+              ? `${vSaju.inputSummary.birthDate} (양력 · ${vSaju.inputSummary.calendarLabel || "음력"} ${vSaju.inputSummary.originalBirthDate} 입력)`
+              : vSaju.inputSummary.birthDate;
           document.getElementById("r-meta").textContent =
-            `${vSaju.inputSummary.name} · ${vSaju.inputSummary.birthDate} (${vSaju.inputSummary.birthTime}) · ${vSaju.inputSummary.zodiac}띠`;
+            `${vSaju.inputSummary.name} · ${calDisp} (${vSaju.inputSummary.birthTime}) · ${vSaju.inputSummary.zodiac}띠`;
           document.getElementById("r-summary").textContent = vRep.summary;
           document.getElementById("r-concern-advice").textContent = vRep.concernAdvice || "";
           if (Array.isArray(vRep.roastPoints) && vRep.roastPoints.length) {
@@ -1027,7 +974,9 @@
                   reportId: doc.reportId,
                   partnerData: {
                     name: (document.getElementById("claim-name").value || "").trim() || "상대방",
-                    birthDate: claimBirth.value(),
+                    birthDate: claimBirth.getMeta().birthDate,
+                    calendarType: claimBirth.getMeta().calendarType,
+                    originalBirthDate: claimBirth.getMeta().originalBirthDate,
                     birthTime: document.getElementById("claim-birth-time").value || "unknown",
                     gender: document.getElementById("claim-gender").value || "unspecified",
                   },
@@ -1241,11 +1190,13 @@
                   upsellBirthCtrl.focus();
                   return;
                 }
-                const pDate = upsellBirthCtrl.value();
-                if (pDate) {
+                const pMeta = upsellBirthCtrl.getMeta();
+                if (pMeta.birthDate) {
                   partnerData = {
                     name: (document.getElementById("up-duo-name").value || "").trim() || "상대방",
-                    birthDate: pDate,
+                    birthDate: pMeta.birthDate,
+                    calendarType: pMeta.calendarType,
+                    originalBirthDate: pMeta.originalBirthDate,
                     birthTime: document.getElementById("up-duo-birth-time").value || "unknown",
                     gender: document.getElementById("up-duo-gender").value || "unspecified",
                   };
@@ -1276,6 +1227,10 @@
                 sp.set("pbd", partnerData.birthDate);
                 sp.set("pbt", partnerData.birthTime);
                 sp.set("pbg", partnerData.gender);
+                if (partnerData.calendarType && partnerData.calendarType !== "solar") {
+                  sp.set("pcal", partnerData.calendarType);
+                  if (partnerData.originalBirthDate) sp.set("pobd", partnerData.originalBirthDate);
+                }
               }
               upsellPaymentWidget
                 .requestPayment({

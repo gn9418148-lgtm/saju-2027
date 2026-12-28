@@ -83,6 +83,8 @@
         ? {
             name: qs.get("bn") || "의뢰인",
             birthDate: qs.get("bd"),
+            calendarType: qs.get("cal") || "solar",
+            originalBirthDate: qs.get("obd") || "",
             birthTime: qs.get("bt") || "unknown",
             gender: qs.get("bg") || "unspecified",
           }
@@ -94,6 +96,8 @@
         ? {
             name: qs.get("pn") || "상대방",
             birthDate: qs.get("pbd"),
+            calendarType: qs.get("pcal") || "solar",
+            originalBirthDate: qs.get("pobd") || "",
             birthTime: qs.get("pbt") || "unknown",
             gender: qs.get("pbg") || "unspecified",
           }

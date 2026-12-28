@@ -3411,6 +3411,35 @@ html, body {
   }
 }
 
+/* v4.3 additions: Korean lunar/solar calendar type toggle */
+.cal-type-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+.cal-type-btn {
+  appearance: none;
+  background: #f5f4ef;
+  border: 1.5px solid #e2dfd7;
+  border-radius: 10px;
+  padding: 7px 6px;
+  font-family: inherit;
+  font-size: 12.2px;
+  font-weight: 700;
+  color: #5e6774;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.cal-type-btn.active {
+  background: #fef2f2;
+  border-color: #b8292f;
+  color: #9e1f24;
+}
+
 @media print {
   body {
     background: #ffffff;

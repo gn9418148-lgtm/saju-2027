@@ -466,6 +466,310 @@ function downloadSajuCalendarIcs(doc) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
 }
 
+// 공용 생년월일 1.5초 초고속 듀얼 입력 + 한국 KST 음력(평달/윤달) 자동 변환
+function _daysInSolarMonth(year, month) {
+  if (!year || !month) return 31;
+  return new Date(year, month, 0).getDate();
+}
+
+function _formatBirthDigits(digits) {
+  if (digits.length > 6) return `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`;
+  if (digits.length > 4) return `${digits.slice(0, 4)}-${digits.slice(4, 6)}`;
+  return digits;
+}
+
+function setupFastBirthInput({
+  hiddenId,
+  textId,
+  yearId,
+  monthId,
+  dayId,
+  hintId,
+  calGroupSelector,
+  calHiddenId,
+  origHiddenId,
+  defaultHint,
+}) {
+  const hiddenEl = document.getElementById(hiddenId);
+  const textEl = document.getElementById(textId);
+  const yearEl = document.getElementById(yearId);
+  const monthEl = document.getElementById(monthId);
+  const dayEl = document.getElementById(dayId);
+  const hintEl = document.getElementById(hintId);
+  const calHiddenEl = calHiddenId ? document.getElementById(calHiddenId) : null;
+  const origHiddenEl = origHiddenId ? document.getElementById(origHiddenId) : null;
+  const calGroup = calGroupSelector ? document.querySelector(calGroupSelector) : null;
+  const calBtns = calGroup ? calGroup.querySelectorAll(".cal-type-btn") : [];
+
+  if (!hiddenEl || !textEl || !yearEl || !monthEl || !dayEl || !hintEl) {
+    return {
+      setDate: () => {},
+      getMeta: () => ({ birthDate: "", calendarType: "solar", originalBirthDate: "" }),
+      value: () => "",
+      isPartial: () => false,
+      focus: () => {},
+    };
+  }
+
+  let calType = "solar";
+
+  function setHint(msg, mode) {
+    hintEl.textContent = msg;
+    hintEl.classList.remove("ok", "err");
+    if (mode) hintEl.classList.add(mode);
+  }
+
+  function getMaxDay(y, m) {
+    if (calType !== "solar" && window.SAJU_LUNAR && y && m) {
+      const ld = window.SAJU_LUNAR.getLunarMonthDays(y, m, calType === "lunar_leap");
+      if (ld === 29 || ld === 30) return ld;
+      return 30;
+    }
+    return _daysInSolarMonth(y || 2000, m || 1);
+  }
+
+  function getDefaultHintForCal() {
+    if (calType === "lunar") return "음력(평달) 실제 생일 8자리 (양력 자동 변환)";
+    if (calType === "lunar_leap") return "음력(윤달) 실제 생일 8자리 (윤달 여부 확인)";
+    return defaultHint || "호적(주민번호)이 아닌 실제 생일 8자리 (예: 19900515)";
+  }
+
+  function syncCalUi() {
+    calBtns.forEach((b) => b.classList.toggle("active", b.dataset.cal === calType));
+    if (calHiddenEl) calHiddenEl.value = calType;
+    textEl.placeholder =
+      calType === "lunar"
+        ? "음력 8자리 (예: 19780906)"
+        : calType === "lunar_leap"
+        ? "윤달 8자리 (예: 19760801)"
+        : "숫자 8자리 (예: 19900515)";
+  }
+
+  function fillDayOptions(selectedDay) {
+    const y = Number(yearEl.value) || 0;
+    const m = Number(monthEl.value) || 0;
+    const maxD = getMaxDay(y, m);
+    dayEl.innerHTML = "";
+    const ph = document.createElement("option");
+    ph.value = "";
+    ph.textContent = "일";
+    dayEl.appendChild(ph);
+    for (let d = 1; d <= maxD; d++) {
+      const opt = document.createElement("option");
+      opt.value = String(d).padStart(2, "0");
+      opt.textContent = `${d}일`;
+      dayEl.appendChild(opt);
+    }
+    if (selectedDay) {
+      const clamped = Math.min(Number(selectedDay), maxD);
+      dayEl.value = String(clamped).padStart(2, "0");
+    }
+  }
+
+  // 연도 역순 옵션 (2026-1920)
+  yearEl.innerHTML = "";
+  const yPh = document.createElement("option");
+  yPh.value = "";
+  yPh.textContent = "연도";
+  yearEl.appendChild(yPh);
+  for (let y = 2026; y >= 1920; y--) {
+    const opt = document.createElement("option");
+    opt.value = String(y);
+    opt.textContent = `${y}년`;
+    yearEl.appendChild(opt);
+  }
+
+  // 월 옵션 (1-12월)
+  monthEl.innerHTML = "";
+  const mPh = document.createElement("option");
+  mPh.value = "";
+  mPh.textContent = "월";
+  monthEl.appendChild(mPh);
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement("option");
+    opt.value = String(m).padStart(2, "0");
+    opt.textContent = `${m}월`;
+    monthEl.appendChild(opt);
+  }
+
+  fillDayOptions("");
+  syncCalUi();
+  setHint(getDefaultHintForCal(), "");
+
+  function isValidSolarParts(y, m, d) {
+    if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return false;
+    if (y < 1920 || y > 2027) return false;
+    if (m < 1 || m > 12) return false;
+    return d >= 1 && d <= _daysInSolarMonth(y, m);
+  }
+
+  function clearResolved(msg, mode) {
+    hiddenEl.value = "";
+    if (origHiddenEl) origHiddenEl.value = "";
+    if (calHiddenEl) calHiddenEl.value = calType;
+    setHint(msg || getDefaultHintForCal(), mode || "");
+  }
+
+  function applyParts(y, m, d, fromSelects) {
+    const mm = String(m).padStart(2, "0");
+    const dd = String(d).padStart(2, "0");
+    const rawIso = `${y}-${mm}-${dd}`;
+
+    if (calType === "solar") {
+      if (!isValidSolarParts(y, m, d)) {
+        clearResolved("올바른 양력 날짜를 입력해 주세요 (예: 19900515)", "err");
+        return;
+      }
+      hiddenEl.value = rawIso;
+      if (origHiddenEl) origHiddenEl.value = rawIso;
+      if (calHiddenEl) calHiddenEl.value = "solar";
+      textEl.value = rawIso;
+      yearEl.value = y >= 1920 && y <= 2026 ? String(y) : "";
+      monthEl.value = mm;
+      fillDayOptions(dd);
+      setHint(`✅ 양력 ${y}년 ${m}월 ${d}일`, "ok");
+      return;
+    }
+
+    if (!window.SAJU_LUNAR) {
+      clearResolved("음력 변환 데이터를 불러오는 중입니다.", "err");
+      return;
+    }
+    const isLeap = calType === "lunar_leap";
+    const conv = window.SAJU_LUNAR.lunarToSolar(y, m, d, isLeap);
+    if (!conv.ok) {
+      clearResolved(`⚠️ ${conv.message}`, "err");
+      return;
+    }
+    hiddenEl.value = conv.iso;
+    if (origHiddenEl) origHiddenEl.value = conv.lunarIso;
+    if (calHiddenEl) calHiddenEl.value = calType;
+    textEl.value = rawIso;
+    if (!fromSelects) {
+      yearEl.value = y >= 1920 && y <= 2026 ? String(y) : "";
+      monthEl.value = mm;
+      fillDayOptions(dd);
+    }
+    setHint(`✅ ${conv.lunarLabel} → 양력 ${conv.iso} 자동 변환`, "ok");
+  }
+
+  function checkYearLeapHint() {
+    if (calType !== "lunar_leap" || !window.SAJU_LUNAR) return false;
+    const y = Number(yearEl.value);
+    if (!y) return false;
+    const lm = window.SAJU_LUNAR.getLunarLeapMonth(y);
+    if (lm === 0) {
+      clearResolved(`⚠️ ${y}년은 윤달이 없는 해예요. 음력(평달)을 선택해 주세요.`, "err");
+      return true;
+    }
+    const m = Number(monthEl.value);
+    if (lm > 0 && m && m !== lm) {
+      clearResolved(`⚠️ ${y}년의 윤달은 윤${lm}월이에요. 평달인지 윤${lm}월인지 확인해 주세요.`, "err");
+      return true;
+    }
+    if (lm > 0 && !m) {
+      setHint(`ℹ️ ${y}년의 윤달은 윤${lm}월이에요. 월·일을 선택하세요.`, "");
+      return true;
+    }
+    return false;
+  }
+
+  function syncFromText() {
+    const digits = (textEl.value || "").replace(/\D/g, "").slice(0, 8);
+    textEl.value = _formatBirthDigits(digits);
+    if (digits.length === 8) {
+      const y = Number(digits.slice(0, 4));
+      const m = Number(digits.slice(4, 6));
+      const d = Number(digits.slice(6, 8));
+      applyParts(y, m, d, false);
+    } else {
+      clearResolved(getDefaultHintForCal(), "");
+    }
+  }
+
+  function syncFromSelects() {
+    const prevDay = dayEl.value;
+    fillDayOptions(prevDay);
+    const yStr = yearEl.value;
+    const mStr = monthEl.value;
+    const dStr = dayEl.value;
+    if (yStr && mStr && dStr) {
+      applyParts(Number(yStr), Number(mStr), Number(dStr), true);
+      return;
+    }
+    hiddenEl.value = "";
+    if (origHiddenEl) origHiddenEl.value = "";
+    if (!textEl.value || textEl.value.replace(/\D/g, "").length === 8) {
+      textEl.value = "";
+    }
+    if (!checkYearLeapHint()) {
+      setHint(getDefaultHintForCal(), "");
+    }
+  }
+
+  calBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextCal = btn.dataset.cal || "solar";
+      if (nextCal === calType) return;
+      calType = nextCal;
+      syncCalUi();
+      const prevDay = dayEl.value;
+      fillDayOptions(prevDay);
+      const digits = (textEl.value || "").replace(/\D/g, "");
+      if (digits.length === 8) {
+        applyParts(Number(digits.slice(0, 4)), Number(digits.slice(4, 6)), Number(digits.slice(6, 8)), false);
+      } else if (yearEl.value && monthEl.value && dayEl.value) {
+        applyParts(Number(yearEl.value), Number(monthEl.value), Number(dayEl.value), true);
+      } else if (!checkYearLeapHint()) {
+        clearResolved(getDefaultHintForCal(), "");
+      }
+    });
+  });
+
+  textEl.addEventListener("input", syncFromText);
+  yearEl.addEventListener("change", syncFromSelects);
+  monthEl.addEventListener("change", syncFromSelects);
+  dayEl.addEventListener("change", syncFromSelects);
+
+  return {
+    setDate(isoStr, nextCalType = "solar", origIso = "") {
+      calType = ["solar", "lunar", "lunar_leap"].includes(nextCalType) ? nextCalType : "solar";
+      syncCalUi();
+      const targetStr = calType !== "solar" && origIso ? origIso : isoStr;
+      const m = String(targetStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) {
+        textEl.value = "";
+        yearEl.value = "";
+        monthEl.value = "";
+        fillDayOptions("");
+        clearResolved(getDefaultHintForCal(), "");
+        return;
+      }
+      applyParts(Number(m[1]), Number(m[2]), Number(m[3]), false);
+    },
+    getMeta() {
+      return {
+        birthDate: hiddenEl.value || "",
+        calendarType: calType,
+        originalBirthDate: calType !== "solar" ? origHiddenEl?.value || "" : "",
+      };
+    },
+    value() {
+      return hiddenEl.value || "";
+    },
+    isPartial() {
+      const rawDigits = (textEl.value || "").replace(/\D/g, "");
+      const hasSelects = Boolean(yearEl.value && monthEl.value && dayEl.value);
+      return (rawDigits.length > 0 || hasSelects) && !hiddenEl.value;
+    },
+    focus() {
+      textEl.focus();
+    },
+  };
+}
+
+window.SAJU_FAST_BIRTH = setupFastBirthInput;
+
 // --- 메인 페이지 전용 로직 ---
 document.addEventListener("DOMContentLoaded", () => {
   if (!document.getElementById("free-saju-form")) return;
@@ -711,186 +1015,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 생년월일 1.5초 초고속 듀얼 입력 (8자리 숫자 직접 입력 + 연/월/일 빠른 선택 양방향 동기화)
-  function daysInMonth(year, month) {
-    if (!year || !month) return 31;
-    return new Date(year, month, 0).getDate();
-  }
-
-  function formatBirthDigits(digits) {
-    if (digits.length > 6) return `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`;
-    if (digits.length > 4) return `${digits.slice(0, 4)}-${digits.slice(4, 6)}`;
-    return digits;
-  }
-
-  function setupFastBirthInput({ hiddenId, textId, yearId, monthId, dayId, hintId, defaultHint, required }) {
-    const hiddenEl = document.getElementById(hiddenId);
-    const textEl = document.getElementById(textId);
-    const yearEl = document.getElementById(yearId);
-    const monthEl = document.getElementById(monthId);
-    const dayEl = document.getElementById(dayId);
-    const hintEl = document.getElementById(hintId);
-    if (!hiddenEl || !textEl || !yearEl || !monthEl || !dayEl || !hintEl) {
-      return {
-        setDate: () => {},
-        isPartial: () => false,
-        focus: () => {},
-      };
-    }
-
-    function setHint(msg, mode) {
-      hintEl.textContent = msg;
-      hintEl.classList.remove("ok", "err");
-      if (mode) hintEl.classList.add(mode);
-    }
-
-    function fillDayOptions(selectedDay) {
-      const y = Number(yearEl.value) || 2000;
-      const m = Number(monthEl.value) || 1;
-      const maxD = daysInMonth(y, m);
-      dayEl.innerHTML = "";
-      const ph = document.createElement("option");
-      ph.value = "";
-      ph.textContent = "일";
-      dayEl.appendChild(ph);
-      for (let d = 1; d <= maxD; d++) {
-        const opt = document.createElement("option");
-        opt.value = String(d).padStart(2, "0");
-        opt.textContent = `${d}일`;
-        dayEl.appendChild(opt);
-      }
-      if (selectedDay) {
-        const clamped = Math.min(Number(selectedDay), maxD);
-        dayEl.value = String(clamped).padStart(2, "0");
-      }
-    }
-
-    // 연도 역순 옵션 (2026-1920)
-    yearEl.innerHTML = "";
-    const yPh = document.createElement("option");
-    yPh.value = "";
-    yPh.textContent = "연도";
-    yearEl.appendChild(yPh);
-    for (let y = 2026; y >= 1920; y--) {
-      const opt = document.createElement("option");
-      opt.value = String(y);
-      opt.textContent = `${y}년`;
-      yearEl.appendChild(opt);
-    }
-
-    // 월 옵션 (1-12월)
-    monthEl.innerHTML = "";
-    const mPh = document.createElement("option");
-    mPh.value = "";
-    mPh.textContent = "월";
-    monthEl.appendChild(mPh);
-    for (let m = 1; m <= 12; m++) {
-      const opt = document.createElement("option");
-      opt.value = String(m).padStart(2, "0");
-      opt.textContent = `${m}월`;
-      monthEl.appendChild(opt);
-    }
-
-    fillDayOptions("");
-    setHint(defaultHint, "");
-
-    function isValidDateParts(y, m, d) {
-      if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return false;
-      if (y < 1920 || y > 2027) return false;
-      if (m < 1 || m > 12) return false;
-      const maxD = daysInMonth(y, m);
-      return d >= 1 && d <= maxD;
-    }
-
-    function applyValidIso(y, m, d) {
-      const mm = String(m).padStart(2, "0");
-      const dd = String(d).padStart(2, "0");
-      const iso = `${y}-${mm}-${dd}`;
-      hiddenEl.value = iso;
-      textEl.value = iso;
-      yearEl.value = y >= 1920 && y <= 2026 ? String(y) : "";
-      monthEl.value = mm;
-      fillDayOptions(dd);
-      setHint(`✅ ${y}년 ${m}월 ${d}일 (양력)`, "ok");
-    }
-
-    function syncFromText() {
-      const digits = (textEl.value || "").replace(/\D/g, "").slice(0, 8);
-      textEl.value = formatBirthDigits(digits);
-      if (digits.length === 8) {
-        const y = Number(digits.slice(0, 4));
-        const m = Number(digits.slice(4, 6));
-        const d = Number(digits.slice(6, 8));
-        if (isValidDateParts(y, m, d)) {
-          applyValidIso(y, m, d);
-        } else {
-          hiddenEl.value = "";
-          setHint("올바른 양력 날짜를 입력해 주세요 (예: 19900515)", "err");
-        }
-      } else {
-        hiddenEl.value = "";
-        setHint(defaultHint, "");
-      }
-    }
-
-    function syncFromSelects() {
-      const prevDay = dayEl.value;
-      fillDayOptions(prevDay);
-      const yStr = yearEl.value;
-      const mStr = monthEl.value;
-      const dStr = dayEl.value;
-      if (yStr && mStr && dStr) {
-        const y = Number(yStr);
-        const m = Number(mStr);
-        const d = Number(dStr);
-        if (isValidDateParts(y, m, d)) {
-          applyValidIso(y, m, d);
-          return;
-        }
-      }
-      hiddenEl.value = "";
-      if (!textEl.value || textEl.value.replace(/\D/g, "").length === 8) {
-        textEl.value = "";
-      }
-      setHint(defaultHint, "");
-    }
-
-    textEl.addEventListener("input", syncFromText);
-    yearEl.addEventListener("change", syncFromSelects);
-    monthEl.addEventListener("change", syncFromSelects);
-    dayEl.addEventListener("change", syncFromSelects);
-
-    return {
-      setDate(isoStr) {
-        const m = String(isoStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-        if (!m) {
-          hiddenEl.value = "";
-          textEl.value = "";
-          yearEl.value = "";
-          monthEl.value = "";
-          fillDayOptions("");
-          setHint(defaultHint, "");
-          return;
-        }
-        const y = Number(m[1]);
-        const mo = Number(m[2]);
-        const d = Number(m[3]);
-        if (isValidDateParts(y, mo, d)) {
-          applyValidIso(y, mo, d);
-        }
-      },
-      isPartial() {
-        const rawDigits = (textEl.value || "").replace(/\D/g, "");
-        return rawDigits.length > 0 && !hiddenEl.value;
-      },
-      focus() {
-        textEl.focus();
-      },
-    };
-  }
-
-  window.SAJU_FAST_BIRTH = setupFastBirthInput;
-
+  // 생년월일 1.5초 초고속 듀얼 입력 + 한국 KST 음력(평달/윤달) 자동 변환 바인딩
   const mainBirthCtrl = setupFastBirthInput({
     hiddenId: "birth-date",
     textId: "birth-date-text",
@@ -898,8 +1023,10 @@ document.addEventListener("DOMContentLoaded", () => {
     monthId: "birth-month",
     dayId: "birth-day",
     hintId: "birth-date-hint",
-    defaultHint: "예: 19900515 숫자 8자리 또는 아래 선택",
-    required: true,
+    calGroupSelector: '[data-cal-for="birth"]',
+    calHiddenId: "birth-cal-type",
+    origHiddenId: "birth-orig-date",
+    defaultHint: "호적(주민번호)이 아닌 실제 생일 8자리 (예: 19900515)",
   });
 
   const partnerBirthCtrl = setupFastBirthInput({
@@ -909,8 +1036,10 @@ document.addEventListener("DOMContentLoaded", () => {
     monthId: "partner-birth-month",
     dayId: "partner-birth-day",
     hintId: "partner-birth-date-hint",
+    calGroupSelector: '[data-cal-for="partner-birth"]',
+    calHiddenId: "partner-birth-cal-type",
+    origHiddenId: "partner-birth-orig-date",
     defaultHint: "비워두면 내 원국 기준 최적 파트너 성향을 분석합니다.",
-    required: false,
   });
 
   // 무료 폼 기본값 복원
@@ -918,7 +1047,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const saved = JSON.parse(localStorage.getItem("saju27_birth_draft") || "null");
     if (saved) {
       if (saved.name) document.getElementById("birth-name").value = saved.name;
-      if (saved.birthDate) mainBirthCtrl.setDate(saved.birthDate);
+      if (saved.birthDate) {
+        mainBirthCtrl.setDate(saved.birthDate, saved.calendarType || "solar", saved.originalBirthDate || "");
+      }
       if (saved.birthTime) document.getElementById("birth-time").value = saved.birthTime;
       if (saved.gender) document.getElementById("birth-gender").value = saved.gender;
       if (saved.customQuestion && document.getElementById("custom-question")) {
@@ -943,11 +1074,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getBirthForm() {
     const name = (document.getElementById("birth-name").value || "").trim() || "의뢰인";
-    const birthDate = document.getElementById("birth-date").value || "";
+    const meta = mainBirthCtrl.getMeta();
     const birthTime = document.getElementById("birth-time").value || "unknown";
     const gender = document.getElementById("birth-gender").value || "unspecified";
     const customQuestion = (document.getElementById("custom-question")?.value || "").trim().slice(0, 80);
-    return { name, birthDate, birthTime, gender, concern: selectedConcern, customQuestion };
+    return {
+      name,
+      birthDate: meta.birthDate,
+      calendarType: meta.calendarType,
+      originalBirthDate: meta.originalBirthDate,
+      birthTime,
+      gender,
+      concern: selectedConcern,
+      customQuestion,
+    };
   }
 
   function saveBirthForm(data) {
@@ -1328,11 +1468,13 @@ document.addEventListener("DOMContentLoaded", () => {
         partnerBirthCtrl.focus();
         return;
       }
-      const pDate = document.getElementById("partner-birth-date").value || "";
-      if (pDate) {
+      const pMeta = partnerBirthCtrl.getMeta();
+      if (pMeta.birthDate) {
         partnerData = {
           name: (document.getElementById("partner-name").value || "").trim() || "상대방",
-          birthDate: pDate,
+          birthDate: pMeta.birthDate,
+          calendarType: pMeta.calendarType,
+          originalBirthDate: pMeta.originalBirthDate,
           birthTime: document.getElementById("partner-birth-time").value || "unknown",
           gender: document.getElementById("partner-gender").value || "unspecified",
         };
@@ -1377,6 +1519,10 @@ document.addEventListener("DOMContentLoaded", () => {
       bt: birthData.birthTime || "unknown",
       bg: birthData.gender || "unspecified",
     });
+    if (birthData.calendarType && birthData.calendarType !== "solar") {
+      sp.set("cal", birthData.calendarType);
+      if (birthData.originalBirthDate) sp.set("obd", birthData.originalBirthDate);
+    }
     if (birthData.customQuestion) {
       sp.set("cq", birthData.customQuestion);
     }
@@ -1385,6 +1531,10 @@ document.addEventListener("DOMContentLoaded", () => {
       sp.set("pbd", partnerData.birthDate);
       sp.set("pbt", partnerData.birthTime || "unknown");
       sp.set("pbg", partnerData.gender || "unspecified");
+      if (partnerData.calendarType && partnerData.calendarType !== "solar") {
+        sp.set("pcal", partnerData.calendarType);
+        if (partnerData.originalBirthDate) sp.set("pobd", partnerData.originalBirthDate);
+      }
     }
     paymentWidget
       .requestPayment({
