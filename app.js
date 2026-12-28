@@ -651,7 +651,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // URL 파라미터 ?topic= 1:1 맞춤 히어로
   const topicParam = (params.get("topic") || "").toLowerCase().trim();
+  const effectiveTopic = topicParam || (params.get("src") === "daangn_char" ? "char" : "");
   const TOPIC_HERO = {
+    char: {
+      badge: "2027 정미년 내 사주 캐릭터 · 3초 무료",
+      title: "내 2027 사주 캐릭터와 잘 풀리는 달은?",
+      sub: "로그인 없이 3초 무료 · 8글자 오행표 + 내 캐릭터 뼈때림 3줄 즉시 확인",
+      concern: "overall",
+      chips: ["2027 기회월·주의월", "돈·재물 흐름", "이직·일 타이밍"],
+    },
     samjae: {
       badge: "2027 정미년 날삼재 안내 · 돼지·토끼·양띠",
       title: "2027년 날삼재, 진짜 조심할 달은 따로 있어요",
@@ -676,7 +684,7 @@ document.addEventListener("DOMContentLoaded", () => {
       defaultPlan: "basic_duo",
     },
   };
-  const topicCfg = TOPIC_HERO[topicParam];
+  const topicCfg = TOPIC_HERO[effectiveTopic];
   if (topicCfg) {
     sajuHit("topic_land");
     const badgeEl = document.getElementById("hero-badge-top");
