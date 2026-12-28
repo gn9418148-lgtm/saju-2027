@@ -3603,6 +3603,39 @@ html, body {
   line-height: 1.52;
 }
 
+/* v5.0.1 additions: KV-gated free reissue/upgrade card inside report.html */
+.reissue-card {
+  background: #fffdf8;
+  border: 2px solid #b8292f;
+  padding: 16px 18px;
+}
+
+.reissue-details > summary {
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #9e1f24;
+  list-style: none;
+  word-break: keep-all;
+}
+
+.reissue-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.reissue-details > summary::after {
+  content: " ▾";
+  color: #5e6774;
+}
+
+.reissue-details[open] > summary::after {
+  content: " ▴";
+}
+
+.reissue-body {
+  margin-top: 6px;
+}
+
 @media print {
   body {
     background: #ffffff;

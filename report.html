@@ -101,6 +101,75 @@
 
       <nav id="r-quick-nav" class="quick-nav no-print" aria-label="리포트 빠른 이동"></nav>
 
+      <section id="r-reissue-card" class="card reissue-card no-print" style="display:none;">
+        <details id="r-reissue-details" class="reissue-details" open>
+          <summary id="r-reissue-summary">🎁 9,900원 심층 풀 리포트 무료 업그레이드 · 실제 생일 재입력</summary>
+          <div class="reissue-body">
+            <div class="hero-badge" id="r-reissue-badge" style="margin:10px 0 6px;"></div>
+            <p class="section-sub" style="margin:0 0 12px;">
+              호적(주민번호)이 아닌 <b>실제 태어난 생년월일</b>로 양력 · 음력(평달) · 음력(윤달)을 선택해 입력하시면, <b>추가 결제 없이 9,900원 심층 풀 리포트</b>(평생 설계도 · 1-12월 월운 간지 · 4대 영역 · GO/STOP)가 이 창에서 바로 열립니다.
+            </p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="reissue-name">이름 (선택)</label>
+                <input type="text" id="reissue-name" maxlength="20" placeholder="예: 홍순영">
+              </div>
+              <div class="field">
+                <label for="reissue-birth-date-text">실제 생년월일</label>
+                <div class="cal-type-group" role="group" aria-label="재입력 양력 음력 선택" data-cal-for="reissue-birth">
+                  <button type="button" class="cal-type-btn active" data-cal="solar">양력</button>
+                  <button type="button" class="cal-type-btn" data-cal="lunar">음력(평달)</button>
+                  <button type="button" class="cal-type-btn" data-cal="lunar_leap">음력(윤달)</button>
+                </div>
+                <input type="tel" inputmode="numeric" id="reissue-birth-date-text" maxlength="10" placeholder="숫자 8자리 (예: 19780207)">
+                <div class="bday-selects" aria-label="재입력 생년월일 빠른 선택">
+                  <select id="reissue-birth-year" aria-label="출생 연도"></select>
+                  <select id="reissue-birth-month" aria-label="출생 월"></select>
+                  <select id="reissue-birth-day" aria-label="출생 일"></select>
+                </div>
+                <div class="birth-date-hint" id="reissue-birth-date-hint">호적(주민번호)이 아닌 실제 생일 8자리</div>
+                <input type="hidden" id="reissue-birth-date" value="">
+                <input type="hidden" id="reissue-birth-cal-type" value="solar">
+                <input type="hidden" id="reissue-birth-orig-date" value="">
+              </div>
+              <div class="field">
+                <label for="reissue-birth-time">출생 시간</label>
+                <select id="reissue-birth-time">
+                  <option value="unknown">태어난 시간 모름 (삼주 기준)</option>
+                  <option value="00:00">자시 (23:00-01:00)</option>
+                  <option value="02:00">축시 (01:00-03:00)</option>
+                  <option value="04:00">인시 (03:00-05:00)</option>
+                  <option value="06:00">묘시 (05:00-07:00)</option>
+                  <option value="08:00">진시 (07:00-09:00)</option>
+                  <option value="10:00">사시 (09:00-11:00)</option>
+                  <option value="12:00">오시 (11:00-13:00)</option>
+                  <option value="14:00">미시 (13:00-15:00)</option>
+                  <option value="16:00">신시 (15:00-17:00)</option>
+                  <option value="18:00">유시 (17:00-19:00)</option>
+                  <option value="20:00">술시 (19:00-21:00)</option>
+                  <option value="22:00">해시 (21:00-23:00)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reissue-gender">성별</label>
+                <select id="reissue-gender">
+                  <option value="female">여성</option>
+                  <option value="male">남성</option>
+                  <option value="unspecified">선택 안 함</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label for="reissue-question">가장 궁금한 고민 1줄 (선택)</label>
+              <input type="text" id="reissue-question" maxlength="80" placeholder="예: 앞으로 돈 관리와 일, 언제 움직이면 좋을까요?">
+            </div>
+            <button type="button" id="btn-reissue-run" class="btn btn-primary" style="margin-top:12px;">
+              ✨ 추가 결제 없이 9,900원 심층 리포트 바로 보기 (약 15-20초)
+            </button>
+          </div>
+        </details>
+      </section>
+
       <section id="r-top-card" class="card card-gold quick-target">
         <div class="hero-badge" id="r-product-badge"></div>
         <div class="character-bubble" style="margin-top:8px;">
@@ -984,6 +1053,84 @@
 
         // Initial render (본인 리포트)
         renderView(saju, rep, doc.productType, false);
+
+        // 무료 생년월일(양력·음력) 재입력 + 9,900원 심층 풀 리포트 무료 업그레이드 카드 (KV 플래그 허용 리포트 전용)
+        if (doc.reissueAllowed === true && Number(doc.reissueRemaining || 0) > 0) {
+          const rCard = document.getElementById("r-reissue-card");
+          const rDetails = document.getElementById("r-reissue-details");
+          const rSummary = document.getElementById("r-reissue-summary");
+          const rBadge = document.getElementById("r-reissue-badge");
+          const rBtn = document.getElementById("btn-reissue-run");
+          const rem = Number(doc.reissueRemaining || 0);
+          if (rCard && rDetails && rSummary && rBadge && rBtn) {
+            rCard.style.display = "block";
+            rBadge.textContent = `9,900원 심층 풀 리포트 무료 업그레이드 · 남은 재입력 횟수 ${rem}회`;
+            if (doc.productType === "basic" || doc.productType === "premium") {
+              rDetails.open = false;
+              rSummary.textContent = `🔄 생년월일(양력·음력) ${rem}회 더 수정해서 다시 보기`;
+            } else {
+              rDetails.open = true;
+              rSummary.textContent = `🎁 9,900원 심층 풀 리포트 무료 업그레이드 · 실제 생일 재입력 (남은 ${rem}회)`;
+            }
+            const nameEl = document.getElementById("reissue-name");
+            if (nameEl) nameEl.value = saju.inputSummary?.name || "";
+            const genderEl = document.getElementById("reissue-gender");
+            if (genderEl) {
+              genderEl.value = saju.inputSummary?.gender === "남성" ? "male" : saju.inputSummary?.gender === "여성" ? "female" : "unspecified";
+            }
+            const timeEl = document.getElementById("reissue-birth-time");
+            if (timeEl && saju.inputSummary?.birthTime) {
+              const tMap = {
+                "23:00-01:00": "00:00", "01:00-03:00": "02:00", "03:00-05:00": "04:00",
+                "05:00-07:00": "06:00", "07:00-09:00": "08:00", "09:00-11:00": "10:00",
+                "11:00-13:00": "12:00", "13:00-15:00": "14:00", "15:00-17:00": "16:00",
+                "17:00-19:00": "18:00", "19:00-21:00": "20:00", "21:00-23:00": "22:00",
+              };
+              timeEl.value = tMap[saju.inputSummary.birthTime] || "unknown";
+            }
+            const reissueBirth = bindFastBirthLocal("reissue", "호적(주민번호)이 아닌 실제 생일 8자리 (양력/음력 선택)");
+            rBtn.addEventListener("click", async () => {
+              const meta = reissueBirth.getMeta();
+              if (reissueBirth.isPartial() || !meta.birthDate) {
+                alert("실제 생년월일 8자리 숫자를 입력하거나 연·월·일을 선택해 주세요.");
+                reissueBirth.focus();
+                return;
+              }
+              rBtn.disabled = true;
+              rBtn.textContent = "⏳ 9,900원 심층 풀 리포트 생성 중... (약 15-20초)";
+              try {
+                const rr = await fetch(`${window.SAJU_CONFIG.API_BASE}/reissue`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    reportId: doc.reportId,
+                    birthData: {
+                      name: (document.getElementById("reissue-name").value || "").trim() || "의뢰인",
+                      birthDate: meta.birthDate,
+                      calendarType: meta.calendarType,
+                      originalBirthDate: meta.originalBirthDate,
+                      birthTime: document.getElementById("reissue-birth-time").value || "unknown",
+                      gender: document.getElementById("reissue-gender").value || "unspecified",
+                    },
+                    customQuestion: (document.getElementById("reissue-question").value || "").trim().slice(0, 80),
+                  }),
+                });
+                const dd = await rr.json();
+                if (!rr.ok || !dd.ok) {
+                  alert(dd.message || "리포트 생성 중 오류가 발생했습니다.");
+                  rBtn.disabled = false;
+                  rBtn.textContent = "✨ 추가 결제 없이 9,900원 심층 리포트 바로 보기 (약 15-20초)";
+                  return;
+                }
+                location.reload();
+              } catch {
+                alert("네트워크 상태를 확인한 뒤 다시 시도해 주세요.");
+                rBtn.disabled = false;
+                rBtn.textContent = "✨ 추가 결제 없이 9,900원 심층 리포트 바로 보기 (약 15-20초)";
+              }
+            });
+          }
+        }
 
         // 2인(1+1) 리포트 탭 스위처
         if (doc.partnerReport && doc.partnerSaju) {
