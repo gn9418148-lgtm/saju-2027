@@ -3440,6 +3440,169 @@ html, body {
   color: #9e1f24;
 }
 
+/* v5.0 additions: Deep manseryeok chips, Life Blueprint magazine cards, monthly ganji layout */
+.free-blend-note {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #faf9f6;
+  border: 1px solid #e5e7eb;
+  font-size: 12.6px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.star-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.star-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #9e1f24;
+  border-radius: 10px;
+  padding: 6px 9px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.star-chip small {
+  color: #5e6774;
+  font-weight: 500;
+}
+
+.blueprint-card {
+  background: linear-gradient(180deg, #fffdf8, #ffffff);
+  border: 1.5px solid rgba(184, 41, 47, 0.25);
+}
+
+.bp-daewoon-badge {
+  background: #f5f4ef;
+  border: 1px solid #e2dfd7;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12.8px;
+  color: #191f28;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.bp-trans-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #b8292f;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bp-stars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 520px) {
+  .bp-stars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bp-star-card {
+  background: #fff7f7;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.bp-star-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #9e1f24;
+  margin-bottom: 4px;
+}
+
+.bp-star-desc {
+  font-size: 12.4px;
+  color: #374151;
+  margin: 0 0 5px;
+  line-height: 1.48;
+}
+
+.bp-star-use {
+  font-size: 12.2px;
+  color: #0f766e;
+  margin: 0;
+  line-height: 1.48;
+}
+
+.bp-sections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bp-sec-card {
+  background: #faf9f6;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #b8292f;
+  border-radius: 12px;
+  padding: 13px 14px;
+}
+
+.bp-sec-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #191f28;
+  margin-bottom: 6px;
+}
+
+.bp-sec-body {
+  font-size: 13.8px;
+  color: #374151;
+  margin: 0;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.month-ganji-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #eef2f6;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.month-flow-line {
+  font-size: 13.3px;
+  color: #191f28;
+  margin: 6px 0 6px;
+  line-height: 1.62;
+  word-break: keep-all;
+}
+
+.month-tip-line {
+  font-size: 12.8px;
+  color: #0f766e;
+  margin: 0 0 4px;
+  line-height: 1.52;
+}
+
 @media print {
   body {
     background: #ffffff;

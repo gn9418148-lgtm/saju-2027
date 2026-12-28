@@ -171,6 +171,14 @@
         <div class="qa-action-box" id="r-qa-action"></div>
       </section>
 
+      <section id="r-blueprint-card" class="card blueprint-card quick-target" style="display:none;">
+        <div class="hero-badge" style="margin-bottom:6px;">9,900원+ 핵심 소장 챕터</div>
+        <h2 class="section-title" style="margin-bottom:8px;">📜 내 사주 평생 설계도 — 타고난 그릇 · 10년 대운 · 숨은 무기</h2>
+        <div id="r-bp-daewoon-badge" class="bp-daewoon-badge" style="display:none;"></div>
+        <div id="r-bp-stars" class="bp-stars-grid" style="display:none;"></div>
+        <div id="r-bp-sections" class="bp-sections-stack"></div>
+      </section>
+
       <section id="r-three-focus-card" class="card quick-target" style="display:none;">
         <h2 class="section-title">💰💼💞 2027 돈 · 일 · 인간관계 핵심 처방</h2>
         <div class="three-focus-grid" style="margin-top:12px;">
@@ -212,7 +220,7 @@
         <div class="hero-badge">2,900원 구매자 한정 특별 업그레이드</div>
         <h2 class="section-title" style="font-size:18px;margin-bottom:6px;">🔒 +2,000원 1명 추가 · +4,900원 풀 리포트 확장</h2>
         <p class="section-sub" style="margin-bottom:12px;">
-          <b>+2,000원으로 가족·연인 1명 추가(1+1 완성)</b>하거나, <b>+4,900원으로 나머지 8개월 점수·GO/STOP 기준표</b>를 다시 입력 없이 바로 열 수 있습니다.
+          <b>+2,000원으로 가족·연인 1명 추가(1+1 완성)</b>하거나, <b>+4,900원으로 평생 설계도(돈 그릇·10년 대운) + 12개월 월운 간지 심층 매뉴얼(약 1만 자+)</b>을 다시 입력 없이 바로 열 수 있습니다.
         </p>
         <div class="upsell-blur-chart-wrap">
           <div id="r-mid-blur-chart" class="upsell-blur-chart"></div>
@@ -400,9 +408,9 @@
             다시 입력할 필요 없이 아래 3가지 심층 섹션이 바로 열립니다.
           </p>
           <div class="upsell-preview-strip" id="r-upsell-strip">
-            <span>🔒 1-12월 전체 그래프 · 주의 1줄</span>
-            <span>🔒 4대 영역 심층 해부</span>
-            <span>🔒 GO / STOP 결정 기준표</span>
+            <span>🔒 평생 설계도 (돈 그릇·10년 대운)</span>
+            <span>🔒 1-12월 월운 간지 매뉴얼 (1만 자+)</span>
+            <span>🔒 4대 영역 심층 · GO/STOP</span>
           </div>
           <div class="upsell-price-row" id="r-upsell-price-row">
             <span class="upsell-strike">정가 29,000원</span>
@@ -585,6 +593,7 @@
           const defs = [
             ["r-top-card", "✨ 요약"],
             ["r-qa-card", "🎯 고민답변"],
+            ["r-blueprint-card", "📜 평생설계도"],
             ["r-months-card", "📅 기회·주의달"],
             ["r-three-focus-card", "💰 돈·일·관계"],
             ["r-traps-card", "⚠️ 실수 3가지"],
@@ -623,6 +632,7 @@
             "r-halfyear-card",
             "r-three-focus-card",
             "r-qa-card",
+            "r-blueprint-card",
             "r-traps-card",
             "r-year-card",
             "r-monthly-card",
@@ -745,6 +755,49 @@
             document.getElementById("r-qa-action").textContent = `👉 이번 주 실행 1단계: ${vRep.customAnswer.actionStep || ""}`;
           }
 
+          if (vRep.lifeBlueprint && vRep.lifeBlueprint.iljuSecret) {
+            const bp = vRep.lifeBlueprint;
+            const dp = vSaju.deepProfile || {};
+            document.getElementById("r-blueprint-card").style.display = "block";
+            const dwBadge = document.getElementById("r-bp-daewoon-badge");
+            if (dwBadge && dp.daewoon && dp.daewoon.currentGanji) {
+              dwBadge.style.display = "block";
+              dwBadge.innerHTML = `<b>현재 10년 대운 (${esc(dp.daewoon.ageRange)}):</b> ${esc(dp.daewoon.currentGanji)} · ${esc(dp.daewoon.currentTenGod || "")} ${dp.daewoon.isTransitionYear ? `<span class="bp-trans-pill">환승 전환기</span>` : `→ 다음 대운 ${esc(dp.daewoon.nextGanji || "")}`}`;
+            } else if (dwBadge) {
+              dwBadge.style.display = "none";
+            }
+            const starsEl = document.getElementById("r-bp-stars");
+            if (starsEl && Array.isArray(bp.hiddenTalents) && bp.hiddenTalents.length) {
+              starsEl.style.display = "grid";
+              starsEl.innerHTML = bp.hiddenTalents
+                .map(
+                  (t) => `<div class="bp-star-card">
+                    <div class="bp-star-name">✨ ${esc(t.name)}</div>
+                    <p class="bp-star-desc">${esc(t.meaning || "")}</p>
+                    ${t.howToUse ? `<p class="bp-star-use"><b>활용:</b> ${esc(t.howToUse)}</p>` : ""}
+                  </div>`
+                )
+                .join("");
+            } else if (starsEl) {
+              starsEl.style.display = "none";
+            }
+            const bpItems = [
+              ["① 60갑자 일주 본성 (속마음 vs 겉모습)", bp.iljuSecret],
+              ["② 타고난 돈 그릇 & 재물 공식", bp.wealthVessel],
+              ["③ 일·직업 적성 (조직 vs 독립)", bp.careerAptitude],
+              ["④ 연애·배우자·가까운 관계 패턴", bp.lovePattern],
+              ["⑤ 10년 대운 흐름 속 2027년 위치", bp.daewoonFlow],
+            ].filter((x) => x[1]);
+            document.getElementById("r-bp-sections").innerHTML = bpItems
+              .map(
+                ([title, body]) => `<div class="bp-sec-card">
+                  <div class="bp-sec-title">${title}</div>
+                  <p class="bp-sec-body">${esc(body)}</p>
+                </div>`
+              )
+              .join("");
+          }
+
           if (Array.isArray(vRep.avoidTrapsDetail) && vRep.avoidTrapsDetail.length) {
             document.getElementById("r-traps-card").style.display = "block";
             document.getElementById("r-traps-list").innerHTML = vRep.avoidTrapsDetail
@@ -804,11 +857,12 @@
               .map(
                 (m) => `<div class="month-item">
                   <div class="month-head">
-                    <span>${esc(m.month)}월 · ${esc(m.keyword)}</span>
+                    <span>${esc(m.month)}월${m.monthGanji ? ` <span class="month-ganji-pill">${esc(m.monthGanji)}</span>` : ""} · ${esc(m.keyword)}</span>
                     <span class="score-pill">${esc(m.score)}점</span>
                   </div>
-                  <p style="font-size:13px;color:var(--text);margin:0;">${esc(m.tip)}</p>
-                  ${m.caution ? `<p class="month-caution-line">⚠️ ${esc(m.caution)}</p>` : ""}
+                  ${m.flow ? `<p class="month-flow-line">${esc(m.flow)}</p>` : ""}
+                  <p class="month-tip-line"><b>✅ 실행:</b> ${esc(m.tip)}</p>
+                  ${m.caution ? `<p class="month-caution-line">⚠️ 주의: ${esc(m.caution)}</p>` : ""}
                 </div>`
               )
               .join("");
@@ -1052,7 +1106,7 @@
                 : "다시 입력할 필요 없이 아래 3가지 심층 섹션이 바로 열립니다.";
               document.getElementById("r-upsell-strip").innerHTML = isDuoUp
                 ? "<span>🔒 가족·연인 1명 2027 핵심 요약</span><span>🔒 두 사람 궁합 호흡 요약</span><span>🔒 상대방 몰라도 나중에 무료 추가</span>"
-                : "<span>🔒 1-12월 전체 그래프 · 주의 1줄</span><span>🔒 4대 영역 심층 해부</span><span>🔒 GO / STOP 결정 기준표</span>";
+                : "<span>🔒 평생 설계도 (돈 그릇·10년 대운)</span><span>🔒 1-12월 월운 간지 매뉴얼 (1만 자+)</span><span>🔒 4대 영역 심층 · GO/STOP</span>";
               document.getElementById("r-upsell-final-price").textContent = `특별가 ${price.toLocaleString("ko-KR")}원`;
               openUpsellBtn.textContent = isDuoUp ? "2,000원으로 1명 추가하기" : "4,900원으로 전체 열기";
               upsellPayBtn.textContent = isDuoUp ? "2,000원 결제하고 1+1 완성하기" : "4,900원 결제하고 바로 보기";

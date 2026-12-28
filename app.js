@@ -1191,6 +1191,31 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
 
     document.getElementById("free-pillars").innerHTML = renderPillarsHtml(saju.pillars);
+    const blendNoteEl = document.getElementById("free-blend-note");
+    if (blendNoteEl) {
+      const dp = saju.deepProfile || {};
+      const pp = saju.personalityProfile || {};
+      const iljuTxt = reading.iljuHook || (dp.ilju ? `${dp.ilju} · ${dp.wealthType || ""}` : "");
+      const paceTxt = pp.isBlended ? ` | 속마음 vs 겉성격: ${pp.decisionPace}` : "";
+      if (iljuTxt || paceTxt) {
+        blendNoteEl.textContent = `📌 ${iljuTxt}${paceTxt}`;
+        blendNoteEl.style.display = "block";
+      } else {
+        blendNoteEl.style.display = "none";
+      }
+    }
+    const starsEl = document.getElementById("free-special-stars");
+    if (starsEl) {
+      const stars = Array.isArray(saju.deepProfile?.specialStars) ? saju.deepProfile.specialStars : [];
+      if (stars.length) {
+        starsEl.innerHTML = stars
+          .map((st) => `<span class="star-chip" title="${st.meaning || ""}">${st.icon || "✨"} <b>${st.name}</b> <small>${st.meaning || ""}</small></span>`)
+          .join("");
+        starsEl.style.display = "flex";
+      } else {
+        starsEl.style.display = "none";
+      }
+    }
     document.getElementById("free-elements").innerHTML = renderElementBarsHtml(saju.elements);
     document.getElementById("free-summary").textContent = reading.summary;
     document.getElementById("free-lucky").textContent = `균형 팁: ${reading.luckyHint}`;
@@ -1341,11 +1366,11 @@ document.addEventListener("DOMContentLoaded", () => {
       <p style="font-size:13.5px;"><b>3. 달별 상세 카드 4장 + 실수 3가지:</b> 잘 풀리는 달 2개·조심할 달 2개마다 <b>이런 일이 생겨요 / 피할 것 / 꼭 할 행동</b>을 카드별로 보여드리고 폰 달력(.ics)에 바로 저장돼요.</p>
     `,
     basic: `
-      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 1인 9,900원 · 1+1 14,900원 풀 리포트</h4>
-      <p style="font-size:13.5px;color:var(--muted);">• <b>핵심 요약 전체 포함</b> + 1년 완전 매뉴얼 4가지 추가 (1+1 선택 시 2인 각각 생성 + 궁합 요약)</p>
-      <p style="font-size:13.5px;"><b>1. 1-12월 전체 그래프 + 달마다 주의 1줄:</b> 1월(75점)부터 8월(89점)·12월(88점)까지 모든 달의 할 일과 피할 실수를 한눈에 봐요.</p>
-      <p style="font-size:13.5px;"><b>2. 분기별 체크포인트 + 4대 영역 심층 해부:</b> 돈·직장·관계·건강마다 베스트 달, 위험 신호, 실천 행동 2가지를 따로 정리해요.</p>
-      <p style="font-size:13.5px;"><b>3. 상황별 GO / STOP 결정 기준표:</b> 큰돈 지출·이직·연애·계약 4가지 상황에서 <b>움직일 때 vs 멈출 때</b> 기준을 딱 잡아줘요.</p>
+      <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 1인 9,900원 · 1+1 14,900원 심층 풀 리포트 (약 1만 자+)</h4>
+      <p style="font-size:13.5px;color:var(--muted);">• <b>핵심 요약 전체 포함</b> + 평생 설계도·월운 간지 매뉴얼 (1+1 선택 시 2인 각각 생성 + 궁합 요약)</p>
+      <p style="font-size:13.5px;"><b>1. 내 사주 평생 설계도 (신규):</b> 60갑자 일주 숨은 본성, 타고난 돈 그릇, 조직 vs 독립 적성, 연애·배우자 패턴, 현재 10년 대운 속 2027년 위치, 숨은 기운(신살) 3가지 활용법.</p>
+      <p style="font-size:13.5px;"><b>2. 1-12월 월운 간지별 심층 매뉴얼:</b> 매달 실제 월운 간지(신축-임자)와 내 원국의 합·충을 대조해 <b>흐름 + 실행 + 주의</b>를 빠짐없이 수록.</p>
+      <p style="font-size:13.5px;"><b>3. 4대 영역 심층 + 상황별 GO / STOP 결정 기준표:</b> 돈·직장·관계·건강 액션 3가지씩과 큰돈·이직·연애·계약 움직일 때/멈출 때 기준.</p>
     `,
     premium: `
       <h4 style="margin:0 0 8px;color:var(--gold-bright);">[예시] 19,900원 · 커플·가족 궁합+커리어 풀패키지 (2인)</h4>
