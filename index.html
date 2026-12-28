@@ -79,11 +79,14 @@
               <button type="button" class="cal-type-btn" data-cal="lunar_leap">음력(윤달)</button>
             </div>
             <input type="tel" inputmode="numeric" id="birth-date-text" maxlength="10" autocomplete="bday" placeholder="숫자 8자리 (예: 19900515)">
-            <div class="bday-selects" aria-label="생년월일 빠른 선택">
-              <select id="birth-year" aria-label="출생 연도"></select>
-              <select id="birth-month" aria-label="출생 월"></select>
-              <select id="birth-day" aria-label="출생 일"></select>
-            </div>
+            <details class="bday-picker-toggle">
+              <summary>연·월·일 직접 선택하기</summary>
+              <div class="bday-selects" aria-label="생년월일 빠른 선택">
+                <select id="birth-year" aria-label="출생 연도"></select>
+                <select id="birth-month" aria-label="출생 월"></select>
+                <select id="birth-day" aria-label="출생 일"></select>
+              </div>
+            </details>
             <div class="birth-date-hint" id="birth-date-hint">호적(주민번호)이 아닌 실제 생일 8자리 (예: 19900515)</div>
             <input type="hidden" id="birth-date" value="">
             <input type="hidden" id="birth-cal-type" value="solar">
@@ -214,16 +217,16 @@
       </div>
       <p class="section-sub">구독·자동연장 없는 1회 결제 · 즉시 열람</p>
 
-      <div id="toc-preview-box" class="toc-preview-box">
-        <div class="toc-preview-title">📋 결제하면 바로 열리는 리포트 목차 (1줄 예시)</div>
-        <ul class="toc-preview-list">
+      <details id="toc-preview-box" class="toc-preview-box">
+        <summary class="toc-preview-title">📋 결제하면 바로 열리는 5가지 핵심 내용 보기</summary>
+        <ul class="toc-preview-list" style="margin-top:8px;">
           <li><b>① 내 고민 1줄 맞춤 답변</b> — “왜 자꾸 미루는지 + 성향·대운 기반 직접 답변”</li>
           <li><b>② 내 사주 평생 설계도 (풀 리포트)</b> — “60갑자 일주·타고난 돈 그릇·직업·연애·10년 대운”</li>
           <li><b>③ 1-12월 월운 간지별 심층 매뉴얼</b> — “매달 합·충 근거 + 흐름 + 실행·주의 (약 1만 자+ PDF)”</li>
           <li><b>④ 4대 영역 심층 · GO/STOP 기준표</b> — “돈·직장·관계·건강 + 큰돈/이직/연애/계약 기준”</li>
           <li><b>⑤ 폰 달력(.ics) · 180일 무료 다시보기</b> — “한 번 저장하면 언제든 다시 열람”</li>
         </ul>
-      </div>
+      </details>
 
       <div class="plans-grid-3">
         <button type="button" class="plan-card" data-plan="lite">
@@ -232,11 +235,10 @@
           <div class="plan-anchor">9,900원</div>
           <div class="plan-price">2,900원 <span>/ 1회</span></div>
           <ul class="plan-list">
-            <li>내 고민 1줄 답변 + 실수 3가지</li>
-            <li>기회2·주의2 달별 카드 + 달력 저장</li>
-            <li>180일 무료 다시보기</li>
+            <li>고민 1줄 답변 + 실수 3가지</li>
+            <li>기회2·주의2 카드 + 폰 달력 저장</li>
           </ul>
-          <div class="plan-cta-hint">선택하면 바로 결제창으로 ↓</div>
+          <div class="plan-cta-hint">선택하기 →</div>
         </button>
 
         <button type="button" class="plan-card active" data-plan="basic">
@@ -245,11 +247,10 @@
           <div class="plan-anchor">29,000원</div>
           <div class="plan-price">9,900원 <span>/ 1회</span></div>
           <ul class="plan-list">
-            <li><b>내 사주 평생 설계도</b> (일주·돈 그릇·직업·연애·대운)</li>
-            <li><b>1-12월 월운 간지별 심층 매뉴얼</b> (약 1만 자+ PDF)</li>
-            <li><b>4대 영역 심층 + GO / STOP 결정 기준표</b></li>
+            <li><b>평생 설계도</b> + <b>1-12월 심층 매뉴얼</b> (1만 자+)</li>
+            <li><b>4대 영역 + GO/STOP 기준표</b> + PDF</li>
           </ul>
-          <div class="plan-cta-hint">선택됨 · 아래에서 바로 결제 ↓</div>
+          <div class="plan-cta-hint">선택됨 · 아래에서 결제 ↓</div>
         </button>
 
         <button type="button" class="plan-card" data-plan="basic_duo">
@@ -258,30 +259,32 @@
           <div class="plan-anchor">58,000원</div>
           <div class="plan-price">14,900원 <span>/ 2인</span></div>
           <ul class="plan-list">
-            <li><b>가족·연인 2인 각각 12개월 풀 리포트</b></li>
-            <li><b>두 사람 2027 궁합 호흡 요약</b></li>
+            <li><b>2인 각각 12개월 풀 리포트</b> + 궁합 요약</li>
             <li>상대방 몰라도 결제 후 무료 추가</li>
           </ul>
-          <div class="plan-cta-hint">선택하면 바로 결제창으로 ↓</div>
+          <div class="plan-cta-hint">선택하기 →</div>
         </button>
       </div>
 
-      <div class="plan-slim-row">
-        <button type="button" class="plan-card plan-slim-card" data-plan="lite_duo">
-          <div class="plan-slim-info">
-            <div class="plan-slim-title">💞 가볍게 2인 함께 · 핵심 요약 1+1</div>
-            <div class="plan-slim-sub">1인당 2,450원 · 궁합 요약 포함 · 상대방 나중에 추가 가능</div>
-          </div>
-          <div class="plan-slim-price">4,900원</div>
-        </button>
-        <button type="button" class="plan-card plan-slim-card" data-plan="couple_pack">
-          <div class="plan-slim-info">
-            <div class="plan-slim-title">💍 1:1 갈등 끄는 대화 멘트 + 커리어 2인 풀팩</div>
-            <div class="plan-slim-sub">2인 풀 리포트 전체 포함 · 돈 붙는 일 방식 · 수입 3단계</div>
-          </div>
-          <div class="plan-slim-price">19,900원</div>
-        </button>
-      </div>
+      <details class="clean-details more-plans-details" style="margin-bottom:12px;">
+        <summary>💞 다른 상품 보기 (핵심 1+1 4,900원 · 커플 풀팩 19,900원)</summary>
+        <div class="plan-slim-row" style="margin-bottom:4px;">
+          <button type="button" class="plan-card plan-slim-card" data-plan="lite_duo">
+            <div class="plan-slim-info">
+              <div class="plan-slim-title">💞 가볍게 2인 함께 · 핵심 요약 1+1</div>
+              <div class="plan-slim-sub">1인당 2,450원 · 궁합 요약 포함 · 상대방 나중에 추가 가능</div>
+            </div>
+            <div class="plan-slim-price">4,900원</div>
+          </button>
+          <button type="button" class="plan-card plan-slim-card" data-plan="couple_pack">
+            <div class="plan-slim-info">
+              <div class="plan-slim-title">💍 1:1 갈등 끄는 대화 멘트 + 커리어 2인 풀팩</div>
+              <div class="plan-slim-sub">2인 풀 리포트 전체 포함 · 돈 붙는 일 방식 · 수입 3단계</div>
+            </div>
+            <div class="plan-slim-price">19,900원</div>
+          </button>
+        </div>
+      </details>
 
       <details class="clean-details" style="margin-bottom:16px;">
         <summary>한눈에 비교하기 (1인 단품 vs 1+1 번들)</summary>
@@ -328,11 +331,14 @@
                 <button type="button" class="cal-type-btn" data-cal="lunar_leap">음력(윤달)</button>
               </div>
               <input type="tel" inputmode="numeric" id="partner-birth-date-text" maxlength="10" placeholder="숫자 8자리 입력 (예: 19910820)">
-              <div class="bday-selects" aria-label="상대방 생년월일 빠른 선택">
-                <select id="partner-birth-year" aria-label="상대방 출생 연도"></select>
-                <select id="partner-birth-month" aria-label="상대방 출생 월"></select>
-                <select id="partner-birth-day" aria-label="상대방 출생 일"></select>
-              </div>
+              <details class="bday-picker-toggle">
+                <summary>연·월·일 직접 선택하기</summary>
+                <div class="bday-selects" aria-label="상대방 생년월일 빠른 선택">
+                  <select id="partner-birth-year" aria-label="상대방 출생 연도"></select>
+                  <select id="partner-birth-month" aria-label="상대방 출생 월"></select>
+                  <select id="partner-birth-day" aria-label="상대방 출생 일"></select>
+                </div>
+              </details>
               <div class="birth-date-hint" id="partner-birth-date-hint">비워두면 내 원국 기준 최적 파트너 성향을 분석합니다.</div>
               <input type="hidden" id="partner-birth-date" value="">
               <input type="hidden" id="partner-birth-cal-type" value="solar">
@@ -371,11 +377,10 @@
 
       <div id="checkout-widget-anchor" class="selected-plan-banner"></div>
 
-      <div class="checkout-trust-bar" aria-label="결제 안전 안내">
-        <span>🔒 토스페이먼츠 공식 안전결제</span>
-        <span>⚡ 카카오페이·네이버페이 3초 결제</span>
-        <span>🚫 구독·자동결제 없음</span>
-        <span>📂 180일 무료 다시보기</span>
+      <div class="checkout-trust-bar checkout-trust-slim" aria-label="결제 안전 안내">
+        <span>🔒 토스 안전결제</span>
+        <span>🚫 구독 없음</span>
+        <span>📂 180일 다시보기</span>
       </div>
 
       <div class="widget-shell" id="toss-widget-shell">
