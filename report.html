@@ -1070,7 +1070,12 @@
               rSummary.textContent = `🔄 생년월일(양력·음력) ${rem}회 더 수정해서 다시 보기`;
             } else {
               rDetails.open = true;
-              rSummary.textContent = `🎁 9,900원 심층 풀 리포트 무료 업그레이드 · 실제 생일 재입력 (남은 ${rem}회)`;
+              rSummary.textContent = `🎁 무료 업그레이드 · 실제 생일 재입력 (남은 ${rem}회)`;
+            }
+            // 무료 재입력 업그레이드 대상이면 혼선 방지를 위해 하단 유료 업셀 고정바 숨김
+            if (doc.productType === "lite") {
+              const stBar = document.getElementById("r-upsell-sticky");
+              if (stBar) stBar.dataset.hideForReissue = "1";
             }
             const nameEl = document.getElementById("reissue-name");
             if (nameEl) nameEl.value = saju.inputSummary?.name || "";
@@ -1359,7 +1364,7 @@
               if (midGoBtn) midGoBtn.addEventListener("click", triggerUpsellCheckout);
             }
 
-            if (stickyUpsell && stickyGoBtn) {
+            if (stickyUpsell && stickyGoBtn && stickyUpsell.dataset.hideForReissue !== "1") {
               stickyUpsell.style.display = "block";
               document.body.classList.add("has-sticky-upsell");
               stickyGoBtn.addEventListener("click", triggerUpsellCheckout);

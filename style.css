@@ -3611,8 +3611,12 @@ html, body {
 }
 
 .reissue-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   cursor: pointer;
-  font-size: 14.5px;
+  font-size: 13.8px;
   font-weight: 800;
   color: #9e1f24;
   list-style: none;
@@ -3624,12 +3628,13 @@ html, body {
 }
 
 .reissue-details > summary::after {
-  content: " ▾";
+  content: "▾";
   color: #5e6774;
+  flex-shrink: 0;
 }
 
 .reissue-details[open] > summary::after {
-  content: " ▴";
+  content: "▴";
 }
 
 .reissue-body {
