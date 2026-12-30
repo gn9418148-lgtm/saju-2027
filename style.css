@@ -4157,6 +4157,123 @@ details.toc-preview-box[open] > summary::after {
   white-space: nowrap;
 }
 
+/* v5.2 Cold Conversion Optimization */
+.free-section-compact {
+  padding: 16px 14px 18px;
+}
+
+.free-section-title {
+  margin-bottom: 10px;
+}
+
+.samjae-quick-strip {
+  background: rgba(184, 41, 47, 0.08);
+  border: 1px solid rgba(184, 41, 47, 0.32);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: #7f1d1d;
+}
+
+.samjae-quick-strip strong {
+  color: #9e1f24;
+  font-weight: 800;
+}
+
+.samjae-quick-sub {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.concern-chips-compact {
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.concern-chips-compact .concern-chip {
+  padding: 8px 6px;
+  font-size: 12.8px;
+}
+
+.form-grid-fast {
+  gap: 10px;
+}
+
+.form-extra-details {
+  margin-top: 10px;
+  border: 1px dashed #d6d3cb;
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: #faf9f6;
+}
+
+.form-extra-details > summary {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: #4b5563;
+  padding: 2px 0;
+}
+
+.form-extra-inner {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #e5e2da;
+}
+
+.free-submit-wrap {
+  margin-top: 12px;
+}
+
+.samjae-result-badge {
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.samjae-result-badge.is-samjae {
+  background: #fef2f2;
+  border: 1px solid rgba(184, 41, 47, 0.35);
+  color: #991b1b;
+}
+
+.samjae-result-badge.is-safe {
+  background: #f0fdfa;
+  border: 1px solid rgba(15, 118, 110, 0.3);
+  color: #115e59;
+}
+
+.quick-unlock-box {
+  margin-top: 14px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: #fff9f2;
+  border: 1px solid rgba(184, 41, 47, 0.25);
+  text-align: center;
+}
+
+.quick-compare-link {
+  display: inline-block;
+  margin-top: 9px;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  font-size: 12.4px;
+  font-weight: 700;
+  color: #5e6774;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.quick-compare-link:hover {
+  color: #191f28;
+}
+
 @media print {
   .rtab-panel {
     display: block !important;

@@ -936,7 +936,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let selectedConcern = "overall";
-  let selectedPlan = "basic";
+  let selectedPlan = "lite";
   let lastFreeData = null;
   let isCheckoutInView = false;
 
@@ -948,7 +948,7 @@ document.addEventListener("DOMContentLoaded", () => {
       concernChips.forEach((c) => c.classList.toggle("active", c === chip));
       sajuHit("concern_pick");
       if (selectedConcern === "love") {
-        selectPlan("basic_duo", false);
+        selectPlan("lite_duo", false);
       }
     });
   });
@@ -985,10 +985,14 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "우리 둘 2027년 궁합, 잘 맞는 점과 갈등 포인트는?",
       sub: "로그인 없이 3초 무료 · 1+1 번들로 두 사람 함께 확인",
       concern: "love",
-      defaultPlan: "basic_duo",
+      defaultPlan: "lite_duo",
     },
   };
   const topicCfg = TOPIC_HERO[effectiveTopic];
+  if (effectiveTopic === "samjae") {
+    const samjaeStripEl = document.getElementById("samjae-quick-strip");
+    if (samjaeStripEl) samjaeStripEl.style.display = "block";
+  }
   if (topicCfg) {
     sajuHit("topic_land");
     const badgeEl = document.getElementById("hero-badge-top");
@@ -1185,6 +1189,21 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("free-oneliner").textContent = reading.oneLiner;
     document.getElementById("free-concern-hook").textContent = reading.concernHook || "";
 
+    const samjaeBadgeEl = document.getElementById("free-samjae-badge");
+    if (samjaeBadgeEl) {
+      const zodiac = saju?.inputSummary?.zodiac || "";
+      if (zodiac) {
+        const isSamjae = ["돼지", "토끼", "양"].includes(zodiac);
+        samjaeBadgeEl.className = `samjae-result-badge ${isSamjae ? "is-samjae" : "is-safe"}`;
+        samjaeBadgeEl.textContent = isSamjae
+          ? `🔥 ${zodiac}띠 · 2027년 날삼재 해당 — 띠보다 중요한 내 사주 기준 진짜 주의월 2개와 기회월 2개를 아래에서 꼭 확인하세요.`
+          : `✅ ${zodiac}띠 · 2027년 삼재 아님 — 삼재는 피했지만 내 사주 기준 조심할 2달과 돈·기회 열리는 2달은 아래에서 확인하세요.`;
+        samjaeBadgeEl.style.display = "block";
+      } else {
+        samjaeBadgeEl.style.display = "none";
+      }
+    }
+
     const roastEl = document.getElementById("free-roast-list");
     roastEl.innerHTML = (reading.roastPoints || ch.roastPoints || [])
       .map((line) => `<li>${line}</li>`)
@@ -1244,7 +1263,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const mapBlurPlan = (rec) => {
       if (rec === "premium") return "basic_duo";
       if (rec === "basic") return "basic";
-      return "basic";
+      return "lite";
     };
     blurGrid.innerHTML = locked
       .map(
@@ -1264,9 +1283,8 @@ document.addEventListener("DOMContentLoaded", () => {
     blurGrid.querySelectorAll(".blur-card").forEach((card) => {
       card.addEventListener("click", () => {
         sajuHit("blur_tap");
-        const rec = card.dataset.planRec || "basic";
-        selectPlan(rec, true, false);
-        checkoutEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const rec = card.dataset.planRec || "lite";
+        selectPlan(rec, true, true);
       });
     });
 
@@ -1299,6 +1317,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   document.getElementById("btn-sticky-go")?.addEventListener("click", () => {
     checkoutEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("btn-quick-lite-pay")?.addEventListener("click", () => {
+    sajuHit("blur_tap");
+    selectPlan("lite", true, true);
+  });
+  document.getElementById("btn-quick-compare")?.addEventListener("click", () => {
+    checkoutEl?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   // 카드 PNG 다운로드 / 바이럴 문구 복사
@@ -1414,7 +1439,7 @@ document.addEventListener("DOMContentLoaded", () => {
       paymentWidget = PaymentWidget(window.SAJU_CONFIG.TOSS_CLIENT_KEY, customerKey);
       paymentMethodWidget = paymentWidget.renderPaymentMethods(
         "#payment-method",
-        { value: window.SAJU_CONFIG.PRODUCTS.basic.price },
+        { value: (window.SAJU_CONFIG.PRODUCTS[selectedPlan] || window.SAJU_CONFIG.PRODUCTS.lite).price },
         { variantKey: "DEFAULT" }
       );
       paymentWidget.renderAgreement("#agreement");
@@ -1443,13 +1468,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function selectPlan(planKey, trackHit = true, scrollToWidget = false) {
-    selectedPlan = window.SAJU_CONFIG.PRODUCTS[planKey] ? planKey : "basic";
+    selectedPlan = window.SAJU_CONFIG.PRODUCTS[planKey] ? planKey : "lite";
     const prod = window.SAJU_CONFIG.PRODUCTS[selectedPlan];
     const isDuo = window.SAJU_CONFIG.isDuoPlan(selectedPlan);
-    planCards.forEach((c) => c.classList.toggle("active", c.dataset.plan === selectedPlan));
+    planCards.forEach((c) => {
+      const isAct = c.dataset.plan === selectedPlan;
+      c.classList.toggle("active", isAct);
+      const hint = c.querySelector(".plan-cta-hint");
+      if (hint) {
+        hint.textContent = isAct ? "선택됨 · 아래에서 결제 ↓" : "선택하기 →";
+      }
+    });
     partnerBox.style.display = isDuo ? "block" : "none";
     const priceStr = prod.price.toLocaleString("ko-KR");
     payBtn.textContent = `${priceStr}원 결제하고 리포트 즉시 열람하기`;
+    const stickySub = document.getElementById("sticky-cta-sub");
+    if (stickySub) {
+      stickySub.textContent = `선택 상품 ${priceStr}원 · 1회 단건 · 구독 없음`;
+    }
     if (widgetAnchor) {
       widgetAnchor.textContent = `✅ 선택한 상품: ${prod.name} · ${priceStr}원 — 아래에서 결제수단을 고르세요`;
     }

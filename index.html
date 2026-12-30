@@ -55,10 +55,15 @@
       </div>
     </section>
 
-    <section id="free-section" class="card card-gold">
-      <h2 class="section-title">1. 내 정보 입력 (3초 무료)</h2>
+    <section id="free-section" class="card card-gold free-section-compact">
+      <h2 class="section-title free-section-title">1. 내 정보 입력 (3초 무료)</h2>
 
-      <div class="concern-chips" role="group" aria-label="2027 고민 테마 선택" style="margin-top:14px;">
+      <div id="samjae-quick-strip" class="samjae-quick-strip" style="display:none;">
+        <strong>🔥 2027 정미년 날삼재 3띠:</strong> 돼지띠(95·83·71) · 토끼띠(99·87·75) · 양띠(91·79·67)
+        <div class="samjae-quick-sub">같은 삼재띠라도 태어난 날에 따라 조심할 달·기회 달이 달라요. 아래 생년월일 8자리만 넣고 3초 만에 확인하세요.</div>
+      </div>
+
+      <div class="concern-chips concern-chips-compact" role="group" aria-label="2027 고민 테마 선택">
         <button type="button" class="concern-chip active" data-concern="overall">🔥 2027 총운</button>
         <button type="button" class="concern-chip" data-concern="wealth">💰 돈·재물</button>
         <button type="button" class="concern-chip" data-concern="love">💘 연애·궁합</button>
@@ -66,11 +71,7 @@
       </div>
 
       <form id="free-saju-form">
-        <div class="form-grid">
-          <div class="field">
-            <label for="birth-name">이름 (선택)</label>
-            <input type="text" id="birth-name" maxlength="20" placeholder="예: 지민">
-          </div>
+        <div class="form-grid form-grid-fast">
           <div class="field">
             <label for="birth-date-text">생년월일 (실제 태어난 날)</label>
             <div class="cal-type-group" role="group" aria-label="양력 음력 선택" data-cal-for="birth">
@@ -93,24 +94,6 @@
             <input type="hidden" id="birth-orig-date" value="">
           </div>
           <div class="field">
-            <label for="birth-time">출생 시간</label>
-            <select id="birth-time">
-              <option value="unknown" selected>태어난 시간 모름 (삼주 기준)</option>
-              <option value="00:00">자시 (23:00-01:00)</option>
-              <option value="02:00">축시 (01:00-03:00)</option>
-              <option value="04:00">인시 (03:00-05:00)</option>
-              <option value="06:00">묘시 (05:00-07:00)</option>
-              <option value="08:00">진시 (07:00-09:00)</option>
-              <option value="10:00">사시 (09:00-11:00)</option>
-              <option value="12:00">오시 (11:00-13:00)</option>
-              <option value="14:00">미시 (13:00-15:00)</option>
-              <option value="16:00">신시 (15:00-17:00)</option>
-              <option value="18:00">유시 (17:00-19:00)</option>
-              <option value="20:00">술시 (19:00-21:00)</option>
-              <option value="22:00">해시 (21:00-23:00)</option>
-            </select>
-          </div>
-          <div class="field">
             <label for="birth-gender">성별</label>
             <select id="birth-gender">
               <option value="female">여성</option>
@@ -120,17 +103,47 @@
           </div>
         </div>
 
-        <div class="field" style="margin-top:12px;">
-          <label for="custom-question">가장 궁금한 고민 1줄 (선택)</label>
-          <input type="text" id="custom-question" maxlength="80" placeholder="예: 내년 상반기 이직해도 될까요?">
-          <div class="q-sample-chips">
-            <button type="button" class="q-sample-chip">이직 타이밍</button>
-            <button type="button" class="q-sample-chip">부업·새 수익</button>
-            <button type="button" class="q-sample-chip">돈 모으기</button>
-          </div>
-        </div>
+        <details class="clean-details form-extra-details">
+          <summary>✍️ 이름 · 태어난 시간 · 고민 1줄 추가하기 (선택)</summary>
+          <div class="form-extra-inner">
+            <div class="form-grid">
+              <div class="field">
+                <label for="birth-name">이름 (선택)</label>
+                <input type="text" id="birth-name" maxlength="20" placeholder="예: 지민">
+              </div>
+              <div class="field">
+                <label for="birth-time">출생 시간</label>
+                <select id="birth-time">
+                  <option value="unknown" selected>태어난 시간 모름 (삼주 기준)</option>
+                  <option value="00:00">자시 (23:00-01:00)</option>
+                  <option value="02:00">축시 (01:00-03:00)</option>
+                  <option value="04:00">인시 (03:00-05:00)</option>
+                  <option value="06:00">묘시 (05:00-07:00)</option>
+                  <option value="08:00">진시 (07:00-09:00)</option>
+                  <option value="10:00">사시 (09:00-11:00)</option>
+                  <option value="12:00">오시 (11:00-13:00)</option>
+                  <option value="14:00">미시 (13:00-15:00)</option>
+                  <option value="16:00">신시 (15:00-17:00)</option>
+                  <option value="18:00">유시 (17:00-19:00)</option>
+                  <option value="20:00">술시 (19:00-21:00)</option>
+                  <option value="22:00">해시 (21:00-23:00)</option>
+                </select>
+              </div>
+            </div>
 
-        <div style="margin-top:16px;">
+            <div class="field" style="margin-top:10px;">
+              <label for="custom-question">가장 궁금한 고민 1줄 (선택)</label>
+              <input type="text" id="custom-question" maxlength="80" placeholder="예: 내년 상반기 이직해도 될까요?">
+              <div class="q-sample-chips">
+                <button type="button" class="q-sample-chip">이직 타이밍</button>
+                <button type="button" class="q-sample-chip">부업·새 수익</button>
+                <button type="button" class="q-sample-chip">돈 모으기</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="free-submit-wrap">
           <button type="submit" id="btn-free-submit" class="btn btn-primary">무료로 내 2027 운세 보기</button>
         </div>
       </form>
@@ -154,6 +167,8 @@
             <div id="free-concern-hook" style="font-size:13.5px;color:var(--ok);font-weight:700;"></div>
           </div>
         </div>
+
+        <div id="free-samjae-badge" class="samjae-result-badge" style="display:none;"></div>
 
         <div class="pillars-8-wrap">
           <div class="pillars-8-head">📜 내 만세력 사주 8글자 (년·월·일·시)</div>
@@ -206,6 +221,10 @@
         <div class="blur-section">
           <h3 class="section-title" style="font-size:18px;">🔒 아래 핵심 리포트 잠금 해제</h3>
           <div id="blur-cards-grid" class="blur-grid" style="margin-top:10px;"></div>
+          <div id="free-quick-unlock-box" class="quick-unlock-box">
+            <button type="button" id="btn-quick-lite-pay" class="btn btn-primary">🔓 2,900원으로 내 기회월·주의월 + 실수 3가지 바로 열기 →</button>
+            <button type="button" id="btn-quick-compare" class="quick-compare-link">12개월 풀 리포트(9,900원) · 가족·연인 1+1(4,900원부터) 비교 보기</button>
+          </div>
         </div>
       </div>
     </section>
@@ -229,8 +248,8 @@
       </details>
 
       <div class="plans-grid-3">
-        <button type="button" class="plan-card" data-plan="lite">
-          <span class="plan-tag">가볍게 시작</span>
+        <button type="button" class="plan-card active" data-plan="lite">
+          <span class="plan-tag hot">첫 방문 인기 · 커피 반값</span>
           <div class="plan-title">핵심 요약 (1인)</div>
           <div class="plan-anchor">9,900원</div>
           <div class="plan-price">2,900원 <span>/ 1회</span></div>
@@ -238,11 +257,11 @@
             <li>고민 1줄 답변 + 실수 3가지</li>
             <li>기회2·주의2 카드 + 폰 달력 저장</li>
           </ul>
-          <div class="plan-cta-hint">선택하기 →</div>
+          <div class="plan-cta-hint">선택됨 · 아래에서 결제 ↓</div>
         </button>
 
-        <button type="button" class="plan-card active" data-plan="basic">
-          <span class="plan-tag hot">추천 BEST</span>
+        <button type="button" class="plan-card" data-plan="basic">
+          <span class="plan-tag hot">추천 BEST · 1만 자+</span>
           <div class="plan-title">12개월 풀 리포트</div>
           <div class="plan-anchor">29,000원</div>
           <div class="plan-price">9,900원 <span>/ 1회</span></div>
@@ -250,7 +269,7 @@
             <li><b>평생 설계도</b> + <b>1-12월 심층 매뉴얼</b> (1만 자+)</li>
             <li><b>4대 영역 + GO/STOP 기준표</b> + PDF</li>
           </ul>
-          <div class="plan-cta-hint">선택됨 · 아래에서 결제 ↓</div>
+          <div class="plan-cta-hint">선택하기 →</div>
         </button>
 
         <button type="button" class="plan-card" data-plan="basic_duo">
@@ -389,7 +408,7 @@
       </div>
 
       <button type="button" id="btn-toss-pay" class="btn btn-primary">
-        9,900원 결제하고 리포트 즉시 열람하기
+        2,900원 결제하고 리포트 즉시 열람하기
       </button>
 
       <div class="notice-box">
@@ -435,7 +454,7 @@
     <div class="sticky-cta-inner">
       <div>
         <div class="sticky-cta-text" id="sticky-cta-title">🔓 내 2027 기회월·주의월 잠금 해제</div>
-        <div class="sticky-cta-sub">1인 2,900원 · 가족·연인 1+1 4,900원</div>
+        <div class="sticky-cta-sub" id="sticky-cta-sub">커피 반값 2,900원부터 · 1회 단건 · 구독 없음</div>
       </div>
       <button type="button" id="btn-sticky-go" class="btn btn-primary btn-sm" style="width:auto;white-space:nowrap;">전체 열람하기</button>
     </div>
